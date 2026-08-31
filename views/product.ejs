@@ -16,13 +16,34 @@
     <div class="container">
       <div class="product-detail">
         <div class="pd-media reveal-scale">
-          <img src="<%= product.image %>" alt="<%= product.name %>" />
+          <img src="<%= product.image %>" alt="<%= product.name %>" id="pd-main-image" />
+          <% const shots = [product.image, ...(product.gallery || [])]; %>
+          <% if (shots.length > 1) { %>
+            <div class="pd-thumbs">
+              <% shots.forEach((src, i) => { %>
+                <button type="button" class="pd-thumb <%= i === 0 ? 'is-active' : '' %>" data-src="<%= src %>">
+                  <img src="<%= src %>" alt="<%= product.name %> view <%= i + 1 %>" loading="lazy" />
+                </button>
+              <% }) %>
+            </div>
+          <% } %>
         </div>
         <div class="reveal">
           <div class="pd-cat"><%= product.category %> Collection</div>
           <h1><%= product.name %></h1>
           <div class="pd-price">₹<%= product.price.toLocaleString('en-IN') %></div>
           <p class="pd-desc"><%= product.description %></p>
+          <div class="pd-actions">
+            <form action="/cart/add/<%= product.slug %>" method="POST" class="pd-cart-form">
+              <input type="number" name="qty" value="1" min="1" max="99" class="qty-input" aria-label="Quantity" />
+              <button type="submit" class="btn btn-gold">Add to Cart</button>
+            </form>
+            <button type="button" class="btn btn-outline-dark btn-disabled" disabled
+                    title="Online payment is coming soon — checkout will open once Razorpay is live.">
+              Buy Now <span class="soon-tag">soon</span>
+            </button>
+          </div>
+          <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. For now, add pieces to your cart or <a href="/contact">enquire</a> to reserve.</p>
           <div class="pd-actions">
             <% if (currentUser) { %>
               <form action="/wishlist/<%= product.slug %>/toggle" method="POST">
@@ -33,7 +54,7 @@
             <% } else { %>
               <a href="/login?next=/product/<%= product.slug %>" class="btn btn-outline-dark">♡ Sign in to Save</a>
             <% } %>
-            <a href="/contact" class="btn btn-gold">Enquire About This Piece</a>
+            <a href="/contact" class="btn btn-outline-dark">Enquire About This Piece</a>
           </div>
           <div class="pd-meta">
             <div class="pd-meta-row"><span>Material</span><strong><%= product.category %>-tone setting, gold finish</strong></div>
@@ -63,5 +84,17 @@
   <% } %>
 
   <%- include('partials/footer') %>
+  <script>
+    (function () {
+      var main = document.getElementById("pd-main-image");
+      document.querySelectorAll(".pd-thumb").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (main) main.src = btn.dataset.src;
+          document.querySelectorAll(".pd-thumb").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

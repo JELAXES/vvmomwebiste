@@ -17,14 +17,40 @@
         </div>
       </div>
 
+      <%- include('../partials/admin-tabs') %>
+      <%- include('../partials/flash') %>
+
       <div class="stat-grid">
         <div class="stat-card"><div class="num"><%= stats.totalUsers %></div><div class="lbl">Registered Accounts</div></div>
         <div class="stat-card"><div class="num"><%= stats.totalProducts %></div><div class="lbl">Catalog Pieces</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalCollections %></div><div class="lbl">Collections</div></div>
+        <div class="stat-card"><div class="num">₹<%= stats.catalogValue.toLocaleString('en-IN') %></div><div class="lbl">Catalog Value</div></div>
         <div class="stat-card"><div class="num"><%= stats.totalMessages %></div><div class="lbl">Contact Messages</div></div>
         <div class="stat-card"><div class="num"><%= stats.unreadMessages %></div><div class="lbl">Unread Messages</div></div>
       </div>
 
-      <div class="section-title-row"><h2>Registered Users</h2></div>
+      <div class="section-title-row">
+        <h2>Collections</h2>
+        <a href="/admin/collections" class="btn btn-outline-dark btn-sm">Manage Collections</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Collection</th><th>Pieces</th><th>Value</th></tr></thead>
+          <tbody>
+            <% collections.forEach(c => { %>
+              <tr>
+                <td><a href="/admin/products?category=<%= encodeURIComponent(c.name) %>"><%= c.name %></a></td>
+                <td><%= c.count %></td>
+                <td>₹<%= c.value.toLocaleString('en-IN') %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title-row">
+        <h2>Registered Users</h2>
+      </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -46,7 +72,10 @@
         </table>
       </div>
 
-      <div class="section-title-row"><h2>Contact Messages</h2></div>
+      <div class="section-title-row">
+        <h2>Recent Contact Messages</h2>
+        <a href="/admin/messages" class="btn btn-outline-dark btn-sm">View All (<%= messages.length %>)</a>
+      </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -56,7 +85,7 @@
             <% if (messages.length === 0) { %>
               <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No messages yet.</td></tr>
             <% } %>
-            <% messages.forEach(m => { %>
+            <% messages.slice(0, 8).forEach(m => { %>
               <tr>
                 <td><%= m.name %><br/><span style="color:var(--text-muted); font-size:0.8rem;"><%= m.email %></span></td>
                 <td><%= m.subject || '—' %></td>
@@ -76,17 +105,20 @@
         </table>
       </div>
 
-      <div class="section-title-row"><h2>Catalog Overview</h2></div>
+      <div class="section-title-row">
+        <h2>Catalog Overview</h2>
+        <a href="/admin/products" class="btn btn-outline-dark btn-sm">Edit All <%= products.length %> Pieces</a>
+      </div>
       <div class="product-grid" style="margin-bottom:60px;">
         <% products.slice(0, 8).forEach(p => { %>
-          <div class="product-card">
+          <a class="product-card" href="/admin/products/<%= p.slug %>/edit" style="text-decoration:none;">
             <div class="product-media"><img src="<%= p.image %>" alt="<%= p.name %>" /></div>
             <div class="product-info">
               <div class="cat"><%= p.category %></div>
               <h3><%= p.name %></h3>
-              <div class="price-row"><span class="price">₹<%= p.price.toLocaleString('en-IN') %></span></div>
+              <div class="price-row"><span class="price">₹<%= p.price.toLocaleString('en-IN') %></span><span class="view-link">Edit →</span></div>
             </div>
-          </div>
+          </a>
         <% }) %>
       </div>
     </div>

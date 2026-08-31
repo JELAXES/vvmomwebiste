@@ -1,7 +1,13 @@
 const db = require("../db");
 
-function attachLocals(req, res, next) {
-  res.locals.currentUser = req.session.userId ? db.toPublicUser(db.findById(req.session.userId)) : null;
+async function attachLocals(req, res, next) {
+  try {
+    res.locals.currentUser = req.session.userId
+      ? db.toPublicUser(await db.findById(req.session.userId))
+      : null;
+  } catch (err) {
+    res.locals.currentUser = null;
+  }
   res.locals.isAdmin = Boolean(req.session.isAdmin);
   res.locals.flash = req.session.flash || null;
   req.session.flash = null;

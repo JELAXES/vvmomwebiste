@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Messages — Admin' }) %>
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <div class="eyebrow">Razzle Dazzle Studios</div>
+          <h1 style="margin:0;">Contact Messages</h1>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <a href="/" class="btn btn-outline-dark">View Site</a>
+          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
+        </div>
+      </div>
+
+      <%- include('../partials/admin-tabs') %>
+      <%- include('../partials/flash') %>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num"><%= messages.length %></div><div class="lbl">Total Messages</div></div>
+        <div class="stat-card"><div class="num"><%= unreadCount %></div><div class="lbl">Unread</div></div>
+      </div>
+
+      <% if (messages.length === 0) { %>
+        <div class="empty-state"><h3>No messages yet</h3><p>Enquiries from the contact form will appear here.</p></div>
+      <% } else { %>
+        <div class="msg-list">
+          <% messages.forEach(m => { %>
+            <article class="msg-card <%= m.read ? '' : 'is-unread' %>">
+              <header class="msg-head">
+                <div>
+                  <strong><%= m.name %></strong>
+                  <a href="mailto:<%= m.email %>"><%= m.email %></a>
+                </div>
+                <div class="msg-meta">
+                  <span class="tag-pill <%= m.read ? '' : 'unread' %>"><%= m.read ? 'Read' : 'Unread' %></span>
+                  <span><%= new Date(m.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %></span>
+                </div>
+              </header>
+              <div class="msg-subject"><%= m.subject || 'No subject' %></div>
+              <p class="msg-body"><%= m.message %></p>
+              <div class="msg-actions">
+                <% if (!m.read) { %>
+                  <form method="POST" action="/admin/messages/<%= m.id %>/read">
+                    <button class="btn btn-outline-dark btn-sm">Mark Read</button>
+                  </form>
+                <% } %>
+                <a href="mailto:<%= m.email %>?subject=Re: <%= encodeURIComponent(m.subject || 'Your enquiry') %>" class="btn btn-outline-dark btn-sm">Reply</a>
+                <form method="POST" action="/admin/messages/<%= m.id %>/delete"
+                      onsubmit="return confirm('Delete this message permanently?');">
+                  <button class="btn btn-outline-dark btn-sm">Delete</button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: product.name + ' — Admin' }) %>
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <div class="eyebrow">Razzle Dazzle Studios</div>
+          <h1 style="margin:0;">Edit Piece</h1>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <a href="/admin/products" class="btn btn-outline-dark">Back to Catalog</a>
+          <a href="/product/<%= product.slug %>" class="btn btn-outline-dark">View Live</a>
+        </div>
+      </div>
+
+      <%- include('../partials/admin-tabs') %>
+      <%- include('../partials/flash') %>
+
+      <div class="edit-grid">
+        <div>
+          <div class="edit-preview">
+            <img src="<%= product.image %>" alt="<%= product.name %>" />
+            <span class="tag-pill <%= product.edited ? '' : 'unread' %>"><%= product.edited ? 'Edited' : 'Original' %></span>
+          </div>
+
+          <h3 class="edit-sub">Gallery images</h3>
+          <% if ((product.gallery || []).length === 0) { %>
+            <p style="color:var(--text-muted); font-size:0.88rem;">No extra images yet. Add some below.</p>
+          <% } %>
+          <div class="gallery-grid">
+            <% (product.gallery || []).forEach(url => { %>
+              <div class="gallery-cell">
+                <img src="<%= url %>" alt="gallery image" />
+                <form method="POST" action="/admin/products/<%= product.slug %>/gallery/remove">
+                  <input type="hidden" name="url" value="<%= url %>" />
+                  <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
+                </form>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <div>
+          <form method="POST" action="/admin/products/<%= product.slug %>" enctype="multipart/form-data" class="admin-form">
+            <label>Name
+              <input type="text" name="name" value="<%= product.name %>" required />
+            </label>
+
+            <label>Collection
+              <input type="text" name="category" value="<%= product.category %>" list="category-list" required />
+              <datalist id="category-list">
+                <% categories.forEach(c => { %><option value="<%= c %>"></option><% }) %>
+              </datalist>
+            </label>
+
+            <label>Price (₹)
+              <input type="text" name="price" value="<%= product.price %>" inputmode="numeric" required />
+            </label>
+
+            <label>Description
+              <textarea name="description" rows="5"><%= product.description %></textarea>
+            </label>
+
+            <fieldset class="admin-fieldset">
+              <legend>Main image</legend>
+              <label class="thin">Upload a new file
+                <input type="file" name="image" accept="image/*" />
+              </label>
+              <label class="thin">…or paste an image URL / path
+                <input type="text" name="imageUrl" placeholder="/images/products/jewel-012.jpg or https://…" />
+              </label>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Add gallery images</legend>
+              <label class="thin">Upload one or more files
+                <input type="file" name="gallery" accept="image/*" multiple />
+              </label>
+              <label class="thin">…or add one by URL / path
+                <input type="text" name="galleryUrl" placeholder="/images/products/jewel-020.jpg or https://…" />
+              </label>
+            </fieldset>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-gold">Save Changes</button>
+            </div>
+          </form>
+
+          <form method="POST" action="/admin/products/<%= product.slug %>/reset" class="admin-reset"
+                onsubmit="return confirm('Reset this piece to its original name, collection, price, description and images?');">
+            <button type="submit" class="btn btn-outline-dark">Reset to Original</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>

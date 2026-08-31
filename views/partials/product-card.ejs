@@ -16,5 +16,14 @@
       <span class="price">₹<%= p.price.toLocaleString('en-IN') %></span>
       <a href="/product/<%= p.slug %>" class="view-link">View →</a>
     </div>
+    <div class="card-actions">
+      <form action="/cart/add/<%= p.slug %>" method="POST">
+        <button type="submit" class="btn btn-gold btn-sm btn-block">Add to Cart</button>
+      </form>
+      <button type="button" class="btn btn-outline-dark btn-sm btn-block btn-disabled" disabled
+              title="Online payment is coming soon — checkout will open once Razorpay is live.">
+        Buy Now <span class="soon-tag">soon</span>
+      </button>
+    </div>
   </div>
 </div>

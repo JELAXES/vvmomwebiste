@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Your Cart' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / Cart</div>
+      <h1>Your Cart</h1>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <%- include('partials/flash') %>
+
+      <% if (!items.length) { %>
+        <div class="empty-state">
+          <h3>Your cart is empty</h3>
+          <p>Add a piece you love and it will show up here.</p>
+          <a href="/collection" class="btn btn-gold" style="margin-top:20px;">Browse the Collection</a>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="data-table cart-table">
+            <thead>
+              <tr><th>Piece</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody>
+              <% items.forEach(function (it) { %>
+                <tr>
+                  <td>
+                    <div class="cart-piece">
+                      <a href="/product/<%= it.product.slug %>"><img src="<%= it.product.image %>" alt="<%= it.product.name %>" /></a>
+                      <div>
+                        <div class="cart-piece-cat"><%= it.product.category %></div>
+                        <a href="/product/<%= it.product.slug %>" class="cart-piece-name"><%= it.product.name %></a>
+                      </div>
+                    </div>
+                  </td>
+                  <td>₹<%= it.product.price.toLocaleString('en-IN') %></td>
+                  <td>
+                    <form action="/cart/update/<%= it.product.slug %>" method="POST" class="cart-qty-form">
+                      <input type="number" name="qty" value="<%= it.qty %>" min="0" max="99" class="qty-input" aria-label="Quantity" />
+                      <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+                    </form>
+                  </td>
+                  <td>₹<%= it.lineTotal.toLocaleString('en-IN') %></td>
+                  <td>
+                    <form action="/cart/remove/<%= it.product.slug %>" method="POST">
+                      <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-summary-inner">
+            <div class="cart-total-row">
+              <span>Subtotal (<%= count %> item<%= count === 1 ? '' : 's' %>)</span>
+              <strong>₹<%= subtotal.toLocaleString('en-IN') %></strong>
+            </div>
+            <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. <strong>Buy Now</strong> is disabled until then — you can still reserve pieces through an enquiry.</p>
+            <div class="cart-actions">
+              <button type="button" class="btn btn-gold btn-disabled" disabled
+                      title="Online payment is coming soon — checkout will open once Razorpay is live.">
+                Buy Now <span class="soon-tag">soon</span>
+              </button>
+              <a href="/contact" class="btn btn-outline-dark">Enquire to Reserve</a>
+              <a href="/collection" class="btn btn-outline-dark">Continue Shopping</a>
+              <form action="/cart/clear" method="POST">
+                <button type="submit" class="btn btn-outline-dark">Clear Cart</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

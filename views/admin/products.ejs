@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Catalog — Admin' }) %>
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <div class="eyebrow">Razzle Dazzle Studios</div>
+          <h1 style="margin:0;">Catalog</h1>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <a href="/" class="btn btn-outline-dark">View Site</a>
+          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
+        </div>
+      </div>
+
+      <%- include('../partials/admin-tabs') %>
+      <%- include('../partials/flash') %>
+
+      <form method="GET" action="/admin/products" class="admin-filter-bar">
+        <input type="text" name="q" value="<%= q %>" placeholder="Search name / slug / collection" />
+        <select name="category">
+          <option value="All" <%= activeCategory === 'All' ? 'selected' : '' %>>All collections</option>
+          <% categories.forEach(c => { %>
+            <option value="<%= c %>" <%= activeCategory === c ? 'selected' : '' %>><%= c %></option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn btn-outline-dark btn-sm">Filter</button>
+        <span style="color:var(--text-muted); font-size:0.85rem;">Showing <%= products.length %> of <%= allCount %></span>
+      </form>
+
+      <form method="POST" action="/admin/collections/move">
+        <div class="bulk-bar">
+          <strong>Bulk move selected to:</strong>
+          <select name="target">
+            <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
+            <option value="__new__">+ New collection…</option>
+          </select>
+          <input type="text" name="newCategory" placeholder="New collection name" />
+          <button type="submit" class="btn btn-gold btn-sm">Move</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="check-all" aria-label="Select all" /></th>
+                <th>Image</th><th>Name</th><th>Collection</th><th>Price</th><th>Gallery</th><th>State</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (products.length === 0) { %>
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No pieces match.</td></tr>
+              <% } %>
+              <% products.forEach(p => { %>
+                <tr>
+                  <td><input type="checkbox" name="slugs" value="<%= p.slug %>" class="row-check" /></td>
+                  <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb" /></td>
+                  <td><a href="/admin/products/<%= p.slug %>/edit"><%= p.name %></a><br/><span style="color:var(--text-muted); font-size:0.78rem;"><%= p.slug %></span></td>
+                  <td><%= p.category %></td>
+                  <td>₹<%= p.price.toLocaleString('en-IN') %></td>
+                  <td><%= (p.gallery || []).length %></td>
+                  <td><span class="tag-pill <%= p.edited ? '' : 'unread' %>"><%= p.edited ? 'Edited' : 'Original' %></span></td>
+                  <td><a href="/admin/products/<%= p.slug %>/edit" class="btn btn-outline-dark btn-sm">Edit</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script>
+    (function () {
+      var all = document.getElementById("check-all");
+      if (!all) return;
+      all.addEventListener("change", function () {
+        document.querySelectorAll(".row-check").forEach(function (c) { c.checked = all.checked; });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,23 +1,22 @@
-const fs = require("fs");
-const path = require("path");
-const crypto = require("crypto");
+const { getDb, toObjectId } = require("./mongo");
 
-const FILE = path.join(__dirname, "data", "messages.json");
+// Contact-form submissions live in the `messages` collection.
 
-function readAll() {
-  if (!fs.existsSync(FILE)) return [];
-  const raw = fs.readFileSync(FILE, "utf-8").trim();
-  return raw ? JSON.parse(raw) : [];
+async function messages() {
+  return (await getDb()).collection("messages");
 }
 
-function writeAll(msgs) {
-  fs.writeFileSync(FILE, JSON.stringify(msgs, null, 2), "utf-8");
+function withId(m) {
+  return m ? { ...m, id: String(m._id) } : m;
 }
 
-function addMessage({ name, email, subject, message }) {
-  const msgs = readAll();
-  msgs.unshift({
-    id: crypto.randomUUID(),
+async function readAll() {
+  const list = await (await messages()).find().sort({ createdAt: -1 }).toArray();
+  return list.map(withId);
+}
+
+async function addMessage({ name, email, subject, message }) {
+  await (await messages()).insertOne({
     name,
     email,
     subject,
@@ -25,16 +24,18 @@ function addMessage({ name, email, subject, message }) {
     createdAt: new Date().toISOString(),
     read: false,
   });
-  writeAll(msgs);
 }
 
-function markRead(id) {
-  const msgs = readAll();
-  const m = msgs.find((x) => x.id === id);
-  if (m) {
-    m.read = true;
-    writeAll(msgs);
-  }
+async function markRead(id) {
+  const _id = toObjectId(id);
+  if (!_id) return;
+  await (await messages()).updateOne({ _id }, { $set: { read: true } });
 }
 
-module.exports = { readAll, addMessage, markRead };
+async function remove(id) {
+  const _id = toObjectId(id);
+  if (!_id) return;
+  await (await messages()).deleteOne({ _id });
+}
+
+module.exports = { readAll, addMessage, markRead, remove };
