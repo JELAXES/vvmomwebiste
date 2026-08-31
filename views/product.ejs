@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: product.name }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="page-hero" style="padding-bottom:0;">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/collection">Collection</a> / <%= product.category %></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="product-detail">
+        <div class="pd-media reveal-scale">
+          <img src="<%= product.image %>" alt="<%= product.name %>" />
+        </div>
+        <div class="reveal">
+          <div class="pd-cat"><%= product.category %> Collection</div>
+          <h1><%= product.name %></h1>
+          <div class="pd-price">₹<%= product.price.toLocaleString('en-IN') %></div>
+          <p class="pd-desc"><%= product.description %></p>
+          <div class="pd-actions">
+            <% if (currentUser) { %>
+              <form action="/wishlist/<%= product.slug %>/toggle" method="POST">
+                <button class="btn <%= inWishlist ? 'btn-gold' : 'btn-outline-dark' %>">
+                  <%= inWishlist ? '♥ Saved to Wishlist' : '♡ Add to Wishlist' %>
+                </button>
+              </form>
+            <% } else { %>
+              <a href="/login?next=/product/<%= product.slug %>" class="btn btn-outline-dark">♡ Sign in to Save</a>
+            <% } %>
+            <a href="/contact" class="btn btn-gold">Enquire About This Piece</a>
+          </div>
+          <div class="pd-meta">
+            <div class="pd-meta-row"><span>Material</span><strong><%= product.category %>-tone setting, gold finish</strong></div>
+            <div class="pd-meta-row"><span>Craft</span><strong>Hand-strung, in-house</strong></div>
+            <div class="pd-meta-row"><span>Availability</span><strong>One of one — final sale</strong></div>
+            <div class="pd-meta-row"><span>Care</span><strong>Store flat, away from moisture</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (related.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">You May Also Love</div>
+        <h2>More in <%= product.category %></h2>
+      </div>
+      <div class="product-grid stagger">
+        <% related.forEach(p => { %>
+          <%- include('partials/product-card', { p }) %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'My Account' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="account-shell">
+    <div class="container">
+      <%- include('partials/flash') %>
+      <div class="dash-header reveal">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <div class="avatar-circle"><%= user.name.charAt(0).toUpperCase() %></div>
+          <div>
+            <h1 style="margin-bottom:4px;"><%= user.name %></h1>
+            <p style="color:var(--text-muted); margin:0;"><%= user.email %> · Member since <%= new Date(user.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }) %></p>
+          </div>
+        </div>
+        <form method="POST" action="/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
+      </div>
+
+      <div class="stat-grid reveal">
+        <div class="stat-card"><div class="num"><%= wishlistProducts.length %></div><div class="lbl">Saved Pieces</div></div>
+        <div class="stat-card"><div class="num">Active</div><div class="lbl">Account Status</div></div>
+        <div class="stat-card"><div class="num">Free</div><div class="lbl">Membership Tier</div></div>
+      </div>
+
+      <div class="section-title-row reveal">
+        <h2>My Wishlist</h2>
+        <a href="/collection" class="view-link">Browse more →</a>
+      </div>
+
+      <% if (wishlistProducts.length === 0) { %>
+        <div class="empty-state">
+          <h3>Your wishlist is empty</h3>
+          <p>Tap the ♥ on any piece to save it here.</p>
+          <a href="/collection" class="btn btn-gold" style="margin-top:20px;">Discover Jewelry</a>
+        </div>
+      <% } else { %>
+        <div class="product-grid stagger" style="margin-bottom:90px;">
+          <% wishlistProducts.forEach(p => { %>
+            <%- include('partials/product-card', { p }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

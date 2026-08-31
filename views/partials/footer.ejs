@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:16px;">Razzle Dazzle <small>Studios</small></div>
+        <p>Handcrafted fine jewelry — necklaces, earrings and heirloom sets finished by our in-house artisans, one piece at a time.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Pinterest">✦</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/collection">All Jewelry</a></li>
+          <li><a href="/collection?category=Gold">Gold Collection</a></li>
+          <li><a href="/collection?category=Pearl">Pearl Edit</a></li>
+          <li><a href="/collection?category=Emerald">Emerald Sets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/account">My Account</a></li>
+          <li><a href="/admin/login">Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay In Touch</h4>
+        <p style="font-size:0.88rem;">Be first to know about new collections and private trunk shows.</p>
+        <form class="newsletter-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+          <input type="email" placeholder="Your email" required />
+          <button type="submit" class="btn btn-gold btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <%= new Date().getFullYear() %> Razzle Dazzle Studios. All rights reserved.</span>
+      <span>Crafted with ✦ gold, thread &amp; patience.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/main.js"></script>

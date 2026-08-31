@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Sign In' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / Sign In</div>
+      <h1>Welcome Back</h1>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="form-shell reveal-scale">
+        <% if (formError) { %><div class="alert alert-error"><%= formError %></div><% } %>
+        <%- include('partials/flash') %>
+        <form method="POST" action="/login">
+          <input type="hidden" name="next" value="<%= next %>" />
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="<%= values.email || '' %>" required autofocus />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Sign In</button>
+        </form>
+        <p class="form-alt">New here? <a href="/register">Create an account</a></p>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

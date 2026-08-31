@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Fine Jewelry, Handcrafted' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="hero">
+    <div class="hero-slides">
+      <% hero.forEach((p, i) => { %>
+        <div class="hero-slide <%= i === 0 ? 'is-active' : '' %>" style="background-image:url('<%= p.hero %>');"></div>
+      <% }) %>
+    </div>
+    <div class="hero-content container">
+      <div class="eyebrow reveal in-view">The Razzle Dazzle Edit</div>
+      <h1 class="reveal in-view">Jewelry that <span class="gold-text">catches the light</span><br/>and holds the moment</h1>
+      <p class="hero-sub reveal in-view">One-of-one necklaces, earrings and heirloom sets — hand strung with emerald, pearl, ruby and gold by our in-house artisans.</p>
+      <div class="hero-cta reveal in-view">
+        <a href="/collection" class="btn btn-gold">Explore Collection</a>
+        <a href="/about" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <% hero.forEach((p, i) => { %>
+        <button class="hero-dot <%= i === 0 ? 'is-active' : '' %>"></button>
+      <% }) %>
+    </div>
+    <div class="scroll-cue"><span></span>Scroll</div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <% for (let r = 0; r < 2; r++) { %>
+        <span>Emerald</span><span>Pearl</span><span>Gold</span><span>Ruby</span><span>Turquoise</span><span>Amethyst</span><span>Citrine</span><span>Diamond</span>
+      <% } %>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Curated Selection</div>
+        <h2>Featured Pieces</h2>
+        <p>A rotating edit of our most-loved sets — each photographed in-house and finished by hand.</p>
+      </div>
+      <div class="product-grid stagger">
+        <% featured.forEach(p => { %>
+          <%- include('partials/product-card', { p }) %>
+        <% }) %>
+      </div>
+      <div style="text-align:center; margin-top:56px;">
+        <a href="/collection" class="btn btn-outline-dark reveal">View Full Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="value-strip">
+        <div class="value-item reveal"><div class="value-icon">✦</div><h4>Handcrafted</h4><p>Every piece strung and set by our own jewellers.</p></div>
+        <div class="value-item reveal"><div class="value-icon">◈</div><h4>One-of-One</h4><p>Limited stones. Once it's sold, it doesn't come back.</p></div>
+        <div class="value-item reveal"><div class="value-icon">⬡</div><h4>Certified Gold</h4><p>Every gold-tone piece is hallmark verified.</p></div>
+        <div class="value-item reveal"><div class="value-icon">❖</div><h4>Concierge Styling</h4><p>Personal styling for weddings &amp; events.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Shop by Stone</div>
+        <h2>Find Your Color</h2>
+      </div>
+      <div class="chip-row reveal">
+        <% ['Emerald','Turquoise','Ruby','Gold','Pearl','Amethyst','Citrine','Onyx','Diamond','Rose','Sapphire'].forEach(c => { %>
+          <a href="/collection?category=<%= c %>" class="chip"><%= c %></a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="form-shell wide reveal-scale" style="text-align:center; border-color: var(--gold);">
+        <div class="eyebrow">Join The List</div>
+        <h2>Private access to new drops</h2>
+        <p style="color:var(--text-muted); margin-bottom:26px;">Sign up for a free account to save favorites, track your wishlist, and get early access to new collections.</p>
+        <div class="hero-cta">
+          <a href="/register" class="btn btn-gold">Create Account</a>
+          <a href="/collection" class="btn btn-outline-dark">Browse Jewelry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

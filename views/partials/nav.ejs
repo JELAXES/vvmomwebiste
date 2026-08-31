@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Razzle Dazzle <small>Studios</small></a>
+    <nav class="main-nav">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+      <a href="/collection" class="<%= currentPath.startsWith('/collection') ? 'active' : '' %>">Collection</a>
+      <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+      <a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <% if (currentUser) { %>
+        <a href="/account" class="icon-link" title="My account">👤</a>
+      <% } else { %>
+        <a href="/login" class="icon-link" title="Sign in">👤</a>
+      <% } %>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>

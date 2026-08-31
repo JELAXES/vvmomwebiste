@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Admin Dashboard' }) %>
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <div class="eyebrow">Razzle Dazzle Studios</div>
+          <h1 style="margin:0;">Admin Dashboard</h1>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <a href="/" class="btn btn-outline-dark">View Site</a>
+          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num"><%= stats.totalUsers %></div><div class="lbl">Registered Accounts</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalProducts %></div><div class="lbl">Catalog Pieces</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalMessages %></div><div class="lbl">Contact Messages</div></div>
+        <div class="stat-card"><div class="num"><%= stats.unreadMessages %></div><div class="lbl">Unread Messages</div></div>
+      </div>
+
+      <div class="section-title-row"><h2>Registered Users</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Joined</th><th>Wishlist</th></tr>
+          </thead>
+          <tbody>
+            <% if (users.length === 0) { %>
+              <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No customer accounts yet.</td></tr>
+            <% } %>
+            <% users.forEach(u => { %>
+              <tr>
+                <td><%= u.name %></td>
+                <td><%= u.email %></td>
+                <td><%= new Date(u.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'short', day:'numeric' }) %></td>
+                <td><%= (u.wishlist || []).length %> item<%= (u.wishlist || []).length === 1 ? '' : 's' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title-row"><h2>Contact Messages</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% if (messages.length === 0) { %>
+              <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No messages yet.</td></tr>
+            <% } %>
+            <% messages.forEach(m => { %>
+              <tr>
+                <td><%= m.name %><br/><span style="color:var(--text-muted); font-size:0.8rem;"><%= m.email %></span></td>
+                <td><%= m.subject || '—' %></td>
+                <td style="max-width:280px; white-space:normal;"><%= m.message %></td>
+                <td><%= new Date(m.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'short', day:'numeric' }) %></td>
+                <td><span class="tag-pill <%= m.read ? '' : 'unread' %>"><%= m.read ? 'Read' : 'Unread' %></span></td>
+                <td>
+                  <% if (!m.read) { %>
+                    <form method="POST" action="/admin/messages/<%= m.id %>/read">
+                      <button class="btn btn-outline-dark btn-sm">Mark Read</button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title-row"><h2>Catalog Overview</h2></div>
+      <div class="product-grid" style="margin-bottom:60px;">
+        <% products.slice(0, 8).forEach(p => { %>
+          <div class="product-card">
+            <div class="product-media"><img src="<%= p.image %>" alt="<%= p.name %>" /></div>
+            <div class="product-info">
+              <div class="cat"><%= p.category %></div>
+              <h3><%= p.name %></h3>
+              <div class="price-row"><span class="price">₹<%= p.price.toLocaleString('en-IN') %></span></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>
