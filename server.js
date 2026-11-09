@@ -12,6 +12,7 @@ const db = require("./db");
 const mongo = require("./mongo");
 const messages = require("./messages");
 const cart = require("./cart");
+const payments = require("./payments");
 const products = require("./products");
 const {
   getProducts,
@@ -30,7 +31,7 @@ const { attachLocals, requireAuth, requireAdmin, setFlash } = require("./middlew
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const ADMIN_USERNAME = "admin";
+const ADMIN_USERNAME = "admin@admin.com";
 const ADMIN_PASSWORD = "admin123";
 
 // Wrap async route handlers so rejected promises reach the error middleware
@@ -105,6 +106,9 @@ app.use((req, res, next) => {
   res.locals.siteName = "Razzle Dazzle Studios";
   res.locals.currentPath = req.path;
   res.locals.cartCount = cart.cartCount(req.session);
+  // Only the public key id reaches templates; the secret stays in payments.js.
+  res.locals.paymentsEnabled = payments.isEnabled;
+  res.locals.razorpayKeyId = payments.KEY_ID;
   next();
 });
 
@@ -190,6 +194,127 @@ app.post("/cart/clear", (req, res) => {
   cart.clear(req.session);
   res.redirect("/cart");
 });
+
+// ---------- Payments (Razorpay Standard Checkout) ----------
+
+// Shared by the cart checkout and the admin ₹1 test: create the Razorpay order,
+// record it, and remember it on the session so /api/verify-payment can match it.
+async function startCheckout(req, res, { amount, items, notes, kind, customer }) {
+  let order;
+  try {
+    order = await payments.createOrder({
+      amount,
+      currency: "INR",
+      receipt: `rds_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
+      notes,
+    });
+  } catch (err) {
+    return res.status(err.status || 500).json({ error: err.message });
+  }
+
+  await payments.recordOrder({
+    razorpayOrderId: order.id,
+    receipt: order.receipt,
+    amount: order.amount,
+    currency: order.currency,
+    items,
+    kind,
+    userId: req.session.userId || null,
+  });
+  req.session.pendingOrder = { id: order.id, amount: order.amount, kind };
+
+  res.json({ order_id: order.id, amount: order.amount, currency: order.currency, customer });
+}
+
+// Creates a Razorpay order for the current cart. The amount is computed here
+// from catalog prices — any amount sent by the browser is ignored.
+app.post(
+  "/api/create-order",
+  wrap(async (req, res) => {
+    const { items, subtotal } = cart.cartDetailed(req.session);
+    if (!items.length) return res.status(400).json({ error: "Your cart is empty." });
+
+    const amount = Math.round(subtotal * 100); // rupees -> paise
+    if (amount < payments.MIN_AMOUNT_PAISE) {
+      return res.status(400).json({ error: "Order amount must be at least ₹1." });
+    }
+
+    const user = res.locals.currentUser;
+    await startCheckout(req, res, {
+      amount,
+      kind: "cart",
+      items: items.map((i) => ({
+        slug: i.product.slug,
+        name: i.product.name,
+        price: i.product.price,
+        qty: i.qty,
+      })),
+      notes: { items: items.map((i) => `${i.product.slug} x${i.qty}`).join(", ").slice(0, 250) },
+      customer: user ? { name: user.name, email: user.email } : null,
+    });
+  })
+);
+
+// Admin-only ₹1 (100 paise) payment to check the gateway end to end.
+app.post(
+  "/api/admin/test-order",
+  wrap(async (req, res) => {
+    if (!req.session.isAdmin) return res.status(401).json({ error: "Admin sign-in required." });
+    await startCheckout(req, res, {
+      amount: payments.MIN_AMOUNT_PAISE,
+      kind: "test",
+      items: [],
+      notes: { purpose: "Admin ₹1 test payment" },
+      customer: null,
+    });
+  })
+);
+
+// Verifies the checkout signature. Only a matching signature marks the order paid.
+app.post(
+  "/api/verify-payment",
+  wrap(async (req, res) => {
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ success: false, error: "Missing payment details." });
+    }
+    const pending = req.session.pendingOrder;
+    if (!pending || pending.id !== razorpay_order_id) {
+      return res.status(400).json({ success: false, error: "Unknown order for this session." });
+    }
+    const valid = payments.verifySignature({
+      orderId: razorpay_order_id,
+      paymentId: razorpay_payment_id,
+      signature: razorpay_signature,
+    });
+    if (!valid) {
+      return res.status(400).json({ success: false, error: "Payment verification failed." });
+    }
+
+    await payments.markPaid(razorpay_order_id, razorpay_payment_id);
+    req.session.pendingOrder = null;
+    if (pending.kind === "test") {
+      setFlash(req, "success", `₹1 test payment succeeded. Payment ID: ${razorpay_payment_id}`);
+    } else {
+      cart.clear(req.session);
+      setFlash(req, "success", `Payment received — thank you! Payment ID: ${razorpay_payment_id}`);
+    }
+    res.json({ success: true, payment_id: razorpay_payment_id });
+  })
+);
+
+// Best-effort record of a failed attempt (from the checkout's payment.failed event).
+app.post(
+  "/api/payment-failed",
+  wrap(async (req, res) => {
+    const { razorpay_order_id, reason } = req.body || {};
+    const pending = req.session.pendingOrder;
+    if (pending && pending.id === razorpay_order_id) {
+      await payments.markFailed(razorpay_order_id, String(reason || "").slice(0, 300));
+    }
+    res.json({ ok: true });
+  })
+);
 
 app.get("/about", (req, res) => res.render("about"));
 
@@ -491,6 +616,9 @@ app.post(
 // ---------- Errors (e.g. bad upload) ----------
 app.use((err, req, res, next) => {
   console.error(err);
+  if (req.path.startsWith("/api/")) {
+    return res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
   const msg =
     err && err.code === "LIMIT_FILE_SIZE"
       ? "That image is too large (max 6 MB)."

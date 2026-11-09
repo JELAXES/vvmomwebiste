@@ -30,6 +30,27 @@
       </div>
 
       <div class="section-title-row">
+        <h2>Payments</h2>
+      </div>
+      <% if (paymentsEnabled) { %>
+        <p class="pd-payment-note">
+          Run a ₹1 payment through Razorpay to check checkout end to end.
+          <% if (razorpayKeyId.startsWith('rzp_test_')) { %>
+            <strong>Test mode:</strong> no real money moves. Use test UPI <code>success@razorpay</code> or a Razorpay test card.
+          <% } else { %>
+            <strong>Live mode:</strong> this charges ₹1 for real (refund it from the Razorpay dashboard).
+          <% } %>
+        </p>
+        <div id="pay-error" class="alert alert-error" role="alert" hidden></div>
+        <button type="button" id="pay-btn" class="btn btn-gold" data-key="<%= razorpayKeyId %>"
+                data-order-url="/api/admin/test-order" data-success-url="/admin" data-description="₹1 test payment">
+          Make ₹1 Test Payment
+        </button>
+      <% } else { %>
+        <p class="pd-payment-note">Razorpay isn't configured — set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.</p>
+      <% } %>
+
+      <div class="section-title-row">
         <h2>Collections</h2>
         <a href="/admin/collections" class="btn btn-outline-dark btn-sm">Manage Collections</a>
       </div>
@@ -124,5 +145,9 @@
     </div>
   </div>
   <script src="/js/main.js"></script>
+  <% if (paymentsEnabled) { %>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/checkout.js"></script>
+  <% } %>
 </body>
 </html>

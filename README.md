@@ -31,16 +31,22 @@ Check connectivity any time: `node scripts/mongo-check.js`
 
 - **Customers**: sign up at `/register` (passwords hashed with bcrypt). Sign in at
   `/login`, manage a wishlist and see cart-ready pieces at `/account`.
-- **Admin**: `/admin/login` — username `admin`, password `admin123`. Seeded into the
+- **Admin**: `/admin/login` — email `admin@admin.com`, password `admin123`. Seeded into the
   MongoDB `users` collection on first boot; change the password in the DB for
   anything real. The dashboard covers customers, contact-form messages, a full
   catalog editor, and collection management.
 
 ## Cart & checkout
 
-- Every piece has **Add to Cart** (session cart, no login needed) and a **Buy Now**
-  button that is intentionally disabled until Razorpay is wired in.
-- Cart lives at `/cart`.
+- Every piece has **Add to Cart** (session cart, no login needed) and **Buy Now**
+  (adds the piece and opens the cart).
+- Cart lives at `/cart`; its **Buy Now** button pays via Razorpay Standard Checkout:
+  - `POST /api/create-order` — builds a Razorpay order from the session cart (amount is
+    computed server-side from catalog prices) and records it in the `orders` collection.
+  - `POST /api/verify-payment` — checks `HMAC-SHA256(order_id|payment_id, KEY_SECRET)`;
+    only a matching signature marks the order `paid` and clears the cart.
+  - Requires `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `.env`. Without them, Buy Now
+    falls back to the disabled "coming soon" state.
 
 ## Admin dashboard
 

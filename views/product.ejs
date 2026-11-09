@@ -37,13 +37,22 @@
             <form action="/cart/add/<%= product.slug %>" method="POST" class="pd-cart-form">
               <input type="number" name="qty" value="1" min="1" max="99" class="qty-input" aria-label="Quantity" />
               <button type="submit" class="btn btn-gold">Add to Cart</button>
+              <% if (paymentsEnabled) { %>
+                <button type="submit" name="redirect" value="cart" class="btn btn-outline-dark">Buy Now</button>
+              <% } %>
             </form>
-            <button type="button" class="btn btn-outline-dark btn-disabled" disabled
-                    title="Online payment is coming soon — checkout will open once Razorpay is live.">
-              Buy Now <span class="soon-tag">soon</span>
-            </button>
+            <% if (!paymentsEnabled) { %>
+              <button type="button" class="btn btn-outline-dark btn-disabled" disabled
+                      title="Online payment is coming soon — checkout will open once Razorpay is live.">
+                Buy Now <span class="soon-tag">soon</span>
+              </button>
+            <% } %>
           </div>
-          <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. For now, add pieces to your cart or <a href="/contact">enquire</a> to reserve.</p>
+          <% if (paymentsEnabled) { %>
+            <p class="pd-payment-note">💳 Pay securely by card, UPI, netbanking or wallet via Razorpay at checkout.</p>
+          <% } else { %>
+            <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. For now, add pieces to your cart or <a href="/contact">enquire</a> to reserve.</p>
+          <% } %>
           <div class="pd-actions">
             <% if (currentUser) { %>
               <form action="/wishlist/<%= product.slug %>/toggle" method="POST">

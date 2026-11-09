@@ -20,10 +20,17 @@
       <form action="/cart/add/<%= p.slug %>" method="POST">
         <button type="submit" class="btn btn-gold btn-sm btn-block">Add to Cart</button>
       </form>
-      <button type="button" class="btn btn-outline-dark btn-sm btn-block btn-disabled" disabled
-              title="Online payment is coming soon — checkout will open once Razorpay is live.">
-        Buy Now <span class="soon-tag">soon</span>
-      </button>
+      <% if (paymentsEnabled) { %>
+        <form action="/cart/add/<%= p.slug %>" method="POST">
+          <input type="hidden" name="redirect" value="cart" />
+          <button type="submit" class="btn btn-outline-dark btn-sm btn-block">Buy Now</button>
+        </form>
+      <% } else { %>
+        <button type="button" class="btn btn-outline-dark btn-sm btn-block btn-disabled" disabled
+                title="Online payment is coming soon — checkout will open once Razorpay is live.">
+          Buy Now <span class="soon-tag">soon</span>
+        </button>
+      <% } %>
     </div>
   </div>
 </div>

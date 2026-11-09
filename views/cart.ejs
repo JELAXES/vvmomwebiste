@@ -66,12 +66,23 @@
               <span>Subtotal (<%= count %> item<%= count === 1 ? '' : 's' %>)</span>
               <strong>₹<%= subtotal.toLocaleString('en-IN') %></strong>
             </div>
-            <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. <strong>Buy Now</strong> is disabled until then — you can still reserve pieces through an enquiry.</p>
+            <% if (paymentsEnabled) { %>
+              <p class="pd-payment-note">💳 Pay securely by card, UPI, netbanking or wallet via Razorpay.</p>
+              <div id="pay-error" class="alert alert-error" role="alert" hidden></div>
+            <% } else { %>
+              <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. <strong>Buy Now</strong> is disabled until then — you can still reserve pieces through an enquiry.</p>
+            <% } %>
             <div class="cart-actions">
-              <button type="button" class="btn btn-gold btn-disabled" disabled
-                      title="Online payment is coming soon — checkout will open once Razorpay is live.">
-                Buy Now <span class="soon-tag">soon</span>
-              </button>
+              <% if (paymentsEnabled) { %>
+                <button type="button" id="pay-btn" class="btn btn-gold" data-key="<%= razorpayKeyId %>">
+                  Buy Now · ₹<%= subtotal.toLocaleString('en-IN') %>
+                </button>
+              <% } else { %>
+                <button type="button" class="btn btn-gold btn-disabled" disabled
+                        title="Online payment is coming soon — checkout will open once Razorpay is live.">
+                  Buy Now <span class="soon-tag">soon</span>
+                </button>
+              <% } %>
               <a href="/contact" class="btn btn-outline-dark">Enquire to Reserve</a>
               <a href="/collection" class="btn btn-outline-dark">Continue Shopping</a>
               <form action="/cart/clear" method="POST">
@@ -85,5 +96,9 @@
   </section>
 
   <%- include('partials/footer') %>
+  <% if (paymentsEnabled && items.length) { %>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/checkout.js"></script>
+  <% } %>
 </body>
 </html>

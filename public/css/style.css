@@ -485,6 +485,7 @@ section { position: relative; }
   font-size: 0.9rem;
 }
 .alert-error { background: #fbe4e0; color: #8a3220; border: 1px solid #eab6a8; }
+.alert[hidden] { display: none; }
 .alert-success { background: #e9f3e3; color: #2c5722; border: 1px solid #b9dba7; }
 
 /* ---------- Footer ---------- */
