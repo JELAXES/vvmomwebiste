@@ -53,26 +53,45 @@ function verifySignature({ orderId, paymentId, signature }) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-// ----- Order records (skipped quietly when MongoDB isn't configured) -----
+// ----- Order records -----
+// Best-effort: a database outage must never block a customer's payment
+// (Razorpay's dashboard remains the source of truth).
 
-async function recordOrder(doc) {
-  if (!mongo.isEnabled) return;
-  await (await orders()).insertOne({ ...doc, status: "created", createdAt: new Date().toISOString() });
+let dbReady = mongo.isEnabled;
+function setDbReady(ready) {
+  dbReady = Boolean(ready);
 }
 
-async function markPaid(razorpayOrderId, paymentId) {
-  if (!mongo.isEnabled) return;
-  await (await orders()).updateOne(
-    { razorpayOrderId },
-    { $set: { status: "paid", paymentId, paidAt: new Date().toISOString() } }
+async function bestEffort(label, fn) {
+  if (!dbReady) return;
+  try {
+    await fn(await orders());
+  } catch (err) {
+    console.error(`Order ${label} not recorded:`, err.message);
+  }
+}
+
+function recordOrder(doc) {
+  return bestEffort("create", (col) =>
+    col.insertOne({ ...doc, status: "created", createdAt: new Date().toISOString() })
   );
 }
 
-async function markFailed(razorpayOrderId, reason) {
-  if (!mongo.isEnabled) return;
-  await (await orders()).updateOne(
-    { razorpayOrderId, status: "created" },
-    { $set: { status: "failed", failureReason: reason || "", updatedAt: new Date().toISOString() } }
+function markPaid(razorpayOrderId, paymentId) {
+  return bestEffort("paid", (col) =>
+    col.updateOne(
+      { razorpayOrderId },
+      { $set: { status: "paid", paymentId, paidAt: new Date().toISOString() } }
+    )
+  );
+}
+
+function markFailed(razorpayOrderId, reason) {
+  return bestEffort("failed", (col) =>
+    col.updateOne(
+      { razorpayOrderId, status: "created" },
+      { $set: { status: "failed", failureReason: reason || "", updatedAt: new Date().toISOString() } }
+    )
   );
 }
 
@@ -80,6 +99,7 @@ module.exports = {
   KEY_ID,
   isEnabled,
   MIN_AMOUNT_PAISE,
+  setDbReady,
   createOrder,
   verifySignature,
   recordOrder,

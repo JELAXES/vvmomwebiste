@@ -85,13 +85,17 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-app.use(
-  session({
+// Sessions are configured in start(): MongoDB-backed when the database is
+// reachable, in-memory otherwise (so a dead DB can't crash the whole site).
+let dbReady = false;
+let sessionMiddleware = null;
+function buildSession(useMongo) {
+  return session({
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 * 14 },
-    store: mongo.isEnabled
+    store: useMongo
       ? MongoStore.create({
           clientPromise: mongo.getClient(),
           dbName: mongo.DB_NAME,
@@ -99,8 +103,9 @@ app.use(
           ttl: 60 * 60 * 24 * 14,
         })
       : undefined,
-  })
-);
+  });
+}
+app.use((req, res, next) => sessionMiddleware(req, res, next));
 app.use(wrap(attachLocals));
 app.use((req, res, next) => {
   res.locals.siteName = "Razzle Dazzle Studios";
@@ -421,13 +426,24 @@ app.post(
   "/admin/login",
   wrap(async (req, res) => {
     const { username, password } = req.body;
-    const user = await db.findByEmail(username || "");
-    const ok = user && user.role === "admin" && db.verifyPassword(user, password || "");
+    const email = String(username || "").trim().toLowerCase();
+
+    // The built-in admin always works, even if MongoDB is down.
+    const builtIn = email === ADMIN_USERNAME && password === ADMIN_PASSWORD;
+    let user = null;
+    if (!builtIn && dbReady) {
+      try {
+        user = await db.findByEmail(email);
+      } catch (err) {
+        console.error("Admin login lookup failed:", err.message);
+      }
+    }
+    const ok = builtIn || (user && user.role === "admin" && db.verifyPassword(user, password || ""));
     if (!ok) {
       return res.render("admin/login", { formError: "Invalid admin credentials." });
     }
     req.session.isAdmin = true;
-    req.session.adminId = user.id;
+    req.session.adminId = user ? user.id : "builtin-admin";
     res.redirect("/admin");
   })
 );
@@ -442,10 +458,18 @@ app.get(
   "/admin",
   requireAdmin,
   wrap(async (req, res) => {
-    const users = (await db.allUsersPublic()).sort(
+    // Fall back to empty lists if MongoDB is unavailable, so the dashboard still loads.
+    const safe = (p) => (dbReady ? p().catch((err) => (console.error(err.message), [])) : Promise.resolve([]));
+    const users = (await safe(() => db.allUsersPublic())).sort(
       (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
     );
-    const allMessages = await messages.readAll();
+    const allMessages = await safe(() => messages.readAll());
+    if (!dbReady && !res.locals.flash) {
+      res.locals.flash = {
+        type: "error",
+        message: "Database is offline — check MONGODB_URI in .env. Customers, messages and catalog edits are unavailable.",
+      };
+    }
     const products = getProducts();
     const collections = getCollections();
     res.render("admin/dashboard", {
@@ -635,19 +659,27 @@ app.use((req, res) => res.status(404).render("404"));
 
 async function start() {
   if (mongo.isEnabled) {
-    try {
-      await db.ensureIndexes();
-      await db.ensureAdmin({ username: ADMIN_USERNAME, password: ADMIN_PASSWORD });
-      const r = await mongo.ping();
-      console.log(r.ok ? `MongoDB connected (db: ${r.db})` : `MongoDB not connected: ${r.error}`);
-    } catch (err) {
-      console.error("MongoDB setup failed:", err.message);
+    const r = await mongo.ping();
+    if (r.ok) {
+      dbReady = true;
+      console.log(`MongoDB connected (db: ${r.db})`);
+      try {
+        await db.ensureIndexes();
+        await db.ensureAdmin({ username: ADMIN_USERNAME, password: ADMIN_PASSWORD });
+      } catch (err) {
+        console.error("MongoDB setup failed:", err.message);
+      }
+    } else {
+      console.error(`MongoDB not connected: ${r.error}`);
+      console.error("Running without a database (in-memory sessions). Fix MONGODB_URI in .env.");
     }
   } else {
     console.warn("MONGODB_URI not set — running without a database.");
   }
+  sessionMiddleware = buildSession(dbReady);
+  payments.setDbReady(dbReady);
 
-  await products.init();
+  if (dbReady) await products.init();
 
   app.listen(PORT, () => {
     console.log(`Razzle Dazzle Studios running at http://localhost:${PORT}`);
