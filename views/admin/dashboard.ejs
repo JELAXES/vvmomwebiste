@@ -23,7 +23,7 @@
       <div class="stat-grid">
         <div class="stat-card"><div class="num"><%= stats.totalUsers %></div><div class="lbl">Registered Accounts</div></div>
         <div class="stat-card"><div class="num"><%= stats.totalProducts %></div><div class="lbl">Catalog Pieces</div></div>
-        <div class="stat-card"><div class="num"><%= stats.totalCollections %></div><div class="lbl">Collections</div></div>
+        <div class="stat-card"><div class="num"><%= stats.totalCollections %></div><div class="lbl">Types</div></div>
         <div class="stat-card"><div class="num">₹<%= stats.catalogValue.toLocaleString('en-IN') %></div><div class="lbl">Catalog Value</div></div>
         <div class="stat-card"><div class="num"><%= stats.totalMessages %></div><div class="lbl">Contact Messages</div></div>
         <div class="stat-card"><div class="num"><%= stats.unreadMessages %></div><div class="lbl">Unread Messages</div></div>
@@ -51,12 +51,12 @@
       <% } %>
 
       <div class="section-title-row">
-        <h2>Collections</h2>
-        <a href="/admin/collections" class="btn btn-outline-dark btn-sm">Manage Collections</a>
+        <h2>Product Types</h2>
+        <a href="/admin/collections" class="btn btn-outline-dark btn-sm">Manage Types</a>
       </div>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Collection</th><th>Pieces</th><th>Value</th></tr></thead>
+          <thead><tr><th>Type</th><th>Pieces</th><th>Value</th></tr></thead>
           <tbody>
             <% collections.forEach(c => { %>
               <tr>

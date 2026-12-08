@@ -1,7 +1,8 @@
+<% const isNewPiece = !product; const p = product || { name: '', category: 'Necklaces', color: '', price: '', description: '', gallery: [], featured: false, hidden: false, isNew: true }; %>
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { title: product.name + ' — Admin' }) %>
+  <%- include('../partials/head', { title: (isNewPiece ? 'Add Piece' : p.name) + ' — Admin' }) %>
 </head>
 <body>
   <div class="admin-shell">
@@ -9,11 +10,11 @@
       <div class="dash-header">
         <div>
           <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Edit Piece</h1>
+          <h1 style="margin:0;"><%= isNewPiece ? 'Add a New Piece' : 'Edit Piece' %></h1>
         </div>
-        <div style="display:flex; gap:12px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <a href="/admin/products" class="btn btn-outline-dark">Back to Catalog</a>
-          <a href="/product/<%= product.slug %>" class="btn btn-outline-dark">View Live</a>
+          <% if (!isNewPiece && !p.hidden) { %><a href="/product/<%= p.slug %>" class="btn btn-outline-dark">View Live</a><% } %>
         </div>
       </div>
 
@@ -22,52 +23,76 @@
 
       <div class="edit-grid">
         <div>
-          <div class="edit-preview">
-            <img src="<%= product.image %>" alt="<%= product.name %>" />
-            <span class="tag-pill <%= product.edited ? '' : 'unread' %>"><%= product.edited ? 'Edited' : 'Original' %></span>
-          </div>
+          <% if (!isNewPiece) { %>
+            <div class="edit-preview">
+              <img src="<%= p.image %>" alt="<%= p.name %>" />
+              <span class="tag-pill <%= p.hidden ? 'hidden-pill' : (p.edited ? '' : 'unread') %>"><%= p.hidden ? 'Hidden' : (p.edited ? 'Edited' : 'Original') %></span>
+            </div>
 
-          <h3 class="edit-sub">Gallery images</h3>
-          <% if ((product.gallery || []).length === 0) { %>
-            <p style="color:var(--text-muted); font-size:0.88rem;">No extra images yet. Add some below.</p>
+            <h3 class="edit-sub">Gallery images</h3>
+            <% if ((p.gallery || []).length === 0) { %>
+              <p style="color:var(--text-muted); font-size:0.88rem;">No extra images yet. Add some in the form.</p>
+            <% } %>
+            <div class="gallery-grid">
+              <% (p.gallery || []).forEach(url => { %>
+                <div class="gallery-cell">
+                  <img src="<%= url %>" alt="gallery image" />
+                  <form method="POST" action="/admin/products/<%= p.slug %>/gallery/remove">
+                    <input type="hidden" name="url" value="<%= url %>" />
+                    <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
+                  </form>
+                </div>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p style="color:var(--text-muted);">Fill in the details, upload a photo, and the piece goes straight into the shop. You can change everything later.</p>
           <% } %>
-          <div class="gallery-grid">
-            <% (product.gallery || []).forEach(url => { %>
-              <div class="gallery-cell">
-                <img src="<%= url %>" alt="gallery image" />
-                <form method="POST" action="/admin/products/<%= product.slug %>/gallery/remove">
-                  <input type="hidden" name="url" value="<%= url %>" />
-                  <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
-                </form>
-              </div>
-            <% }) %>
-          </div>
         </div>
 
         <div>
-          <form method="POST" action="/admin/products/<%= product.slug %>" enctype="multipart/form-data" class="admin-form">
+          <form method="POST" action="<%= isNewPiece ? '/admin/products/new' : '/admin/products/' + p.slug %>" enctype="multipart/form-data" class="admin-form">
             <label>Name
-              <input type="text" name="name" value="<%= product.name %>" required />
+              <input type="text" name="name" value="<%= p.name %>" placeholder="e.g. Pearl Drop Pendant Necklace" required />
             </label>
 
-            <label>Collection
-              <input type="text" name="category" value="<%= product.category %>" list="category-list" required />
-              <datalist id="category-list">
-                <% categories.forEach(c => { %><option value="<%= c %>"></option><% }) %>
-              </datalist>
-            </label>
+            <div class="row-2">
+              <label>Type
+                <select name="category" id="type-select">
+                  <% categories.forEach(c => { %>
+                    <option value="<%= c %>" <%= p.category === c ? 'selected' : '' %>><%= c %></option>
+                  <% }) %>
+                  <option value="__new__">+ New type…</option>
+                </select>
+                <input type="text" name="newCategory" id="type-new" placeholder="New type name, e.g. Anklets" style="display:none;" />
+              </label>
+
+              <label>Stone / colour
+                <input type="text" name="color" value="<%= p.color || '' %>" list="color-list" placeholder="e.g. Pearl, Ruby, Emerald" />
+                <datalist id="color-list">
+                  <% colors.forEach(c => { %><option value="<%= c %>"></option><% }) %>
+                </datalist>
+              </label>
+            </div>
 
             <label>Price (₹)
-              <input type="text" name="price" value="<%= product.price %>" inputmode="numeric" required />
+              <input type="text" name="price" value="<%= p.price %>" inputmode="numeric" required />
             </label>
 
             <label>Description
-              <textarea name="description" rows="5"><%= product.description %></textarea>
+              <textarea name="description" rows="5" placeholder="A short description customers will see"><%= p.description %></textarea>
             </label>
 
+            <div class="check-row">
+              <% if (!isNewPiece) { %>
+                <label><input type="checkbox" name="visible" <%= p.hidden ? '' : 'checked' %> /> Show in shop</label>
+                <label><input type="checkbox" name="isNew" <%= p.isNew ? 'checked' : '' %> /> “New” badge</label>
+              <% } %>
+              <label><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %> /> Featured on home page</label>
+            </div>
+
             <fieldset class="admin-fieldset">
-              <legend>Main image</legend>
-              <label class="thin">Upload a new file
+              <legend><%= isNewPiece ? 'Main image (required)' : 'Replace main image' %></legend>
+              <label class="thin">Upload a file
                 <input type="file" name="image" accept="image/*" />
               </label>
               <label class="thin">…or paste an image URL / path
@@ -86,18 +111,41 @@
             </fieldset>
 
             <div class="admin-form-actions">
-              <button type="submit" class="btn btn-gold">Save Changes</button>
+              <button type="submit" class="btn btn-gold"><%= isNewPiece ? 'Add to Shop' : 'Save Changes' %></button>
             </div>
           </form>
 
-          <form method="POST" action="/admin/products/<%= product.slug %>/reset" class="admin-reset"
-                onsubmit="return confirm('Reset this piece to its original name, collection, price, description and images?');">
-            <button type="submit" class="btn btn-outline-dark">Reset to Original</button>
-          </form>
+          <% if (!isNewPiece) { %>
+            <div class="admin-danger">
+              <form method="POST" action="/admin/products/<%= p.slug %>/reset"
+                    onsubmit="return confirm('Undo all edits to this piece and go back to its original details?');">
+                <button type="submit" class="btn btn-outline-dark btn-sm">Undo All Edits</button>
+              </form>
+              <% if (p.custom) { %>
+                <form method="POST" action="/admin/products/<%= p.slug %>/delete"
+                      onsubmit="return confirm('Delete this piece permanently?');">
+                  <button type="submit" class="btn btn-outline-dark btn-sm btn-danger">Delete Piece</button>
+                </form>
+              <% } %>
+            </div>
+          <% } %>
         </div>
       </div>
     </div>
   </div>
   <script src="/js/main.js"></script>
+  <script>
+    (function () {
+      var sel = document.getElementById("type-select");
+      var box = document.getElementById("type-new");
+      function sync() {
+        var isNew = sel.value === "__new__";
+        box.style.display = isNew ? "" : "none";
+        box.required = isNew;
+      }
+      sel.addEventListener("change", sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>

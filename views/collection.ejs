@@ -1,53 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Collection' }) %>
+  <%- include('partials/head', { title: activeCategory === 'All' ? 'Shop' : activeCategory }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero">
+  <section class="page-hero page-hero-compact">
     <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / Collection</div>
-      <h1>The Full Collection</h1>
+      <div class="breadcrumb"><a href="/">Home</a> / Shop<% if (activeCategory !== 'All') { %> / <%= activeCategory %><% } %></div>
+      <h1><%= activeCategory === 'All' ? 'Shop All Jewellery' : activeCategory %></h1>
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="shop-section">
     <div class="container">
-      <div class="toolbar reveal">
+      <% const qs = (cat) => '/collection?category=' + encodeURIComponent(cat) + (sort ? '&sort=' + encodeURIComponent(sort) : ''); %>
+      <nav class="type-row" aria-label="Shop by type">
+        <% categories.forEach(c => { %>
+          <a href="<%= qs(c) %>" class="type-chip <%= activeCategory === c ? 'is-active' : '' %>"><%= c === 'All' ? 'All' : c %></a>
+        <% }) %>
+      </nav>
+
+      <div class="shop-toolbar">
         <form class="search-box" method="GET" action="/collection">
           <input type="hidden" name="category" value="<%= activeCategory %>" />
+          <input type="hidden" name="sort" value="<%= sort %>" />
           <span class="ic">⌕</span>
-          <input type="text" name="q" value="<%= q %>" placeholder="Search jewelry..." />
+          <input type="search" name="q" value="<%= q %>" placeholder="Search jewellery…" aria-label="Search jewellery" />
         </form>
         <form method="GET" action="/collection">
           <input type="hidden" name="category" value="<%= activeCategory %>" />
           <input type="hidden" name="q" value="<%= q %>" />
-          <select class="sort-select" name="sort" onchange="this.form.submit()">
-            <option value="" <%= sort === '' ? 'selected' : '' %>>Sort: Featured</option>
+          <select class="sort-select" name="sort" onchange="this.form.submit()" aria-label="Sort">
+            <option value="" <%= sort === '' ? 'selected' : '' %>>Newest</option>
             <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: Low to High</option>
             <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: High to Low</option>
           </select>
         </form>
       </div>
 
-      <div class="chip-row reveal">
-        <% categories.forEach(c => { %>
-          <a href="/collection?category=<%= c %>&sort=<%= sort %>" class="chip <%= activeCategory === c ? 'is-active' : '' %>"><%= c %></a>
-        <% }) %>
-      </div>
-
-      <p style="text-align:center; color:var(--text-muted); margin-bottom:36px;"><%= products.length %> piece<%= products.length === 1 ? '' : 's' %> found</p>
+      <p class="result-count"><%= products.length %> piece<%= products.length === 1 ? '' : 's' %><% if (q) { %> for “<%= q %>”<% } %></p>
 
       <% if (products.length === 0) { %>
         <div class="empty-state">
           <h3>No pieces match your search</h3>
-          <p>Try a different stone or clear your filters.</p>
+          <p>Try a different word or clear your filters.</p>
           <a href="/collection" class="btn btn-outline-dark" style="margin-top:20px;">Reset Filters</a>
         </div>
       <% } else { %>
-        <div class="product-grid stagger">
+        <div class="product-grid">
           <% products.forEach(p => { %>
             <%- include('partials/product-card', { p }) %>
           <% }) %>

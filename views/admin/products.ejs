@@ -11,7 +11,8 @@
           <div class="eyebrow">Razzle Dazzle Studios</div>
           <h1 style="margin:0;">Catalog</h1>
         </div>
-        <div style="display:flex; gap:12px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="/admin/products/new" class="btn btn-gold">+ Add New Piece</a>
           <a href="/" class="btn btn-outline-dark">View Site</a>
           <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
         </div>
@@ -21,9 +22,9 @@
       <%- include('../partials/flash') %>
 
       <form method="GET" action="/admin/products" class="admin-filter-bar">
-        <input type="text" name="q" value="<%= q %>" placeholder="Search name / slug / collection" />
+        <input type="text" name="q" value="<%= q %>" placeholder="Search name / type / stone" />
         <select name="category">
-          <option value="All" <%= activeCategory === 'All' ? 'selected' : '' %>>All collections</option>
+          <option value="All" <%= activeCategory === 'All' ? 'selected' : '' %>>All types</option>
           <% categories.forEach(c => { %>
             <option value="<%= c %>" <%= activeCategory === c ? 'selected' : '' %>><%= c %></option>
           <% }) %>
@@ -34,12 +35,12 @@
 
       <form method="POST" action="/admin/collections/move">
         <div class="bulk-bar">
-          <strong>Bulk move selected to:</strong>
+          <strong>Change type of selected to:</strong>
           <select name="target">
             <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
-            <option value="__new__">+ New collection…</option>
+            <option value="__new__">+ New type…</option>
           </select>
-          <input type="text" name="newCategory" placeholder="New collection name" />
+          <input type="text" name="newCategory" placeholder="New type name" />
           <button type="submit" class="btn btn-gold btn-sm">Move</button>
         </div>
 
@@ -48,7 +49,7 @@
             <thead>
               <tr>
                 <th><input type="checkbox" id="check-all" aria-label="Select all" /></th>
-                <th>Image</th><th>Name</th><th>Collection</th><th>Price</th><th>Gallery</th><th>State</th><th></th>
+                <th>Image</th><th>Name</th><th>Type</th><th>Stone</th><th>Price</th><th>State</th><th></th>
               </tr>
             </thead>
             <tbody>
@@ -56,21 +57,34 @@
                 <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No pieces match.</td></tr>
               <% } %>
               <% products.forEach(p => { %>
-                <tr>
+                <tr class="<%= p.hidden ? 'is-hidden' : '' %>">
                   <td><input type="checkbox" name="slugs" value="<%= p.slug %>" class="row-check" /></td>
                   <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb" /></td>
                   <td><a href="/admin/products/<%= p.slug %>/edit"><%= p.name %></a><br/><span style="color:var(--text-muted); font-size:0.78rem;"><%= p.slug %></span></td>
                   <td><%= p.category %></td>
+                  <td><%= p.color || '—' %></td>
                   <td>₹<%= p.price.toLocaleString('en-IN') %></td>
-                  <td><%= (p.gallery || []).length %></td>
-                  <td><span class="tag-pill <%= p.edited ? '' : 'unread' %>"><%= p.edited ? 'Edited' : 'Original' %></span></td>
-                  <td><a href="/admin/products/<%= p.slug %>/edit" class="btn btn-outline-dark btn-sm">Edit</a></td>
+                  <td>
+                    <% if (p.hidden) { %><span class="tag-pill hidden-pill">Hidden</span><% } %>
+                    <% if (p.isNew) { %><span class="tag-pill">New</span><% } %>
+                    <% if (p.featured) { %><span class="tag-pill">Featured</span><% } %>
+                    <% if (!p.hidden && !p.isNew && !p.featured) { %><span class="tag-pill unread"><%= p.edited ? 'Edited' : 'Live' %></span><% } %>
+                  </td>
+                  <td style="white-space:nowrap;">
+                    <a href="/admin/products/<%= p.slug %>/edit" class="btn btn-outline-dark btn-sm">Edit</a>
+                    <button type="submit" class="btn btn-outline-dark btn-sm" form="vis-<%= p.slug %>"><%= p.hidden ? 'Show' : 'Hide' %></button>
+                  </td>
                 </tr>
               <% }) %>
             </tbody>
           </table>
         </div>
       </form>
+      <% products.forEach(p => { %>
+        <form id="vis-<%= p.slug %>" method="POST" action="/admin/products/<%= p.slug %>/visibility" style="display:none;">
+          <input type="hidden" name="hidden" value="<%= p.hidden ? '0' : '1' %>" />
+        </form>
+      <% }) %>
     </div>
   </div>
   <script src="/js/main.js"></script>

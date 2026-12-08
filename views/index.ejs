@@ -44,7 +44,7 @@
         <h2>Featured Pieces</h2>
         <p>A rotating edit of our most-loved sets — each photographed in-house and finished by hand.</p>
       </div>
-      <div class="product-grid stagger">
+      <div class="product-grid">
         <% featured.forEach(p => { %>
           <%- include('partials/product-card', { p }) %>
         <% }) %>
@@ -69,12 +69,15 @@
   <section class="section">
     <div class="container">
       <div class="section-header reveal">
-        <div class="eyebrow">Shop by Stone</div>
-        <h2>Find Your Color</h2>
+        <div class="eyebrow">Shop by Category</div>
+        <h2>Find Your Piece</h2>
       </div>
-      <div class="chip-row reveal">
-        <% ['Emerald','Turquoise','Ruby','Gold','Pearl','Amethyst','Citrine','Onyx','Diamond','Rose','Sapphire'].forEach(c => { %>
-          <a href="/collection?category=<%= c %>" class="chip"><%= c %></a>
+      <div class="type-tiles reveal">
+        <% types.forEach(t => { %>
+          <a href="/collection?category=<%= encodeURIComponent(t.name) %>" class="type-tile">
+            <% if (t.image) { %><img src="<%= t.image %>" alt="<%= t.name %>" loading="lazy" /><% } %>
+            <span class="type-tile-label"><%= t.name %> <small><%= t.count %></small></span>
+          </a>
         <% }) %>
       </div>
     </div>

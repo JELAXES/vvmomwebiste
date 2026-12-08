@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { title: 'Collections — Admin' }) %>
+  <%- include('../partials/head', { title: 'Types — Admin' }) %>
 </head>
 <body>
   <div class="admin-shell">
@@ -9,7 +9,7 @@
       <div class="dash-header">
         <div>
           <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Collections</h1>
+          <h1 style="margin:0;">Product Types</h1>
         </div>
         <div style="display:flex; gap:12px;">
           <a href="/admin/products" class="btn btn-outline-dark">Catalog</a>
@@ -20,11 +20,11 @@
       <%- include('../partials/admin-tabs') %>
       <%- include('../partials/flash') %>
 
-      <div class="section-title-row"><h2>Rename a collection</h2></div>
-      <p style="color:var(--text-muted); margin-top:-8px;">Renaming updates every piece in that collection across the whole site.</p>
+      <div class="section-title-row"><h2>Rename a type</h2></div>
+      <p style="color:var(--text-muted); margin-top:-8px;">Types are the shop filters (Necklaces, Earrings…). Renaming updates every piece of that type across the site.</p>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Collection</th><th>Pieces</th><th>Value</th><th>Rename to</th></tr></thead>
+          <thead><tr><th>Type</th><th>Pieces</th><th>Value</th><th>Rename to</th></tr></thead>
           <tbody>
             <% collections.forEach(c => { %>
               <tr>
@@ -44,15 +44,15 @@
         </table>
       </div>
 
-      <div class="section-title-row" style="margin-top:50px;"><h2>Move pieces to another collection</h2></div>
+      <div class="section-title-row" style="margin-top:50px;"><h2>Change the type of pieces</h2></div>
       <form method="POST" action="/admin/collections/move">
         <div class="bulk-bar">
           <strong>Move selected to:</strong>
           <select name="target">
             <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
-            <option value="__new__">+ New collection…</option>
+            <option value="__new__">+ New type…</option>
           </select>
-          <input type="text" name="newCategory" placeholder="New collection name" />
+          <input type="text" name="newCategory" placeholder="New type name" />
           <button type="submit" class="btn btn-gold btn-sm">Move</button>
         </div>
         <div class="move-list">
@@ -60,7 +60,7 @@
             <label class="move-item">
               <input type="checkbox" name="slugs" value="<%= p.slug %>" />
               <img src="<%= p.image %>" alt="<%= p.name %>" />
-              <span><%= p.name %><br/><small style="color:var(--text-muted);"><%= p.category %></small></span>
+              <span><%= p.name %><br/><small style="color:var(--text-muted);"><%= p.category %><%= p.color ? " · " + p.color : "" %></small></span>
             </label>
           <% }) %>
         </div>

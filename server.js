@@ -16,10 +16,16 @@ const payments = require("./payments");
 const products = require("./products");
 const {
   getProducts,
+  getAllProducts,
   getProductBySlug,
+  getAnyProductBySlug,
   getCategories,
+  getTypeOptions,
+  getColors,
   getCollections,
   updateProduct,
+  createProduct,
+  deleteProduct,
   addGalleryImages,
   removeGalleryImage,
   resetProduct,
@@ -122,8 +128,13 @@ app.use((req, res, next) => {
 app.get("/", (req, res) => {
   const products = getProducts();
   const hero = products.filter((p) => p.hero);
-  const featured = products.slice(0, 8);
-  res.render("index", { hero, featured, products });
+  // Pieces the admin flagged as featured first, topped up with the newest arrivals.
+  const flagged = products.filter((p) => p.featured);
+  const featured = [...flagged, ...products.filter((p) => !p.featured)].slice(0, 8);
+  const types = getCollections()
+    .filter((c) => products.some((p) => p.category === c.name))
+    .map((c) => ({ ...c, image: (products.find((p) => p.category === c.name) || {}).image }));
+  res.render("index", { hero, featured, products, types });
 });
 
 app.get("/collection", (req, res) => {
@@ -135,7 +146,10 @@ app.get("/collection", (req, res) => {
   if (q) {
     const needle = q.toLowerCase();
     products = products.filter(
-      (p) => p.name.toLowerCase().includes(needle) || p.category.toLowerCase().includes(needle)
+      (p) =>
+        p.name.toLowerCase().includes(needle) ||
+        p.category.toLowerCase().includes(needle) ||
+        String(p.color || "").toLowerCase().includes(needle)
     );
   }
   if (sort === "price-asc") products = [...products].sort((a, b) => a.price - b.price);
@@ -470,7 +484,7 @@ app.get(
         message: "Database is offline — check MONGODB_URI in .env. Customers, messages and catalog edits are unavailable.",
       };
     }
-    const products = getProducts();
+    const products = getAllProducts();
     const collections = getCollections();
     res.render("admin/dashboard", {
       users,
@@ -494,42 +508,101 @@ app.get(
 app.get("/admin/products", requireAdmin, (req, res) => {
   const q = (req.query.q || "").toLowerCase().trim();
   const category = req.query.category || "All";
-  let products = getProducts();
+  let products = getAllProducts();
   if (category !== "All") products = products.filter((p) => p.category === category);
   if (q) {
     products = products.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.slug.includes(q)
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        String(p.color || "").toLowerCase().includes(q) ||
+        p.slug.includes(q)
     );
   }
   res.render("admin/products", {
     products,
-    allCount: getProducts().length,
-    categories: getCategories(),
+    allCount: getAllProducts().length,
+    categories: getTypeOptions(),
     activeCategory: category,
     q: req.query.q || "",
   });
 });
 
+// Picks the type from the <select>, or the free-text box when "+ New type" is chosen.
+function typeFromBody(body) {
+  return body.category === "__new__" ? body.newCategory : body.category;
+}
+
+function requireDb(req, res, next) {
+  if (dbReady) return next();
+  setFlash(req, "error", "Database is offline — catalog changes can't be saved right now.");
+  res.redirect(req.get("referer") || "/admin/products");
+}
+
+app.get("/admin/products/new", requireAdmin, (req, res) => {
+  res.render("admin/product-edit", {
+    product: null,
+    categories: getTypeOptions(),
+    colors: getColors(),
+  });
+});
+
+app.post(
+  "/admin/products/new",
+  requireAdmin,
+  requireDb,
+  uploadFields,
+  wrap(async (req, res) => {
+    const mainFile = req.files && req.files.image && req.files.image[0];
+    const image = mainFile
+      ? "/uploads/" + mainFile.filename
+      : (req.body.imageUrl || "").trim();
+    if (!req.body.name || !req.body.name.trim() || !image) {
+      setFlash(req, "error", "A new piece needs at least a name and a main image.");
+      return res.redirect("/admin/products/new");
+    }
+    const gallery = ((req.files && req.files.gallery) || []).map((f) => "/uploads/" + f.filename);
+    if (req.body.galleryUrl && req.body.galleryUrl.trim()) gallery.push(req.body.galleryUrl.trim());
+    const slug = await createProduct({
+      name: req.body.name,
+      category: typeFromBody(req.body),
+      color: req.body.color,
+      price: req.body.price,
+      description: req.body.description,
+      featured: req.body.featured === "on",
+      image,
+      gallery,
+    });
+    setFlash(req, "success", "New piece added to the shop.");
+    res.redirect("/admin/products/" + slug + "/edit");
+  })
+);
+
 app.get("/admin/products/:slug/edit", requireAdmin, (req, res) => {
-  const product = getProductBySlug(req.params.slug);
+  const product = getAnyProductBySlug(req.params.slug);
   if (!product) return res.status(404).render("404");
-  res.render("admin/product-edit", { product, categories: getCategories() });
+  res.render("admin/product-edit", { product, categories: getTypeOptions(), colors: getColors() });
 });
 
 app.post(
   "/admin/products/:slug",
   requireAdmin,
+  requireDb,
   uploadFields,
   wrap(async (req, res) => {
     const slug = req.params.slug;
-    const product = getProductBySlug(slug);
+    const product = getAnyProductBySlug(slug);
     if (!product) return res.status(404).render("404");
 
     const fields = {
       name: req.body.name,
-      category: req.body.category,
+      category: typeFromBody(req.body),
+      color: req.body.color,
       price: req.body.price,
       description: req.body.description,
+      featured: req.body.featured === "on",
+      isNew: req.body.isNew === "on",
+      hidden: req.body.visible !== "on",
     };
     const mainFile = req.files && req.files.image && req.files.image[0];
     if (mainFile) fields.image = "/uploads/" + mainFile.filename;
@@ -543,6 +616,34 @@ app.post(
 
     setFlash(req, "success", "Product saved.");
     res.redirect("/admin/products/" + slug + "/edit");
+  })
+);
+
+app.post(
+  "/admin/products/:slug/visibility",
+  requireAdmin,
+  requireDb,
+  wrap(async (req, res) => {
+    const hidden = req.body.hidden === "1";
+    await updateProduct(req.params.slug, { hidden });
+    setFlash(req, "success", hidden ? "Piece hidden from the shop." : "Piece is back in the shop.");
+    res.redirect(req.get("referer") || "/admin/products");
+  })
+);
+
+app.post(
+  "/admin/products/:slug/delete",
+  requireAdmin,
+  requireDb,
+  wrap(async (req, res) => {
+    const product = getAnyProductBySlug(req.params.slug);
+    if (!product || !product.custom) {
+      setFlash(req, "error", "Only pieces added from the admin panel can be deleted — hide this one instead.");
+      return res.redirect(req.get("referer") || "/admin/products");
+    }
+    await deleteProduct(req.params.slug);
+    setFlash(req, "success", `"${product.name}" was deleted.`);
+    res.redirect("/admin/products");
   })
 );
 
@@ -571,8 +672,8 @@ app.post(
 app.get("/admin/collections", requireAdmin, (req, res) => {
   res.render("admin/collections", {
     collections: getCollections(),
-    products: getProducts(),
-    categories: getCategories(),
+    products: getAllProducts(),
+    categories: getTypeOptions(),
   });
 });
 
@@ -581,7 +682,7 @@ app.post(
   requireAdmin,
   wrap(async (req, res) => {
     await renameCategory(req.body.from, req.body.to);
-    setFlash(req, "success", `Collection "${req.body.from}" renamed to "${req.body.to}".`);
+    setFlash(req, "success", `Type "${req.body.from}" renamed to "${req.body.to}".`);
     res.redirect("/admin/collections");
   })
 );
@@ -595,7 +696,7 @@ app.post(
     slugs = slugs.filter(Boolean);
     const target = (req.body.target === "__new__" ? req.body.newCategory : req.body.target) || "";
     if (!slugs.length || !target.trim()) {
-      setFlash(req, "error", "Select at least one piece and a destination collection.");
+      setFlash(req, "error", "Select at least one piece and a type to move them to.");
       return res.redirect(req.get("referer") || "/admin/collections");
     }
     await moveProductsToCategory(slugs, target);

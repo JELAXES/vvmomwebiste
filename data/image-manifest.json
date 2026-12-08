@@ -4,384 +4,549 @@
     "file": "/images/products/jewel-001.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-002",
     "file": "/images/products/jewel-002.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-003",
     "file": "/images/products/jewel-003.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-004",
     "file": "/images/products/jewel-004.jpg",
     "hero": "/images/hero/jewel-004-hero.jpg",
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-005",
     "file": "/images/products/jewel-005.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-006",
     "file": "/images/products/jewel-006.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-007",
     "file": "/images/products/jewel-007.jpg",
     "hero": null,
     "color": "Turquoise",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-008",
     "file": "/images/products/jewel-008.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-009",
     "file": "/images/products/jewel-009.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (1).jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-010",
     "file": "/images/products/jewel-010.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (2).jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-011",
     "file": "/images/products/jewel-011.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (3).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-012",
     "file": "/images/products/jewel-012.jpg",
     "hero": "/images/hero/jewel-012-hero.jpg",
     "color": "Turquoise",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-013",
     "file": "/images/products/jewel-013.jpg",
     "hero": null,
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (1).jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-014",
     "file": "/images/products/jewel-014.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-015",
     "file": "/images/products/jewel-015.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-016",
     "file": "/images/products/jewel-016.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM.jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-017",
     "file": "/images/products/jewel-017.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-018",
     "file": "/images/products/jewel-018.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-019",
     "file": "/images/products/jewel-019.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-020",
     "file": "/images/products/jewel-020.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-021",
     "file": "/images/products/jewel-021.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (1).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-022",
     "file": "/images/products/jewel-022.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-023",
     "file": "/images/products/jewel-023.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-024",
     "file": "/images/products/jewel-024.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM.jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-025",
     "file": "/images/products/jewel-025.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (1).jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-026",
     "file": "/images/products/jewel-026.jpg",
     "hero": null,
     "color": "Ruby",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-027",
     "file": "/images/products/jewel-027.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (3).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-028",
     "file": "/images/products/jewel-028.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-029",
     "file": "/images/products/jewel-029.jpg",
     "hero": null,
     "color": "Rose",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-030",
     "file": "/images/products/jewel-030.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-031",
     "file": "/images/products/jewel-031.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (3).jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-032",
     "file": "/images/products/jewel-032.jpg",
     "hero": null,
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM.jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-033",
     "file": "/images/products/jewel-033.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-034",
     "file": "/images/products/jewel-034.jpg",
     "hero": null,
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-035",
     "file": "/images/products/jewel-035.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-036",
     "file": "/images/products/jewel-036.jpg",
     "hero": null,
     "color": "Ruby",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-037",
     "file": "/images/products/jewel-037.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-038",
     "file": "/images/products/jewel-038.jpg",
     "hero": "/images/hero/jewel-038-hero.jpg",
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM (2).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-039",
     "file": "/images/products/jewel-039.jpg",
     "hero": null,
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM.jpeg",
+    "type": "Pendant Necklaces"
   },
   {
     "slug": "jewel-040",
     "file": "/images/products/jewel-040.jpg",
     "hero": "/images/hero/jewel-040-hero.jpg",
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (1).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-041",
     "file": "/images/products/jewel-041.jpg",
     "hero": null,
     "color": "Pearl",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (2).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-042",
     "file": "/images/products/jewel-042.jpg",
     "hero": null,
     "color": "Ruby",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (3).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-043",
     "file": "/images/products/jewel-043.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM.jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-044",
     "file": "/images/products/jewel-044.jpg",
     "hero": null,
     "color": "Ruby",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (1).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-045",
     "file": "/images/products/jewel-045.jpg",
     "hero": null,
     "color": "Emerald",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (2).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-046",
     "file": "/images/products/jewel-046.jpg",
     "hero": null,
     "color": "Onyx",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (3).jpeg",
+    "type": "Chokers"
   },
   {
     "slug": "jewel-047",
     "file": "/images/products/jewel-047.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM.jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-048",
     "file": "/images/products/jewel-048.jpg",
     "hero": null,
     "color": "Citrine",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM (1).jpeg",
+    "type": "Necklaces"
   },
   {
     "slug": "jewel-049",
     "file": "/images/products/jewel-049.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM (2).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-050",
     "file": "/images/products/jewel-050.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-051",
     "file": "/images/products/jewel-051.jpg",
     "hero": null,
     "color": "Amethyst",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (1).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (1).jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-052",
     "file": "/images/products/jewel-052.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (2).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (2).jpeg",
+    "type": "Earrings"
   },
   {
     "slug": "jewel-053",
     "file": "/images/products/jewel-053.jpg",
     "hero": null,
     "color": "Ruby",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (3).jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (3).jpeg",
+    "type": "Earrings"
   },
   {
     "slug": "jewel-054",
     "file": "/images/products/jewel-054.jpg",
     "hero": null,
     "color": "Gold",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM.jpeg",
+    "type": "Multi-Strand"
   },
   {
     "slug": "jewel-055",
     "file": "/images/products/jewel-055.jpg",
     "hero": null,
     "color": "Diamond",
-    "source": "WhatsApp Image 2026-08-20 at 10.34.22 AM.jpeg"
+    "source": "WhatsApp Image 2026-08-20 at 10.34.22 AM.jpeg",
+    "type": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-056",
+    "file": "/images/products/jewel-056.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "type": "Pendant Necklaces",
+    "name": "Baroque Pearl Drop Necklace",
+    "description": "Lustrous round pearls strung on a fine chain, finished with a pavé clasp and a single baroque pearl drop.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-057",
+    "file": "/images/products/jewel-057.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "type": "Multi-Strand",
+    "name": "Classic Two-Strand Pearl Necklace",
+    "description": "Two graduated rows of creamy pearls — the timeless strand that goes with everything from silk sarees to little black dresses.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-058",
+    "file": "/images/products/jewel-058.jpg",
+    "hero": null,
+    "color": "Turquoise",
+    "type": "Necklaces",
+    "name": "Aqua & Mint Crystal Necklace",
+    "description": "Faceted aqua-blue and mint-green crystals spaced with tiny sparkling rondelles. Light, bright and easy to wear.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-059",
+    "file": "/images/products/jewel-059.jpg",
+    "hero": null,
+    "color": "Multi",
+    "type": "Long Necklaces",
+    "name": "Tutti Frutti Gemstone Mala",
+    "description": "Cushion-cut multi-coloured stones alternating with gold-tone filigree beads in a long, playful mala.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-060",
+    "file": "/images/products/jewel-060.jpg",
+    "hero": null,
+    "color": "Rose",
+    "type": "Long Necklaces",
+    "name": "Pink Stone & Pearl Two-Line Mala",
+    "description": "Two long lines of rose-pink stones linked with pearls on a gold-tone chain.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-061",
+    "file": "/images/products/jewel-061.jpg",
+    "hero": null,
+    "color": "Ruby",
+    "type": "Multi-Strand",
+    "name": "Coral Red Multi-Strand Necklace",
+    "description": "Many fine strands of red seed beads gathered into ornate side clasps — a bold statement for festive wear.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-062",
+    "file": "/images/products/jewel-062.jpg",
+    "hero": null,
+    "color": "Amethyst",
+    "type": "Long Necklaces",
+    "name": "Amethyst Tassel Long Necklace",
+    "description": "Purple amethyst nuggets on a long strand, ending in a beaded amethyst tassel with a pearl fringe.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-063",
+    "file": "/images/products/jewel-063.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "type": "Pendant Necklaces",
+    "name": "Blush Pearl Drop Necklace",
+    "description": "Blush-toned pearls on a delicate chain with a pavé bail and a baroque pearl drop.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-064",
+    "file": "/images/products/jewel-064.jpg",
+    "hero": null,
+    "color": "Carnelian",
+    "type": "Long Necklaces",
+    "name": "Carnelian Tassel Long Necklace",
+    "description": "Sunset-orange carnelian beads on a long strand, finished with a champagne bead tassel.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-065",
+    "file": "/images/products/jewel-065.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "type": "Long Necklaces",
+    "name": "Victorian Pearl Two-Line Haar",
+    "description": "Two lines of oval pearls set with Victorian-finish ruby motifs — made for weddings and big occasions.",
+    "isNew": true
+  },
+  {
+    "slug": "jewel-066",
+    "file": "/images/products/jewel-066.jpg",
+    "hero": null,
+    "color": "Rose",
+    "type": "Necklaces",
+    "name": "Rose Quartz Bead Necklace",
+    "description": "Soft pink rose-quartz nuggets spaced with small pink beads. Gentle colour, easy everyday wear.",
+    "isNew": true
   }
 ]

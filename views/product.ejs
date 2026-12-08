@@ -6,9 +6,9 @@
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero" style="padding-bottom:0;">
+  <section class="page-hero page-hero-compact" style="padding-bottom:0;">
     <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / <a href="/collection">Collection</a> / <%= product.category %></div>
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/collection">Shop</a> / <a href="/collection?category=<%= encodeURIComponent(product.category) %>"><%= product.category %></a></div>
     </div>
   </section>
 
@@ -29,7 +29,7 @@
           <% } %>
         </div>
         <div class="reveal">
-          <div class="pd-cat"><%= product.category %> Collection</div>
+          <div class="pd-cat"><%= product.category %><% if (product.color) { %> · <%= product.color %><% } %></div>
           <h1><%= product.name %></h1>
           <div class="pd-price">₹<%= product.price.toLocaleString('en-IN') %></div>
           <p class="pd-desc"><%= product.description %></p>
@@ -66,7 +66,8 @@
             <a href="/contact" class="btn btn-outline-dark">Enquire About This Piece</a>
           </div>
           <div class="pd-meta">
-            <div class="pd-meta-row"><span>Material</span><strong><%= product.category %>-tone setting, gold finish</strong></div>
+            <div class="pd-meta-row"><span>Type</span><strong><%= product.category %></strong></div>
+            <% if (product.color) { %><div class="pd-meta-row"><span>Stone / colour</span><strong><%= product.color %></strong></div><% } %>
             <div class="pd-meta-row"><span>Craft</span><strong>Hand-strung, in-house</strong></div>
             <div class="pd-meta-row"><span>Availability</span><strong>One of one — final sale</strong></div>
             <div class="pd-meta-row"><span>Care</span><strong>Store flat, away from moisture</strong></div>
@@ -83,7 +84,7 @@
         <div class="eyebrow">You May Also Love</div>
         <h2>More in <%= product.category %></h2>
       </div>
-      <div class="product-grid stagger">
+      <div class="product-grid">
         <% related.forEach(p => { %>
           <%- include('partials/product-card', { p }) %>
         <% }) %>

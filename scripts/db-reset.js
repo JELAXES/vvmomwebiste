@@ -21,6 +21,7 @@ const dropAdmin = process.argv.includes("--all");
     messages: (await db.collection("messages").deleteMany({})).deletedCount,
     productOverrides: (await db.collection("productOverrides").deleteMany({})).deletedCount,
     categoryRenames: (await db.collection("categoryRenames").deleteMany({})).deletedCount,
+    customProducts: (await db.collection("customProducts").deleteMany({})).deletedCount,
     sessions: (await db.collection("sessions").deleteMany({})).deletedCount,
   };
 
