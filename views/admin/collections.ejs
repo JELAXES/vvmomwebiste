@@ -2,40 +2,35 @@
 <html lang="en">
 <head>
   <%- include('../partials/head', { title: 'Types — Admin' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body>
-  <div class="admin-shell">
-    <div class="container">
-      <div class="dash-header">
-        <div>
-          <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Product Types</h1>
-        </div>
-        <div style="display:flex; gap:12px;">
-          <a href="/admin/products" class="btn btn-outline-dark">Catalog</a>
-          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
-        </div>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Types</h1>
+        <p>Types are the shop's filters (Necklaces, Earrings…). Renaming one updates every piece of that type.</p>
       </div>
+    </div>
 
-      <%- include('../partials/admin-tabs') %>
-      <%- include('../partials/flash') %>
-
-      <div class="section-title-row"><h2>Rename a type</h2></div>
-      <p style="color:var(--text-muted); margin-top:-8px;">Types are the shop filters (Necklaces, Earrings…). Renaming updates every piece of that type across the site.</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Type</th><th>Pieces</th><th>Value</th><th>Rename to</th></tr></thead>
+    <section class="card">
+      <div class="card-head"><h2>Rename a type</h2></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Type</th><th class="num">Pieces</th><th class="num">Value</th><th>Rename to</th></tr></thead>
           <tbody>
-            <% collections.forEach(c => { %>
+            <% collections.forEach(function (c) { %>
               <tr>
-                <td><%= c.name %></td>
-                <td><%= c.count %></td>
-                <td>₹<%= c.value.toLocaleString('en-IN') %></td>
+                <td><a href="/admin/products?category=<%= encodeURIComponent(c.name) %>"><%= c.name %></a></td>
+                <td class="num"><%= c.count %></td>
+                <td class="num"><%= inr(c.value) %></td>
                 <td>
-                  <form method="POST" action="/admin/collections/rename" class="cart-qty-form">
+                  <form method="POST" action="/admin/collections/rename" class="inline-form">
                     <input type="hidden" name="from" value="<%= c.name %>" />
-                    <input type="text" name="to" placeholder="New name" required />
-                    <button type="submit" class="btn btn-outline-dark btn-sm">Rename</button>
+                    <input type="text" name="to" placeholder="New name" required aria-label="New name for <%= c.name %>" />
+                    <button type="submit" class="btn btn-ghost btn-sm">Rename</button>
                   </form>
                 </td>
               </tr>
@@ -43,30 +38,34 @@
           </tbody>
         </table>
       </div>
+    </section>
 
-      <div class="section-title-row" style="margin-top:50px;"><h2>Change the type of pieces</h2></div>
+    <section class="card">
+      <div class="card-head"><h2>Move pieces to another type</h2></div>
       <form method="POST" action="/admin/collections/move">
-        <div class="bulk-bar">
-          <strong>Move selected to:</strong>
-          <select name="target">
-            <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
+        <div class="bulkbar">
+          <strong>Move ticked pieces to</strong>
+          <select name="target" id="bulk-target">
+            <% categories.forEach(function (c) { %><option value="<%= c %>"><%= c %></option><% }) %>
             <option value="__new__">+ New type…</option>
           </select>
-          <input type="text" name="newCategory" placeholder="New type name" />
-          <button type="submit" class="btn btn-gold btn-sm">Move</button>
+          <input type="text" name="newCategory" placeholder="New type name" id="bulk-new-type" hidden />
+          <button type="submit" class="btn btn-primary btn-sm">Move</button>
         </div>
         <div class="move-list">
-          <% products.forEach(p => { %>
+          <% products.forEach(function (p) { %>
             <label class="move-item">
               <input type="checkbox" name="slugs" value="<%= p.slug %>" />
-              <img src="<%= p.image %>" alt="<%= p.name %>" />
-              <span><%= p.name %><br/><small style="color:var(--text-muted);"><%= p.category %><%= p.color ? " · " + p.color : "" %></small></span>
+              <img src="<%= p.image %>" alt="" loading="lazy" />
+              <span><%= p.name %><br /><small><%= p.category %><%= p.color ? ' · ' + p.color : '' %></small></span>
             </label>
           <% }) %>
         </div>
       </form>
-    </div>
-  </div>
-  <script src="/js/main.js"></script>
+    </section>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+  <script src="/js/admin.js?v=<%= assetVersion %>"></script>
 </body>
 </html>

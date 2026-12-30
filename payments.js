@@ -1,21 +1,17 @@
 const crypto = require("crypto");
 const Razorpay = require("razorpay");
-const mongo = require("./mongo");
 
 // Razorpay Standard Checkout. Orders are created server-side from the session
-// cart (the browser never decides the amount) and recorded in the `orders`
-// collection. KEY_SECRET is only ever read here — never sent to the client.
+// cart (the browser never decides the amount). KEY_SECRET is only ever read
+// here, never sent to the client. Order records live in orders.js.
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID || "";
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || "";
 const MIN_AMOUNT_PAISE = 100;
 
 const isEnabled = Boolean(KEY_ID && KEY_SECRET);
+const isLive = KEY_ID.startsWith("rzp_live_");
 const client = isEnabled ? new Razorpay({ key_id: KEY_ID, key_secret: KEY_SECRET }) : null;
-
-async function orders() {
-  return (await mongo.getDb()).collection("orders");
-}
 
 /**
  * Create a Razorpay order. Throws an Error with `.status` set for the route to use:
@@ -53,56 +49,34 @@ function verifySignature({ orderId, paymentId, signature }) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-// ----- Order records -----
-// Best-effort: a database outage must never block a customer's payment
-// (Razorpay's dashboard remains the source of truth).
-
-let dbReady = mongo.isEnabled;
-function setDbReady(ready) {
-  dbReady = Boolean(ready);
-}
-
-async function bestEffort(label, fn) {
-  if (!dbReady) return;
-  try {
-    await fn(await orders());
-  } catch (err) {
-    console.error(`Order ${label} not recorded:`, err.message);
+/**
+ * Ask Razorpay what happened to an order (for checkouts where the customer paid
+ * but closed the window before we heard back). Returns
+ * { state: "paid" | "failed" | "pending", paymentId?, reason? }.
+ */
+async function lookupOrder(razorpayOrderId) {
+  if (!client) throw new Error("Online payment is not configured.");
+  const res = await client.orders.fetchPayments(razorpayOrderId);
+  const items = (res && res.items) || [];
+  const captured = items.find((p) => p.status === "captured");
+  if (captured) return { state: "paid", paymentId: captured.id, method: captured.method };
+  const authorized = items.find((p) => p.status === "authorized");
+  if (authorized) {
+    return { state: "pending", paymentId: authorized.id, reason: "Payment authorised but not captured yet — capture it in the Razorpay dashboard." };
   }
-}
-
-function recordOrder(doc) {
-  return bestEffort("create", (col) =>
-    col.insertOne({ ...doc, status: "created", createdAt: new Date().toISOString() })
-  );
-}
-
-function markPaid(razorpayOrderId, paymentId) {
-  return bestEffort("paid", (col) =>
-    col.updateOne(
-      { razorpayOrderId },
-      { $set: { status: "paid", paymentId, paidAt: new Date().toISOString() } }
-    )
-  );
-}
-
-function markFailed(razorpayOrderId, reason) {
-  return bestEffort("failed", (col) =>
-    col.updateOne(
-      { razorpayOrderId, status: "created" },
-      { $set: { status: "failed", failureReason: reason || "", updatedAt: new Date().toISOString() } }
-    )
-  );
+  if (items.length && items.every((p) => p.status === "failed")) {
+    const last = items[0];
+    return { state: "failed", reason: last.error_description || "Payment failed" };
+  }
+  return { state: "pending", reason: items.length ? "Payment still in progress." : "No payment was attempted." };
 }
 
 module.exports = {
   KEY_ID,
   isEnabled,
+  isLive,
   MIN_AMOUNT_PAISE,
-  setDbReady,
   createOrder,
   verifySignature,
-  recordOrder,
-  markPaid,
-  markFailed,
+  lookupOrder,
 };

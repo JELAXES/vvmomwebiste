@@ -78,15 +78,26 @@ async function toggleWishlist(userId, productSlug) {
   return wishlist;
 }
 
-// Create the built-in admin account once, if it isn't there yet.
-async function ensureAdmin({ username, password }) {
+/** Remember a signed-in customer's phone and delivery address for their next checkout. */
+async function saveContact(userId, { phone, address }) {
+  const _id = toObjectId(userId);
+  if (!_id) return;
+  await (await users()).updateOne({ _id }, { $set: { contact: { phone, address }, contactUpdatedAt: new Date().toISOString() } });
+}
+
+// Create the admin account once, if it isn't there yet. When ADMIN_PASSWORD is set
+// in the environment it is the source of truth, so the stored hash follows it.
+async function ensureAdmin({ username, password, syncPassword = false }) {
   const col = await users();
   const existing = await col.findOne({ email: normEmail(username) });
   if (existing) {
-    if (existing.role !== "admin") {
-      await col.updateOne({ _id: existing._id }, { $set: { role: "admin" } });
+    const set = {};
+    if (existing.role !== "admin") set.role = "admin";
+    if (syncPassword && !bcrypt.compareSync(password, existing.passwordHash)) {
+      set.passwordHash = bcrypt.hashSync(password, 10);
     }
-    return withId(existing);
+    if (Object.keys(set).length) await col.updateOne({ _id: existing._id }, { $set: set });
+    return withId({ ...existing, ...set });
   }
   const doc = {
     name: "Administrator",
@@ -101,6 +112,14 @@ async function ensureAdmin({ username, password }) {
   return withId({ ...doc, _id: insertedId });
 }
 
+/** Remove the admin role from old admin accounts once the admin email changes. */
+async function demoteOtherAdmins(keepEmail) {
+  await (await users()).updateMany(
+    { role: "admin", email: { $ne: normEmail(keepEmail) } },
+    { $set: { role: "customer" } }
+  );
+}
+
 module.exports = {
   ensureIndexes,
   findByEmail,
@@ -110,5 +129,7 @@ module.exports = {
   toPublicUser,
   allUsersPublic,
   toggleWishlist,
+  saveContact,
   ensureAdmin,
+  demoteOtherAdmins,
 };

@@ -1,104 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Your Cart' }) %>
+  <%- include('partials/head', { title: 'Bag' }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / Cart</div>
-      <h1>Your Cart</h1>
-    </div>
-  </section>
+  <main id="main" class="bag container container-narrow">
+    <% if (!items.length) { %>
+      <section class="empty">
+        <h1 class="headline-l">Your bag is empty.</h1>
+        <p class="lede muted">Find something you love and it will show up here.</p>
+        <a href="/collection" class="btn btn-primary">Continue shopping</a>
+      </section>
+    <% } else { %>
+      <header class="bag-head center">
+        <h1 class="headline-l">Your bag total is <%= inr(subtotal) %>.</h1>
+        <% if (paymentsEnabled) { %>
+          <p class="muted">You'll add your phone number, email and delivery address on the next step.</p>
+          <a class="btn btn-primary btn-lg" href="/checkout">Check Out</a>
+        <% } else { %>
+          <p class="muted">Online payment is coming soon. <a href="/contact">Message us</a> to reserve these pieces.</p>
+          <span class="btn btn-primary btn-lg is-disabled" aria-disabled="true">Check Out</span>
+        <% } %>
+      </header>
 
-  <section class="section-tight">
-    <div class="container">
-      <%- include('partials/flash') %>
-
-      <% if (!items.length) { %>
-        <div class="empty-state">
-          <h3>Your cart is empty</h3>
-          <p>Add a piece you love and it will show up here.</p>
-          <a href="/collection" class="btn btn-gold" style="margin-top:20px;">Browse the Collection</a>
-        </div>
-      <% } else { %>
-        <div class="table-wrap">
-          <table class="data-table cart-table">
-            <thead>
-              <tr><th>Piece</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
-            </thead>
-            <tbody>
-              <% items.forEach(function (it) { %>
-                <tr>
-                  <td>
-                    <div class="cart-piece">
-                      <a href="/product/<%= it.product.slug %>"><img src="<%= it.product.image %>" alt="<%= it.product.name %>" /></a>
-                      <div>
-                        <div class="cart-piece-cat"><%= it.product.category %></div>
-                        <a href="/product/<%= it.product.slug %>" class="cart-piece-name"><%= it.product.name %></a>
-                      </div>
-                    </div>
-                  </td>
-                  <td>₹<%= it.product.price.toLocaleString('en-IN') %></td>
-                  <td>
-                    <form action="/cart/update/<%= it.product.slug %>" method="POST" class="cart-qty-form">
-                      <input type="number" name="qty" value="<%= it.qty %>" min="0" max="99" class="qty-input" aria-label="Quantity" />
-                      <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
-                    </form>
-                  </td>
-                  <td>₹<%= it.lineTotal.toLocaleString('en-IN') %></td>
-                  <td>
-                    <form action="/cart/remove/<%= it.product.slug %>" method="POST">
-                      <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
-                    </form>
-                  </td>
-                </tr>
-              <% }) %>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="cart-summary">
-          <div class="cart-summary-inner">
-            <div class="cart-total-row">
-              <span>Subtotal (<%= count %> item<%= count === 1 ? '' : 's' %>)</span>
-              <strong>₹<%= subtotal.toLocaleString('en-IN') %></strong>
-            </div>
-            <% if (paymentsEnabled) { %>
-              <p class="pd-payment-note">💳 Pay securely by card, UPI, netbanking or wallet via Razorpay.</p>
-              <div id="pay-error" class="alert alert-error" role="alert" hidden></div>
-            <% } else { %>
-              <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. <strong>Buy Now</strong> is disabled until then — you can still reserve pieces through an enquiry.</p>
-            <% } %>
-            <div class="cart-actions">
-              <% if (paymentsEnabled) { %>
-                <button type="button" id="pay-btn" class="btn btn-gold" data-key="<%= razorpayKeyId %>">
-                  Buy Now · ₹<%= subtotal.toLocaleString('en-IN') %>
-                </button>
-              <% } else { %>
-                <button type="button" class="btn btn-gold btn-disabled" disabled
-                        title="Online payment is coming soon — checkout will open once Razorpay is live.">
-                  Buy Now <span class="soon-tag">soon</span>
-                </button>
-              <% } %>
-              <a href="/contact" class="btn btn-outline-dark">Enquire to Reserve</a>
-              <a href="/collection" class="btn btn-outline-dark">Continue Shopping</a>
-              <form action="/cart/clear" method="POST">
-                <button type="submit" class="btn btn-outline-dark">Clear Cart</button>
+      <ul class="bag-items">
+        <% items.forEach(function (it) { %>
+          <li class="bag-item">
+            <a class="bag-item-img" href="/product/<%= it.product.slug %>"><img src="<%= it.product.image %>" alt="<%= it.product.name %>" /></a>
+            <div>
+              <div class="bag-item-row">
+                <div>
+                  <h2 class="bag-item-name"><a href="/product/<%= it.product.slug %>"><%= it.product.name %></a></h2>
+                  <p class="bag-item-meta"><%= it.product.category %><%= it.product.color ? ' · ' + it.product.color : '' %></p>
+                </div>
+                <form action="/cart/update/<%= it.product.slug %>" method="POST">
+                  <label class="sr-only" for="qty-<%= it.product.slug %>">Quantity</label>
+                  <select class="qty-select" id="qty-<%= it.product.slug %>" name="qty" data-autosubmit>
+                    <% for (let n = 1; n <= Math.max(10, it.qty); n++) { %><option value="<%= n %>" <%= n === it.qty ? 'selected' : '' %>><%= n %></option><% } %>
+                  </select>
+                  <noscript><button type="submit" class="btn btn-ghost btn-sm">Update</button></noscript>
+                </form>
+                <p class="bag-item-price"><%= inr(it.lineTotal) %><% if (it.qty > 1) { %><span class="bag-item-unit"><%= inr(it.product.price) %> each</span><% } %></p>
+              </div>
+              <form class="bag-item-actions" action="/cart/remove/<%= it.product.slug %>" method="POST">
+                <button type="submit" class="link-btn">Remove</button>
               </form>
             </div>
-          </div>
-        </div>
-      <% } %>
-    </div>
-  </section>
+          </li>
+        <% }) %>
+      </ul>
+
+      <div class="bag-summary">
+        <div class="sum-row"><span>Subtotal</span><span><%= inr(subtotal) %></span></div>
+        <div class="sum-row sum-total"><span>Total</span><span><%= inr(subtotal) %></span></div>
+        <% if (paymentsEnabled) { %>
+          <a class="btn btn-primary btn-lg btn-block" href="/checkout">Check Out</a>
+        <% } %>
+        <p class="bag-footnote"><a class="link-chevron" href="/collection">Continue shopping</a></p>
+      </div>
+    <% } %>
+  </main>
 
   <%- include('partials/footer') %>
-  <% if (paymentsEnabled && items.length) { %>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="/js/checkout.js"></script>
-  <% } %>
 </body>
 </html>

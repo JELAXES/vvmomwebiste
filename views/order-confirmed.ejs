@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Order confirmed' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <% const c = order.customer || {}; const first = (c.name || '').split(' ')[0]; %>
+  <main id="main" class="confirm container">
+    <div class="confirm-check"><%- include('partials/icon', { name: 'check' }) %></div>
+    <h1 class="headline-xl">Thank you<%= first ? ', ' + first : '' %>.</h1>
+    <p class="lede muted">Your order <strong style="color:var(--text)"><%= order.orderNumber %></strong> is confirmed and paid. We'll contact you on <%= phone(c.phone) %> or <%= c.email %> about delivery.</p>
+
+    <div class="confirm-card">
+      <h2>Order summary</h2>
+      <ul class="summary-items">
+        <% (order.items || []).forEach(function (it) { %>
+          <li>
+            <img src="<%= it.image %>" alt="" />
+            <div><%= it.name %><% if (it.qty > 1) { %><div class="qty">Qty <%= it.qty %></div><% } %></div>
+            <span><%= inr(it.price * it.qty) %></span>
+          </li>
+        <% }) %>
+      </ul>
+      <div class="sum-row sum-total"><span>Total paid</span><span><%= inr(order.amount / 100) %></span></div>
+      <div class="confirm-grid">
+        <div>
+          <h3>Delivering to</h3>
+          <p><%= c.name %></p>
+          <p class="muted"><%= address %></p>
+        </div>
+        <div>
+          <h3>Payment</h3>
+          <p>Paid via Razorpay</p>
+          <p class="muted">Payment ID <%= order.paymentId %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row center">
+      <a class="btn btn-primary" href="/collection">Continue shopping</a>
+      <% if (currentUser) { %><a class="link-chevron" href="/account">View your orders</a><% } else { %><a class="link-chevron" href="/contact">Questions? Contact us</a><% } %>
+    </div>
+    <p class="fineprint" style="margin-top:28px">Please keep your order number <%= order.orderNumber %> handy if you contact us.</p>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

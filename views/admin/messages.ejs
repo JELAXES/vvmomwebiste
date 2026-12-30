@@ -2,65 +2,49 @@
 <html lang="en">
 <head>
   <%- include('../partials/head', { title: 'Messages — Admin' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body>
-  <div class="admin-shell">
-    <div class="container">
-      <div class="dash-header">
-        <div>
-          <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Contact Messages</h1>
-        </div>
-        <div style="display:flex; gap:12px;">
-          <a href="/" class="btn btn-outline-dark">View Site</a>
-          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
-        </div>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Messages</h1>
+        <p><%= messages.length %> message<%= messages.length === 1 ? '' : 's' %> from the contact form · <%= unreadCount %> unread</p>
       </div>
-
-      <%- include('../partials/admin-tabs') %>
-      <%- include('../partials/flash') %>
-
-      <div class="stat-grid">
-        <div class="stat-card"><div class="num"><%= messages.length %></div><div class="lbl">Total Messages</div></div>
-        <div class="stat-card"><div class="num"><%= unreadCount %></div><div class="lbl">Unread</div></div>
-      </div>
-
-      <% if (messages.length === 0) { %>
-        <div class="empty-state"><h3>No messages yet</h3><p>Enquiries from the contact form will appear here.</p></div>
-      <% } else { %>
-        <div class="msg-list">
-          <% messages.forEach(m => { %>
-            <article class="msg-card <%= m.read ? '' : 'is-unread' %>">
-              <header class="msg-head">
-                <div>
-                  <strong><%= m.name %></strong>
-                  <a href="mailto:<%= m.email %>"><%= m.email %></a>
-                </div>
-                <div class="msg-meta">
-                  <span class="tag-pill <%= m.read ? '' : 'unread' %>"><%= m.read ? 'Read' : 'Unread' %></span>
-                  <span><%= new Date(m.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %></span>
-                </div>
-              </header>
-              <div class="msg-subject"><%= m.subject || 'No subject' %></div>
-              <p class="msg-body"><%= m.message %></p>
-              <div class="msg-actions">
-                <% if (!m.read) { %>
-                  <form method="POST" action="/admin/messages/<%= m.id %>/read">
-                    <button class="btn btn-outline-dark btn-sm">Mark Read</button>
-                  </form>
-                <% } %>
-                <a href="mailto:<%= m.email %>?subject=Re: <%= encodeURIComponent(m.subject || 'Your enquiry') %>" class="btn btn-outline-dark btn-sm">Reply</a>
-                <form method="POST" action="/admin/messages/<%= m.id %>/delete"
-                      onsubmit="return confirm('Delete this message permanently?');">
-                  <button class="btn btn-outline-dark btn-sm">Delete</button>
-                </form>
-              </div>
-            </article>
-          <% }) %>
-        </div>
-      <% } %>
     </div>
-  </div>
-  <script src="/js/main.js"></script>
+
+    <% if (!messages.length) { %>
+      <div class="card center" style="padding:56px 24px">
+        <h2 class="headline-m">No messages yet.</h2>
+        <p class="muted" style="margin-top:6px">Questions sent from the Contact page will appear here.</p>
+      </div>
+    <% } else { %>
+      <% messages.forEach(function (m) { %>
+        <article class="msg <%= m.read ? '' : 'is-unread' %>">
+          <header class="msg-head">
+            <div><strong><%= m.name %></strong><a href="mailto:<%= m.email %>"><%= m.email %></a></div>
+            <div class="msg-meta">
+              <% if (!m.read) { %><span class="pill pill-blue">New</span><% } %>
+              <span><%= new Date(m.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) %></span>
+            </div>
+          </header>
+          <div class="msg-subject"><%= m.subject || 'No subject' %></div>
+          <p class="msg-body"><%= m.message %></p>
+          <div class="msg-actions">
+            <a href="mailto:<%= m.email %>?subject=<%= encodeURIComponent('Re: ' + (m.subject || 'Your message to Razzle Dazzle Studios')) %>" class="btn btn-primary btn-sm">Reply by email</a>
+            <% if (!m.read) { %>
+              <form method="POST" action="/admin/messages/<%= m.id %>/read"><button class="btn btn-ghost btn-sm">Mark as read</button></form>
+            <% } %>
+            <form method="POST" action="/admin/messages/<%= m.id %>/delete" data-confirm="Delete this message permanently?"><button class="btn btn-ghost btn-sm">Delete</button></form>
+          </div>
+        </article>
+      <% }) %>
+    <% } %>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+  <script src="/js/admin.js?v=<%= assetVersion %>"></script>
 </body>
 </html>

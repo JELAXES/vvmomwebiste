@@ -1,63 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Our Story' }) %>
+  <%- include('partials/head', { title: 'Our story', ogImage: '/images/hero/jewel-040-hero.jpg' }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / About</div>
-      <h1>Our Story</h1>
-    </div>
-  </section>
+  <main id="main">
+    <section class="container page-head center">
+      <p class="eyebrow reveal">Our story</p>
+      <h1 class="headline-hero reveal reveal-d1">Made by hand,<br />worn for years.</h1>
+      <p class="lede muted reveal reveal-d2">Razzle Dazzle Studios is a small jewellery studio. Every necklace is designed, strung and photographed by the same small team.</p>
+    </section>
 
-  <section class="section">
-    <div class="container" style="max-width:820px; text-align:center;">
-      <div class="eyebrow reveal">Since the first bead</div>
-      <h2 class="reveal">Made by hand, worn for a lifetime</h2>
-      <p class="reveal" style="color:var(--text-muted); font-size:1.08rem;">
-        Razzle Dazzle Studios began on a jeweller's bench, stringing emerald and pearl one strand at a time.
-        Every necklace, pendant and pair of earrings in our collection is finished in-house — cut, strung,
-        set and photographed by the same small team that started it all. We don't mass produce; we make
-        pieces meant to be the only one like it in the room.
-      </p>
+    <div class="story-media reveal">
+      <img src="/images/hero/jewel-040-hero.jpg" alt="Pearl and green stone necklace, worn" width="1920" height="1250" />
     </div>
-  </section>
 
-  <section class="section-tight" style="padding-top:0;">
-    <div class="container">
-      <div class="product-grid stagger" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-        <% [4,12,26,38,44,55].forEach(n => { %>
-          <div class="reveal-scale" style="border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow-soft);">
-            <img src="/images/products/jewel-<%= String(n).padStart(3,'0') %>.jpg" alt="Razzle Dazzle Studios craftsmanship" style="aspect-ratio:4/5; object-fit:cover;" />
-          </div>
+    <section class="section">
+      <div class="story-copy container">
+        <p class="reveal"><strong>It started at a workbench,</strong> stringing pearls and stones one strand at a time. It still works that way.</p>
+        <p class="reveal">We choose each stone and bead, plan the length and the layers, and finish every clasp ourselves. We don't mass produce — we'd rather make fewer pieces, and make them well.</p>
+        <p class="reveal">If you're looking for something specific, a different length, or a set for an occasion, <a href="/contact">just ask</a>.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: clamp(64px, 8vw, 110px)">
+      <div class="mosaic reveal">
+        <% gallery.forEach(function (p) { %>
+          <a href="/product/<%= p.slug %>" aria-label="<%= p.name %>"><img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy" width="1000" height="1250" /></a>
         <% }) %>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-dark">
-    <div class="container">
-      <div class="value-strip">
-        <div class="value-item reveal"><div class="value-icon">✦</div><h4>Est. In-House</h4><p>Every set designed and strung by our own artisans.</p></div>
-        <div class="value-item reveal"><div class="value-icon">◈</div><h4>Small Batch</h4><p>We work in limited runs of natural stone, so no two clients wear the same look.</p></div>
-        <div class="value-item reveal"><div class="value-icon">⬡</div><h4>Ethically Sourced</h4><p>Stones and pearls sourced from long-standing, trusted suppliers.</p></div>
-        <div class="value-item reveal"><div class="value-icon">❖</div><h4>Personal Service</h4><p>From sizing to styling, we're with you from sketch to send-off.</p></div>
+    <section class="section section-alt">
+      <div class="container container-narrow center">
+        <h2 class="headline-l reveal">Find your piece.</h2>
+        <div class="cta-row center reveal reveal-d1">
+          <a href="/collection" class="btn btn-primary">Shop the collection</a>
+          <a href="/contact" class="link-chevron">Get in touch</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container" style="text-align:center;">
-      <h2 class="reveal">Ready to find your piece?</h2>
-      <div class="hero-cta reveal" style="margin-top:20px;">
-        <a href="/collection" class="btn btn-gold">Shop The Collection</a>
-        <a href="/contact" class="btn btn-outline-dark">Get In Touch</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <%- include('partials/footer') %>
 </body>

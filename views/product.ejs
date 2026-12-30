@@ -1,110 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: product.name }) %>
+  <%- include('partials/head', { title: product.name, metaDescription: product.description, ogImage: product.image, ogType: 'product' }) %>
 </head>
-<body>
+<body class="has-buybar">
   <%- include('partials/nav') %>
 
-  <section class="page-hero page-hero-compact" style="padding-bottom:0;">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / <a href="/collection">Shop</a> / <a href="/collection?category=<%= encodeURIComponent(product.category) %>"><%= product.category %></a></div>
-    </div>
-  </section>
+  <main id="main" class="pdp container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/collection">Shop</a><span class="sep">›</span><a href="/collection?category=<%= encodeURIComponent(product.category) %>"><%= product.category %></a>
+    </nav>
 
-  <section class="section-tight">
-    <div class="container">
-      <div class="product-detail">
-        <div class="pd-media reveal-scale">
-          <img src="<%= product.image %>" alt="<%= product.name %>" id="pd-main-image" />
-          <% const shots = [product.image, ...(product.gallery || [])]; %>
-          <% if (shots.length > 1) { %>
-            <div class="pd-thumbs">
-              <% shots.forEach((src, i) => { %>
-                <button type="button" class="pd-thumb <%= i === 0 ? 'is-active' : '' %>" data-src="<%= src %>">
-                  <img src="<%= src %>" alt="<%= product.name %> view <%= i + 1 %>" loading="lazy" />
-                </button>
-              <% }) %>
-            </div>
-          <% } %>
+    <div class="pdp-grid">
+      <div class="pdp-gallery">
+        <% const shots = [product.image, ...(product.gallery || [])].filter(Boolean); %>
+        <div class="pdp-stage">
+          <img src="<%= product.image %>" alt="<%= product.name %>" id="pdp-main" width="1000" height="1250" />
         </div>
-        <div class="reveal">
-          <div class="pd-cat"><%= product.category %><% if (product.color) { %> · <%= product.color %><% } %></div>
-          <h1><%= product.name %></h1>
-          <div class="pd-price">₹<%= product.price.toLocaleString('en-IN') %></div>
-          <p class="pd-desc"><%= product.description %></p>
-          <div class="pd-actions">
-            <form action="/cart/add/<%= product.slug %>" method="POST" class="pd-cart-form">
-              <input type="number" name="qty" value="1" min="1" max="99" class="qty-input" aria-label="Quantity" />
-              <button type="submit" class="btn btn-gold">Add to Cart</button>
-              <% if (paymentsEnabled) { %>
-                <button type="submit" name="redirect" value="cart" class="btn btn-outline-dark">Buy Now</button>
-              <% } %>
-            </form>
-            <% if (!paymentsEnabled) { %>
-              <button type="button" class="btn btn-outline-dark btn-disabled" disabled
-                      title="Online payment is coming soon — checkout will open once Razorpay is live.">
-                Buy Now <span class="soon-tag">soon</span>
+        <% if (shots.length > 1) { %>
+          <div class="pdp-thumbs" role="group" aria-label="Photos">
+            <% shots.forEach(function (src, i) { %>
+              <button type="button" class="pdp-thumb <%= i === 0 ? 'is-active' : '' %>" data-src="<%= src %>" aria-label="Photo <%= i + 1 %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>">
+                <img src="<%= src %>" alt="" loading="lazy" />
               </button>
-            <% } %>
+            <% }) %>
           </div>
-          <% if (paymentsEnabled) { %>
-            <p class="pd-payment-note">💳 Pay securely by card, UPI, netbanking or wallet via Razorpay at checkout.</p>
-          <% } else { %>
-            <p class="pd-payment-note">💳 Online card / UPI payment via Razorpay is coming soon. For now, add pieces to your cart or <a href="/contact">enquire</a> to reserve.</p>
-          <% } %>
-          <div class="pd-actions">
+        <% } %>
+      </div>
+
+      <div class="pdp-info">
+        <% if (product.isNew) { %><p class="eyebrow eyebrow-new">New</p><% } %>
+        <h1 class="pdp-title"><%= product.name %></h1>
+        <p class="pdp-price"><%= inr(product.price) %></p>
+        <p class="pdp-desc"><%= product.description %></p>
+
+        <div class="pdp-buy" id="pdp-buy">
+          <form action="/cart/add/<%= product.slug %>" method="POST">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Add to Bag</button>
+            <% if (paymentsEnabled) { %>
+              <button type="submit" name="redirect" value="checkout" class="btn btn-secondary btn-lg btn-block">Buy now</button>
+            <% } %>
+          </form>
+          <div class="pdp-wish">
             <% if (currentUser) { %>
               <form action="/wishlist/<%= product.slug %>/toggle" method="POST">
-                <button class="btn <%= inWishlist ? 'btn-gold' : 'btn-outline-dark' %>">
-                  <%= inWishlist ? '♥ Saved to Wishlist' : '♡ Add to Wishlist' %>
-                </button>
+                <button class="link-btn <%= inWishlist ? 'is-active' : '' %>"><%- include('partials/icon', { name: 'heart' }) %><%= inWishlist ? 'Saved to your wishlist' : 'Save to wishlist' %></button>
               </form>
             <% } else { %>
-              <a href="/login?next=/product/<%= product.slug %>" class="btn btn-outline-dark">♡ Sign in to Save</a>
+              <a href="/login?next=/product/<%= product.slug %>"><%- include('partials/icon', { name: 'heart' }) %>Sign in to save</a>
             <% } %>
-            <a href="/contact" class="btn btn-outline-dark">Enquire About This Piece</a>
-          </div>
-          <div class="pd-meta">
-            <div class="pd-meta-row"><span>Type</span><strong><%= product.category %></strong></div>
-            <% if (product.color) { %><div class="pd-meta-row"><span>Stone / colour</span><strong><%= product.color %></strong></div><% } %>
-            <div class="pd-meta-row"><span>Craft</span><strong>Hand-strung, in-house</strong></div>
-            <div class="pd-meta-row"><span>Availability</span><strong>One of one — final sale</strong></div>
-            <div class="pd-meta-row"><span>Care</span><strong>Store flat, away from moisture</strong></div>
           </div>
         </div>
+
+        <ul class="pdp-notes">
+          <li>
+            <%- include('partials/icon', { name: 'lock' }) %>
+            <% if (paymentsEnabled) { %>
+              <span><strong>Secure checkout</strong>Pay with UPI, cards, netbanking or wallets, processed by Razorpay.</span>
+            <% } else { %>
+              <span><strong>Online payment coming soon</strong>Add it to your bag, or <a href="/contact?piece=<%= product.slug %>">ask us to reserve it</a>.</span>
+            <% } %>
+          </li>
+          <li>
+            <%- include('partials/icon', { name: 'chat' }) %>
+            <span><strong>Have a question?</strong><a href="/contact?piece=<%= product.slug %>">Ask us about this piece</a> — length, stones, styling or a custom version.</span>
+          </li>
+        </ul>
+
+        <section class="pdp-specs">
+          <h2>Details</h2>
+          <dl>
+            <div><dt>Type</dt><dd><%= product.category %></dd></div>
+            <% if (product.color) { %><div><dt>Stone / colour</dt><dd><%= product.color %></dd></div><% } %>
+            <div><dt>Made</dt><dd>Strung by hand in our studio</dd></div>
+            <div><dt>Care</dt><dd>Store flat in a dry pouch. Keep away from water and perfume.</dd></div>
+          </dl>
+        </section>
       </div>
     </div>
-  </section>
+  </main>
 
   <% if (related.length) { %>
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
-      <div class="section-header reveal">
-        <div class="eyebrow">You May Also Love</div>
-        <h2>More in <%= product.category %></h2>
+      <div class="section-head">
+        <h2 class="headline-l headline-two-tone reveal">More <%= product.category.toLowerCase() %>. <span class="tone">You might also like.</span></h2>
+        <a class="link-chevron reveal" href="/collection?category=<%= encodeURIComponent(product.category) %>">See all</a>
       </div>
-      <div class="product-grid">
-        <% related.forEach(p => { %>
-          <%- include('partials/product-card', { p }) %>
-        <% }) %>
+    </div>
+    <div class="scroller" data-scroller>
+      <div class="scroller-track" tabindex="0" aria-label="Related pieces">
+        <% related.forEach(function (p) { %><div class="scroller-item"><%- include('partials/product-card', { p }) %></div><% }) %>
+      </div>
+      <div class="paddles">
+        <button type="button" class="paddle" data-dir="-1" aria-label="Previous"><%- include('partials/icon', { name: 'left' }) %></button>
+        <button type="button" class="paddle" data-dir="1" aria-label="Next"><%- include('partials/icon', { name: 'right' }) %></button>
       </div>
     </div>
   </section>
   <% } %>
 
+  <div class="buybar" id="buybar" aria-hidden="true">
+    <div>
+      <div class="buybar-name"><%= product.name %></div>
+      <div class="buybar-price"><%= inr(product.price) %></div>
+    </div>
+    <form action="/cart/add/<%= product.slug %>" method="POST">
+      <button type="submit" class="btn btn-primary btn-sm" tabindex="-1">Add to Bag</button>
+    </form>
+  </div>
+
   <%- include('partials/footer') %>
-  <script>
-    (function () {
-      var main = document.getElementById("pd-main-image");
-      document.querySelectorAll(".pd-thumb").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (main) main.src = btn.dataset.src;
-          document.querySelectorAll(".pd-thumb").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

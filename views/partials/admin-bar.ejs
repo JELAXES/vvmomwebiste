@@ -1,0 +1,26 @@
+<% const ap = currentPath;
+   const tab = ap === '/admin' ? 'overview'
+     : ap.startsWith('/admin/orders') ? 'orders'
+     : ap.startsWith('/admin/products/bulk') || ap === '/admin/products/new' ? 'add'
+     : ap.startsWith('/admin/products') ? 'catalog'
+     : ap.startsWith('/admin/collections') ? 'types'
+     : ap.startsWith('/admin/messages') ? 'messages' : '';
+   const b = typeof badges !== 'undefined' ? badges : { orders: 0, messages: 0 }; %>
+<header class="abar">
+  <div class="abar-inner container container-wide">
+    <a href="/admin" class="abar-brand">Razzle Dazzle<span>Admin</span></a>
+    <nav class="abar-tabs" aria-label="Admin sections">
+      <a href="/admin" class="<%= tab === 'overview' ? 'is-active' : '' %>">Overview</a>
+      <a href="/admin/orders" class="<%= tab === 'orders' ? 'is-active' : '' %>">Orders<% if (b.orders) { %><span class="badge" title="Paid orders waiting to be sent"><%= b.orders %></span><% } %></a>
+      <a href="/admin/products" class="<%= tab === 'catalog' ? 'is-active' : '' %>">Catalog</a>
+      <a href="/admin/products/bulk" class="<%= tab === 'add' ? 'is-active' : '' %>">Add pieces</a>
+      <a href="/admin/collections" class="<%= tab === 'types' ? 'is-active' : '' %>">Types</a>
+      <a href="/admin/messages" class="<%= tab === 'messages' ? 'is-active' : '' %>">Messages<% if (b.messages) { %><span class="badge"><%= b.messages %></span><% } %></a>
+    </nav>
+    <div class="abar-actions">
+      <a href="/" target="_blank" rel="noopener">View site ↗</a>
+      <form method="POST" action="/admin/logout"><button type="submit">Sign out</button></form>
+    </div>
+  </div>
+</header>
+<%- include('flash') %>

@@ -5,7 +5,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-002",
@@ -13,7 +14,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-003",
@@ -21,7 +23,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-004",
@@ -29,7 +32,8 @@
     "hero": "/images/hero/jewel-004-hero.jpg",
     "color": "Emerald",
     "source": "WhatsApp Image 2026-08-20 at 10.33.15 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Sets",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-005",
@@ -37,7 +41,8 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-006",
@@ -45,7 +50,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-007",
@@ -53,7 +59,8 @@
     "hero": null,
     "color": "Turquoise",
     "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-008",
@@ -61,7 +68,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.16 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-009",
@@ -69,7 +77,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (1).jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-010",
@@ -77,7 +86,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM (2).jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-011",
@@ -93,7 +103,8 @@
     "hero": "/images/hero/jewel-012-hero.jpg",
     "color": "Turquoise",
     "source": "WhatsApp Image 2026-08-20 at 10.33.17 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-013",
@@ -101,7 +112,8 @@
     "hero": null,
     "color": "Emerald",
     "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (1).jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-014",
@@ -109,7 +121,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-015",
@@ -117,7 +130,8 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-016",
@@ -125,7 +139,10 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.18 AM.jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Sets",
+    "hidden": true,
+    "hiddenReason": "Photo carries another company’s watermark (©SIPL)",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-017",
@@ -133,7 +150,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-018",
@@ -141,7 +159,8 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-019",
@@ -149,7 +168,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-020",
@@ -157,7 +177,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.19 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-021",
@@ -165,7 +186,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (1).jpeg",
-    "type": "Necklaces"
+    "type": "Sets",
+    "style": "Necklaces"
   },
   {
     "slug": "jewel-022",
@@ -173,7 +195,8 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-023",
@@ -181,7 +204,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-024",
@@ -189,7 +213,8 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.20 AM.jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Sets",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-025",
@@ -197,7 +222,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (1).jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-026",
@@ -205,7 +231,8 @@
     "hero": null,
     "color": "Ruby",
     "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Sets",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-027",
@@ -213,7 +240,10 @@
     "hero": null,
     "color": "Pearl",
     "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM (3).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "hidden": true,
+    "hiddenReason": "Photo carries another company’s watermark (Southjewellery.com)",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-028",
@@ -221,7 +251,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.33.21 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-029",
@@ -229,7 +260,8 @@
     "hero": null,
     "color": "Rose",
     "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-030",
@@ -237,7 +269,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-031",
@@ -245,7 +278,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM (3).jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-032",
@@ -253,7 +287,8 @@
     "hero": null,
     "color": "Emerald",
     "source": "WhatsApp Image 2026-08-20 at 10.33.22 AM.jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-033",
@@ -261,7 +296,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-034",
@@ -269,7 +305,8 @@
     "hero": null,
     "color": "Emerald",
     "source": "WhatsApp Image 2026-08-20 at 10.33.23 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-035",
@@ -277,7 +314,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-036",
@@ -285,7 +323,8 @@
     "hero": null,
     "color": "Ruby",
     "source": "WhatsApp Image 2026-08-20 at 10.34.16 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-037",
@@ -293,7 +332,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-038",
@@ -309,7 +349,8 @@
     "hero": null,
     "color": "Emerald",
     "source": "WhatsApp Image 2026-08-20 at 10.34.17 AM.jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-040",
@@ -333,7 +374,8 @@
     "hero": null,
     "color": "Ruby",
     "source": "WhatsApp Image 2026-08-20 at 10.34.18 AM (3).jpeg",
-    "type": "Necklaces"
+    "type": "Sets",
+    "style": "Necklaces"
   },
   {
     "slug": "jewel-043",
@@ -365,7 +407,8 @@
     "hero": null,
     "color": "Onyx",
     "source": "WhatsApp Image 2026-08-20 at 10.34.19 AM (3).jpeg",
-    "type": "Chokers"
+    "type": "Sets",
+    "style": "Chokers"
   },
   {
     "slug": "jewel-047",
@@ -389,7 +432,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM (2).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-050",
@@ -397,7 +441,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.34.20 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-051",
@@ -405,7 +450,8 @@
     "hero": null,
     "color": "Amethyst",
     "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM (1).jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-052",
@@ -429,7 +475,8 @@
     "hero": null,
     "color": "Gold",
     "source": "WhatsApp Image 2026-08-20 at 10.34.21 AM.jpeg",
-    "type": "Multi-Strand"
+    "type": "Necklaces",
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-055",
@@ -437,27 +484,28 @@
     "hero": null,
     "color": "Diamond",
     "source": "WhatsApp Image 2026-08-20 at 10.34.22 AM.jpeg",
-    "type": "Pendant Necklaces"
+    "type": "Necklaces",
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-056",
     "file": "/images/products/jewel-056.jpg",
     "hero": null,
     "color": "Pearl",
-    "type": "Pendant Necklaces",
+    "type": "Necklaces",
     "name": "Baroque Pearl Drop Necklace",
     "description": "Lustrous round pearls strung on a fine chain, finished with a pavé clasp and a single baroque pearl drop.",
-    "isNew": true
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-057",
     "file": "/images/products/jewel-057.jpg",
     "hero": null,
     "color": "Pearl",
-    "type": "Multi-Strand",
+    "type": "Necklaces",
     "name": "Classic Two-Strand Pearl Necklace",
     "description": "Two graduated rows of creamy pearls — the timeless strand that goes with everything from silk sarees to little black dresses.",
-    "isNew": true
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-058",
@@ -466,78 +514,77 @@
     "color": "Turquoise",
     "type": "Necklaces",
     "name": "Aqua & Mint Crystal Necklace",
-    "description": "Faceted aqua-blue and mint-green crystals spaced with tiny sparkling rondelles. Light, bright and easy to wear.",
-    "isNew": true
+    "description": "Faceted aqua-blue and mint-green crystals spaced with tiny sparkling rondelles. Light, bright and easy to wear."
   },
   {
     "slug": "jewel-059",
     "file": "/images/products/jewel-059.jpg",
     "hero": null,
     "color": "Multi",
-    "type": "Long Necklaces",
+    "type": "Necklaces",
     "name": "Tutti Frutti Gemstone Mala",
     "description": "Cushion-cut multi-coloured stones alternating with gold-tone filigree beads in a long, playful mala.",
-    "isNew": true
+    "style": "Long Necklaces"
   },
   {
     "slug": "jewel-060",
     "file": "/images/products/jewel-060.jpg",
     "hero": null,
     "color": "Rose",
-    "type": "Long Necklaces",
+    "type": "Necklaces",
     "name": "Pink Stone & Pearl Two-Line Mala",
     "description": "Two long lines of rose-pink stones linked with pearls on a gold-tone chain.",
-    "isNew": true
+    "style": "Long Necklaces"
   },
   {
     "slug": "jewel-061",
     "file": "/images/products/jewel-061.jpg",
     "hero": null,
     "color": "Ruby",
-    "type": "Multi-Strand",
+    "type": "Necklaces",
     "name": "Coral Red Multi-Strand Necklace",
     "description": "Many fine strands of red seed beads gathered into ornate side clasps — a bold statement for festive wear.",
-    "isNew": true
+    "style": "Multi-Strand"
   },
   {
     "slug": "jewel-062",
     "file": "/images/products/jewel-062.jpg",
     "hero": null,
     "color": "Amethyst",
-    "type": "Long Necklaces",
+    "type": "Necklaces",
     "name": "Amethyst Tassel Long Necklace",
     "description": "Purple amethyst nuggets on a long strand, ending in a beaded amethyst tassel with a pearl fringe.",
-    "isNew": true
+    "style": "Long Necklaces"
   },
   {
     "slug": "jewel-063",
     "file": "/images/products/jewel-063.jpg",
     "hero": null,
     "color": "Pearl",
-    "type": "Pendant Necklaces",
+    "type": "Necklaces",
     "name": "Blush Pearl Drop Necklace",
     "description": "Blush-toned pearls on a delicate chain with a pavé bail and a baroque pearl drop.",
-    "isNew": true
+    "style": "Pendant Necklaces"
   },
   {
     "slug": "jewel-064",
     "file": "/images/products/jewel-064.jpg",
     "hero": null,
     "color": "Carnelian",
-    "type": "Long Necklaces",
+    "type": "Necklaces",
     "name": "Carnelian Tassel Long Necklace",
     "description": "Sunset-orange carnelian beads on a long strand, finished with a champagne bead tassel.",
-    "isNew": true
+    "style": "Long Necklaces"
   },
   {
     "slug": "jewel-065",
     "file": "/images/products/jewel-065.jpg",
     "hero": null,
     "color": "Pearl",
-    "type": "Long Necklaces",
+    "type": "Necklaces",
     "name": "Victorian Pearl Two-Line Haar",
     "description": "Two lines of oval pearls set with Victorian-finish ruby motifs — made for weddings and big occasions.",
-    "isNew": true
+    "style": "Long Necklaces"
   },
   {
     "slug": "jewel-066",
@@ -546,7 +593,246 @@
     "color": "Rose",
     "type": "Necklaces",
     "name": "Rose Quartz Bead Necklace",
-    "description": "Soft pink rose-quartz nuggets spaced with small pink beads. Gentle colour, easy everyday wear.",
-    "isNew": true
+    "description": "Soft pink rose-quartz nuggets spaced with small pink beads. Gentle colour, easy everyday wear."
+  },
+  {
+    "slug": "jewel-067",
+    "file": "/images/products/jewel-067.jpg",
+    "hero": null,
+    "color": "Lapis",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.02 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Lapis & Malachite Pendant Necklace",
+    "description": "Round lapis-blue and malachite-green beads leading to an oval lapis pendant in a silver-tone leaf frame.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-068",
+    "file": "/images/products/jewel-068.jpg",
+    "hero": null,
+    "color": "Gold",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.02 PM (2).jpeg",
+    "type": "Necklaces",
+    "name": "Mother-of-Pearl Disc Pendant Necklace",
+    "description": "Brushed gold-tone beads spaced with tiny sparkling goldstone beads, finished with a large mother-of-pearl disc.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-069",
+    "file": "/images/products/jewel-069.jpg",
+    "hero": null,
+    "color": "Amethyst",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.02 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Amethyst Oval Pendant Necklace",
+    "description": "Lavender amethyst rounds strung to an oval amethyst pendant held in a silver-tone frame of leaves and small stones.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-070",
+    "file": "/images/products/jewel-070.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.03 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Mauve Graduated Pearl Strand",
+    "description": "A single long strand that grows from fine ivory pearls at the neck to bold, lustrous mauve pearls.",
+    "isNew": true,
+    "style": "Long Necklaces"
+  },
+  {
+    "slug": "jewel-071",
+    "file": "/images/products/jewel-071.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.13 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Twisted Seed Pearl Torsade",
+    "description": "Many fine strands of white pearls twisted into a soft torsade, accented with three large pearls at the side.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-072",
+    "file": "/images/products/jewel-072.jpg",
+    "hero": null,
+    "color": "Amethyst",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.13 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Amethyst & Peach Pearl Three-Line Necklace",
+    "description": "Three graduated lines of amethyst beads, each studded with soft peach pearls.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-073",
+    "file": "/images/products/jewel-073.jpg",
+    "hero": null,
+    "color": "Onyx",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.14 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Black Onyx Two-Line Necklace",
+    "description": "Two lines of polished black onyx rounds, graduating in size towards the centre. Clean, bold and easy to style.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-074",
+    "file": "/images/products/jewel-074.jpg",
+    "hero": null,
+    "color": "Rose",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.14 PM (2).jpeg",
+    "type": "Necklaces",
+    "name": "Rose Quartz & Pearl Two-Line Mala",
+    "description": "Two long lines of tumbled rose-pink stones and white and grey pearls.",
+    "isNew": true,
+    "style": "Long Necklaces"
+  },
+  {
+    "slug": "jewel-075",
+    "file": "/images/products/jewel-075.jpg",
+    "hero": null,
+    "color": "Onyx",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.14 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Noir Double-Square Tassel Necklace",
+    "description": "Twisted strands of fine black beads carrying two square pendants of baguette and pave stones, finished with a black bead tassel.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-076",
+    "file": "/images/products/jewel-076.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.15 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Pink Pearl Three-Line Floral Necklace",
+    "description": "Three long lines of blush-pink pearls scattered with silver-tone flower motifs.",
+    "isNew": true,
+    "style": "Long Necklaces"
+  },
+  {
+    "slug": "jewel-077",
+    "file": "/images/products/jewel-077.jpg",
+    "hero": null,
+    "color": "Sapphire",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.15 PM (2).jpeg",
+    "type": "Necklaces",
+    "name": "Midnight Blue & Pearl Rani Haar",
+    "description": "Rows of faceted midnight-blue beads framed by white pearl sections and sparkling silver-tone flowers.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-078",
+    "file": "/images/products/jewel-078.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.15 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Golden Drop Pearl Three-Line Necklace",
+    "description": "Three lines of champagne and bronze drop-shaped pearls with a warm, golden glow.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-079",
+    "file": "/images/products/jewel-079.jpg",
+    "hero": null,
+    "color": "Amethyst",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.16 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Amethyst Druzy Three-Line Necklace",
+    "description": "Three lines of amethyst beads with three gold-framed druzy stones in pink and yellow at the side.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-080",
+    "file": "/images/products/jewel-080.jpg",
+    "hero": null,
+    "color": "Pearl",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.34 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Gold, Ivory & Onyx Twisted Necklace",
+    "description": "Gold-tone pearls, ivory pearls and black beads twisted together into one rich, three-colour rope.",
+    "isNew": true,
+    "style": "Multi-Strand"
+  },
+  {
+    "slug": "jewel-081",
+    "file": "/images/products/jewel-081.jpg",
+    "hero": null,
+    "color": "Sunstone",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.34 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Sunstone Rose Pendant Necklace",
+    "description": "Two lines of glowing sunstone-orange beads finished with a large carved peach rose.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-082",
+    "file": "/images/products/jewel-082.jpg",
+    "hero": null,
+    "color": "Coral",
+    "source": "WhatsApp Image 2026-12-15 at 1.51.35 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Red Coral Rose Pendant Necklace",
+    "description": "Two lines of bright coral-red beads with black spacers and a carved red rose pendant.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-083",
+    "file": "/images/products/jewel-083.jpg",
+    "hero": null,
+    "color": "Silver",
+    "source": "WhatsApp Image 2026-12-15 at 12.34.11 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Silver Camellia Pearl Tassel Necklace",
+    "description": "Twisted strands of fine silver-grey beads holding a pave camellia flower with a cascading pearl-drop tassel.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-084",
+    "file": "/images/products/jewel-084.jpg",
+    "hero": null,
+    "color": "Aqua",
+    "source": "WhatsApp Image 2026-12-15 at 12.34.11 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Sea Mist Camellia Pearl Tassel Necklace",
+    "description": "Twisted strands of pale sea-mist beads holding a pave camellia flower with a cascading pearl-drop tassel.",
+    "isNew": true,
+    "style": "Pendant Necklaces"
+  },
+  {
+    "slug": "jewel-085",
+    "file": "/images/products/jewel-085.jpg",
+    "hero": null,
+    "color": "Peach",
+    "source": "WhatsApp Image 2026-12-15 at 12.34.12 PM (1).jpeg",
+    "type": "Necklaces",
+    "name": "Champagne Filigree Tassel Long Necklace",
+    "description": "Long strands of fine champagne-peach beads with an oval filigree pave bead and a soft beaded tassel.",
+    "isNew": true,
+    "style": "Long Necklaces"
+  },
+  {
+    "slug": "jewel-086",
+    "file": "/images/products/jewel-086.jpg",
+    "hero": null,
+    "color": "Citrine",
+    "source": "WhatsApp Image 2026-12-15 at 12.34.12 PM.jpeg",
+    "type": "Necklaces",
+    "name": "Lemon Filigree Tassel Long Necklace",
+    "description": "Long strands of fine pale-lemon beads with an oval filigree pave bead and a soft beaded tassel.",
+    "isNew": true,
+    "style": "Long Necklaces"
   }
 ]

@@ -1,29 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { title: 'Admin Sign In' }) %>
+  <%- include('../partials/head', { title: 'Admin sign in' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body style="background: var(--near-black);">
-  <section style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 20px;">
-    <div class="form-shell reveal-scale in-view" style="background: var(--charcoal); border-color: rgba(201,164,76,0.35);">
-      <div style="text-align:center; margin-bottom:26px;">
-        <a href="/" class="logo" style="display:inline-flex; align-items:center;">Razzle Dazzle <small>Studios</small></a>
-        <div class="eyebrow" style="margin-top:14px;">Administrator Access</div>
-      </div>
-      <% if (formError) { %><div class="alert alert-error"><%= formError %></div><% } %>
+<body>
+  <main class="admin-login">
+    <div class="form-card">
+      <h1>Razzle Dazzle Admin</h1>
+      <p class="muted">Sign in to manage orders and the shop.</p>
+      <% if (formError) { %><div class="form-alert" role="alert" style="margin-bottom:16px"><%= formError %></div><% } %>
       <form method="POST" action="/admin/login">
         <div class="field">
-          <label style="color:var(--text-on-dark-muted);" for="username">Email</label>
-          <input type="email" id="username" name="username" autocomplete="username" required autofocus style="background:#1b1712; color:var(--text-on-dark); border-color:rgba(201,164,76,0.3);" />
+          <input type="email" id="username" name="username" placeholder=" " autocomplete="username" required autofocus />
+          <label for="username">Admin email</label>
         </div>
         <div class="field">
-          <label style="color:var(--text-on-dark-muted);" for="password">Password</label>
-          <input type="password" id="password" name="password" required style="background:#1b1712; color:var(--text-on-dark); border-color:rgba(201,164,76,0.3);" />
+          <input type="password" id="password" name="password" placeholder=" " autocomplete="current-password" required />
+          <label for="password">Password</label>
         </div>
-        <button type="submit" class="btn btn-gold btn-block">Enter Dashboard</button>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
       </form>
-      <p class="form-alt"><a href="/">← Back to site</a></p>
+      <p class="form-alt"><a href="/">← Back to the shop</a></p>
     </div>
-  </section>
+  </main>
 </body>
 </html>

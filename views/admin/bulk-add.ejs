@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Add pieces — Admin' }) %>
+  <meta name="robots" content="noindex" />
+</head>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Add pieces</h1>
+        <p>Choose one or more photos. Give each a name, type and price, then publish — they go straight into the shop.</p>
+      </div>
+      <div class="apage-actions">
+        <a href="/admin/products/new" class="btn btn-ghost">Add one with full details</a>
+      </div>
+    </div>
+
+    <form id="bulk-form" class="bulk" action="/admin/products/bulk" method="POST" enctype="multipart/form-data" novalidate>
+      <label class="dropzone dropzone-lg" id="bulk-drop">
+        <input type="file" id="bulk-files" accept="image/*" multiple aria-label="Choose photos" />
+        <span class="dz-empty">
+          <%- include('../partials/icon', { name: 'upload' }) %>
+          <strong>Drop photos here, or click to choose</strong>
+          <span>JPG, PNG or WebP · up to 30 at a time · large photos are shrunk automatically</span>
+        </span>
+      </label>
+
+      <div id="bulk-area" hidden>
+        <div class="bulk-tools">
+          <strong>Fill in for all:</strong>
+          <select id="all-type" aria-label="Type for all">
+            <option value="">Type…</option>
+            <% categories.forEach(function (c) { %><option value="<%= c %>"><%= c %></option><% }) %>
+          </select>
+          <input id="all-color" type="text" placeholder="Stone / colour" list="color-list" aria-label="Stone or colour for all" style="width:150px" />
+          <input id="all-price" type="text" inputmode="numeric" placeholder="Price ₹" aria-label="Price for all" style="width:110px" />
+          <button type="button" class="btn btn-ghost btn-sm" id="apply-all">Apply to all</button>
+          <label class="btn btn-ghost btn-sm" style="position:relative;overflow:hidden">+ More photos<input type="file" id="more-files" accept="image/*" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer" /></label>
+        </div>
+
+        <div class="bulk-grid" id="bulk-grid"></div>
+
+        <div class="bulk-submit">
+          <div id="bulk-status" class="muted" role="status">0 photos</div>
+          <div class="progress" hidden id="bulk-progress"><span></span></div>
+          <div id="bulk-error" class="form-alert" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary" id="bulk-publish">Publish to shop</button>
+        </div>
+      </div>
+      <datalist id="color-list"><% colors.forEach(function (c) { %><option value="<%= c %>"></option><% }) %></datalist>
+    </form>
+
+    <template id="bulk-card-tpl">
+      <div class="bulk-card">
+        <div class="bulk-card-img"><img alt="" /><span class="size"></span><button type="button" class="bulk-remove" aria-label="Remove this photo">×</button></div>
+        <div class="bulk-fields">
+          <div class="field"><input type="text" data-f="name" placeholder=" " maxlength="120" required /><label>Name</label><p class="field-error">Add a name.</p></div>
+          <div class="field">
+            <select data-f="category">
+              <% categories.forEach(function (c) { %><option value="<%= c %>" <%= c === 'Necklaces' ? 'selected' : '' %>><%= c %></option><% }) %>
+            </select>
+            <label>Type</label>
+          </div>
+          <div class="field-row">
+            <div class="field"><input type="text" data-f="color" placeholder=" " maxlength="60" list="color-list" /><label>Stone / colour</label></div>
+            <div class="field has-prefix"><input type="text" data-f="price" placeholder=" " inputmode="numeric" maxlength="9" required /><label>Price</label><span class="field-prefix">₹</span><p class="field-error">Add a price.</p></div>
+          </div>
+          <div class="field"><input type="text" data-f="description" placeholder=" " maxlength="1500" /><label>Short description (optional)</label></div>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+  <script src="/js/admin.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

@@ -1,151 +1,145 @@
-<% const isNewPiece = !product; const p = product || { name: '', category: 'Necklaces', color: '', price: '', description: '', gallery: [], featured: false, hidden: false, isNew: true }; %>
+<% const isNewPiece = !product; const p = product || { name: '', category: 'Necklaces', color: '', price: '', description: '', gallery: [], featured: false, hidden: false, isNew: true }; -%>
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { title: (isNewPiece ? 'Add Piece' : p.name) + ' — Admin' }) %>
+  <%- include('../partials/head', { title: (isNewPiece ? 'Add a piece' : p.name) + ' — Admin' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body>
-  <div class="admin-shell">
-    <div class="container">
-      <div class="dash-header">
-        <div>
-          <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;"><%= isNewPiece ? 'Add a New Piece' : 'Edit Piece' %></h1>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="/admin/products" class="btn btn-outline-dark">Back to Catalog</a>
-          <% if (!isNewPiece && !p.hidden) { %><a href="/product/<%= p.slug %>" class="btn btn-outline-dark">View Live</a><% } %>
-        </div>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <p class="muted" style="margin:0 0 4px"><a href="/admin/products">← Catalog</a></p>
+        <h1><%= isNewPiece ? 'Add a piece' : p.name %></h1>
+        <% if (!isNewPiece) { %>
+          <p>
+            <% if (p.hidden) { %><span class="pill">Hidden from shop</span><% } else { %><span class="pill pill-green">In the shop</span><% } %>
+            <% if (p.hidden && p.hiddenReason) { %><span class="muted" style="margin-left:8px"><%= p.hiddenReason %></span><% } %>
+          </p>
+        <% } %>
       </div>
+      <div class="apage-actions">
+        <% if (!isNewPiece && !p.hidden) { %><a href="/product/<%= p.slug %>" class="btn btn-ghost" target="_blank" rel="noopener">View in shop ↗</a><% } %>
+      </div>
+    </div>
 
-      <%- include('../partials/admin-tabs') %>
-      <%- include('../partials/flash') %>
-
-      <div class="edit-grid">
-        <div>
+    <form method="POST" action="<%= isNewPiece ? '/admin/products/new' : '/admin/products/' + p.slug %>" enctype="multipart/form-data" class="edit-grid">
+      <div>
+        <section class="card">
+          <div class="card-head"><h2>Main photo</h2></div>
           <% if (!isNewPiece) { %>
-            <div class="edit-preview">
-              <img src="<%= p.image %>" alt="<%= p.name %>" />
-              <span class="tag-pill <%= p.hidden ? 'hidden-pill' : (p.edited ? '' : 'unread') %>"><%= p.hidden ? 'Hidden' : (p.edited ? 'Edited' : 'Original') %></span>
-            </div>
+            <div class="edit-preview" style="margin-bottom:12px"><img src="<%= p.image %>" alt="<%= p.name %>" data-main-preview /></div>
+          <% } %>
+          <label class="dropzone" data-dropzone>
+            <input type="file" name="image" accept="image/*" aria-label="<%= isNewPiece ? 'Choose the main photo' : 'Replace the main photo' %>" />
+            <span class="dz-empty">
+              <%- include('../partials/icon', { name: 'upload' }) %>
+              <strong><%= isNewPiece ? 'Drop the main photo here' : 'Drop a new photo to replace it' %></strong>
+              <span>or click to choose a file</span>
+            </span>
+            <span class="dz-preview"></span>
+          </label>
+          <details style="margin-top:10px;font-size:13px">
+            <summary class="muted" style="cursor:pointer">Use an image link instead</summary>
+            <div class="field" style="margin-top:10px"><input type="text" name="imageUrl" placeholder=" " id="imageUrl" /><label for="imageUrl">/images/products/jewel-012.jpg or https://…</label></div>
+          </details>
+        </section>
 
-            <h3 class="edit-sub">Gallery images</h3>
-            <% if ((p.gallery || []).length === 0) { %>
-              <p style="color:var(--text-muted); font-size:0.88rem;">No extra images yet. Add some in the form.</p>
-            <% } %>
-            <div class="gallery-grid">
-              <% (p.gallery || []).forEach(url => { %>
+        <section class="card">
+          <div class="card-head"><h2>More photos</h2><span class="muted">Shown as thumbnails on the piece's page</span></div>
+          <% if (!isNewPiece && (p.gallery || []).length) { %>
+            <div class="gallery-grid" style="margin-bottom:12px">
+              <% (p.gallery || []).forEach(function (url, i) { %>
                 <div class="gallery-cell">
-                  <img src="<%= url %>" alt="gallery image" />
-                  <form method="POST" action="/admin/products/<%= p.slug %>/gallery/remove">
-                    <input type="hidden" name="url" value="<%= url %>" />
-                    <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
-                  </form>
+                  <img src="<%= url %>" alt="" />
+                  <button type="submit" form="rm-<%= i %>" aria-label="Remove this photo" title="Remove">×</button>
                 </div>
               <% }) %>
             </div>
-          <% } else { %>
-            <p style="color:var(--text-muted);">Fill in the details, upload a photo, and the piece goes straight into the shop. You can change everything later.</p>
           <% } %>
-        </div>
-
-        <div>
-          <form method="POST" action="<%= isNewPiece ? '/admin/products/new' : '/admin/products/' + p.slug %>" enctype="multipart/form-data" class="admin-form">
-            <label>Name
-              <input type="text" name="name" value="<%= p.name %>" placeholder="e.g. Pearl Drop Pendant Necklace" required />
-            </label>
-
-            <div class="row-2">
-              <label>Type
-                <select name="category" id="type-select">
-                  <% categories.forEach(c => { %>
-                    <option value="<%= c %>" <%= p.category === c ? 'selected' : '' %>><%= c %></option>
-                  <% }) %>
-                  <option value="__new__">+ New type…</option>
-                </select>
-                <input type="text" name="newCategory" id="type-new" placeholder="New type name, e.g. Anklets" style="display:none;" />
-              </label>
-
-              <label>Stone / colour
-                <input type="text" name="color" value="<%= p.color || '' %>" list="color-list" placeholder="e.g. Pearl, Ruby, Emerald" />
-                <datalist id="color-list">
-                  <% colors.forEach(c => { %><option value="<%= c %>"></option><% }) %>
-                </datalist>
-              </label>
-            </div>
-
-            <label>Price (₹)
-              <input type="text" name="price" value="<%= p.price %>" inputmode="numeric" required />
-            </label>
-
-            <label>Description
-              <textarea name="description" rows="5" placeholder="A short description customers will see"><%= p.description %></textarea>
-            </label>
-
-            <div class="check-row">
-              <% if (!isNewPiece) { %>
-                <label><input type="checkbox" name="visible" <%= p.hidden ? '' : 'checked' %> /> Show in shop</label>
-                <label><input type="checkbox" name="isNew" <%= p.isNew ? 'checked' : '' %> /> “New” badge</label>
-              <% } %>
-              <label><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %> /> Featured on home page</label>
-            </div>
-
-            <fieldset class="admin-fieldset">
-              <legend><%= isNewPiece ? 'Main image (required)' : 'Replace main image' %></legend>
-              <label class="thin">Upload a file
-                <input type="file" name="image" accept="image/*" />
-              </label>
-              <label class="thin">…or paste an image URL / path
-                <input type="text" name="imageUrl" placeholder="/images/products/jewel-012.jpg or https://…" />
-              </label>
-            </fieldset>
-
-            <fieldset class="admin-fieldset">
-              <legend>Add gallery images</legend>
-              <label class="thin">Upload one or more files
-                <input type="file" name="gallery" accept="image/*" multiple />
-              </label>
-              <label class="thin">…or add one by URL / path
-                <input type="text" name="galleryUrl" placeholder="/images/products/jewel-020.jpg or https://…" />
-              </label>
-            </fieldset>
-
-            <div class="admin-form-actions">
-              <button type="submit" class="btn btn-gold"><%= isNewPiece ? 'Add to Shop' : 'Save Changes' %></button>
-            </div>
-          </form>
-
-          <% if (!isNewPiece) { %>
-            <div class="admin-danger">
-              <form method="POST" action="/admin/products/<%= p.slug %>/reset"
-                    onsubmit="return confirm('Undo all edits to this piece and go back to its original details?');">
-                <button type="submit" class="btn btn-outline-dark btn-sm">Undo All Edits</button>
-              </form>
-              <% if (p.custom) { %>
-                <form method="POST" action="/admin/products/<%= p.slug %>/delete"
-                      onsubmit="return confirm('Delete this piece permanently?');">
-                  <button type="submit" class="btn btn-outline-dark btn-sm btn-danger">Delete Piece</button>
-                </form>
-              <% } %>
-            </div>
-          <% } %>
-        </div>
+          <label class="dropzone" data-dropzone>
+            <input type="file" name="gallery" accept="image/*" multiple aria-label="Add more photos" />
+            <span class="dz-empty">
+              <%- include('../partials/icon', { name: 'upload' }) %>
+              <strong>Add more photos</strong>
+              <span>Different angles, close-ups, worn shots</span>
+            </span>
+            <span class="dz-preview"></span>
+          </label>
+        </section>
       </div>
-    </div>
-  </div>
-  <script src="/js/main.js"></script>
-  <script>
-    (function () {
-      var sel = document.getElementById("type-select");
-      var box = document.getElementById("type-new");
-      function sync() {
-        var isNew = sel.value === "__new__";
-        box.style.display = isNew ? "" : "none";
-        box.required = isNew;
-      }
-      sel.addEventListener("change", sync);
-      sync();
-    })();
-  </script>
+
+      <div>
+        <section class="card aform">
+          <div class="card-head"><h2>Details</h2></div>
+          <div class="field">
+            <input type="text" id="name" name="name" placeholder=" " value="<%= p.name %>" required maxlength="120" />
+            <label for="name">Name</label>
+            <% if (p.namePlaceholder) { %><p class="field-hint" style="color:var(--amber)">This name was generated automatically — please describe the real piece.</p><% } %>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <select name="category" id="type-select">
+                <% categories.forEach(function (c) { %><option value="<%= c %>" <%= p.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+                <option value="__new__">+ New type…</option>
+              </select>
+              <label for="type-select">Type</label>
+            </div>
+            <div class="field">
+              <input type="text" id="color" name="color" placeholder=" " value="<%= p.color || '' %>" list="color-list" maxlength="60" />
+              <label for="color">Stone / colour</label>
+              <datalist id="color-list"><% colors.forEach(function (c) { %><option value="<%= c %>"></option><% }) %></datalist>
+            </div>
+          </div>
+          <div class="field" id="type-new-wrap" hidden>
+            <input type="text" name="newCategory" id="type-new" placeholder=" " maxlength="60" />
+            <label for="type-new">New type name, e.g. Anklets</label>
+          </div>
+          <div class="field has-prefix">
+            <input type="text" id="price" name="price" placeholder=" " value="<%= p.price %>" inputmode="numeric" required maxlength="9" />
+            <label for="price">Price</label>
+            <span class="field-prefix">₹</span>
+            <% if (p.pricePlaceholder && !isNewPiece) { %><p class="field-hint" style="color:var(--amber)">Placeholder price. Type the real price — saving this form confirms whatever is shown here.</p><% } %>
+          </div>
+          <div class="field">
+            <textarea id="description" name="description" placeholder=" " rows="5" maxlength="1500"><%= p.description %></textarea>
+            <label for="description">Description customers will see</label>
+          </div>
+
+          <div class="switches">
+            <% if (!isNewPiece) { %>
+              <label class="switch"><span>Show in the shop<small>Turn off to hide it without deleting.</small></span><input type="checkbox" name="visible" <%= p.hidden ? '' : 'checked' %> /></label>
+              <label class="switch"><span>“New” badge<small>Shows in New arrivals.</small></span><input type="checkbox" name="isNew" <%= p.isNew ? 'checked' : '' %> /></label>
+            <% } %>
+            <label class="switch"><span>Feature on the home page<small>Appears in the Featured section.</small></span><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %> /></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block"><%= isNewPiece ? 'Add to shop' : 'Save changes' %></button>
+        </section>
+
+        <% if (!isNewPiece) { %>
+          <div class="danger-zone">
+            <button type="submit" form="reset-form" class="btn btn-ghost btn-sm">Undo all edits</button>
+            <% if (p.custom) { %><button type="submit" form="delete-form" class="btn btn-danger btn-sm">Delete piece</button><% } %>
+          </div>
+        <% } %>
+      </div>
+    </form>
+
+    <% if (!isNewPiece) { %>
+      <form id="reset-form" method="POST" action="/admin/products/<%= p.slug %>/reset" data-confirm="Undo every edit to this piece and go back to its original details?" hidden></form>
+      <% if (p.custom) { %><form id="delete-form" method="POST" action="/admin/products/<%= p.slug %>/delete" data-confirm="Delete this piece permanently? This can't be undone." hidden></form><% } %>
+      <% (p.gallery || []).forEach(function (url, i) { %>
+        <form id="rm-<%= i %>" method="POST" action="/admin/products/<%= p.slug %>/gallery/remove" data-confirm="Remove this photo?" hidden>
+          <input type="hidden" name="url" value="<%= url %>" />
+        </form>
+      <% }) %>
+    <% } %>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+  <script src="/js/admin.js?v=<%= assetVersion %>"></script>
 </body>
 </html>

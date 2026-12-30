@@ -1,153 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { title: 'Admin Dashboard' }) %>
+  <%- include('../partials/head', { title: 'Admin' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body>
-  <div class="admin-shell">
-    <div class="container">
-      <div class="dash-header">
-        <div>
-          <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Admin Dashboard</h1>
-        </div>
-        <div style="display:flex; gap:12px;">
-          <a href="/" class="btn btn-outline-dark">View Site</a>
-          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
-        </div>
-      </div>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
 
-      <%- include('../partials/admin-tabs') %>
-      <%- include('../partials/flash') %>
-
-      <div class="stat-grid">
-        <div class="stat-card"><div class="num"><%= stats.totalUsers %></div><div class="lbl">Registered Accounts</div></div>
-        <div class="stat-card"><div class="num"><%= stats.totalProducts %></div><div class="lbl">Catalog Pieces</div></div>
-        <div class="stat-card"><div class="num"><%= stats.totalCollections %></div><div class="lbl">Types</div></div>
-        <div class="stat-card"><div class="num">₹<%= stats.catalogValue.toLocaleString('en-IN') %></div><div class="lbl">Catalog Value</div></div>
-        <div class="stat-card"><div class="num"><%= stats.totalMessages %></div><div class="lbl">Contact Messages</div></div>
-        <div class="stat-card"><div class="num"><%= stats.unreadMessages %></div><div class="lbl">Unread Messages</div></div>
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Overview</h1>
+        <p>What's happening in the shop today.</p>
       </div>
-
-      <div class="section-title-row">
-        <h2>Payments</h2>
-      </div>
-      <% if (paymentsEnabled) { %>
-        <p class="pd-payment-note">
-          Run a ₹1 payment through Razorpay to check checkout end to end.
-          <% if (razorpayKeyId.startsWith('rzp_test_')) { %>
-            <strong>Test mode:</strong> no real money moves. Use test UPI <code>success@razorpay</code> or a Razorpay test card.
-          <% } else { %>
-            <strong>Live mode:</strong> this charges ₹1 for real (refund it from the Razorpay dashboard).
-          <% } %>
-        </p>
-        <div id="pay-error" class="alert alert-error" role="alert" hidden></div>
-        <button type="button" id="pay-btn" class="btn btn-gold" data-key="<%= razorpayKeyId %>"
-                data-order-url="/api/admin/test-order" data-success-url="/admin" data-description="₹1 test payment">
-          Make ₹1 Test Payment
-        </button>
-      <% } else { %>
-        <p class="pd-payment-note">Razorpay isn't configured — set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.</p>
-      <% } %>
-
-      <div class="section-title-row">
-        <h2>Product Types</h2>
-        <a href="/admin/collections" class="btn btn-outline-dark btn-sm">Manage Types</a>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Type</th><th>Pieces</th><th>Value</th></tr></thead>
-          <tbody>
-            <% collections.forEach(c => { %>
-              <tr>
-                <td><a href="/admin/products?category=<%= encodeURIComponent(c.name) %>"><%= c.name %></a></td>
-                <td><%= c.count %></td>
-                <td>₹<%= c.value.toLocaleString('en-IN') %></td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="section-title-row">
-        <h2>Registered Users</h2>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th>Name</th><th>Email</th><th>Joined</th><th>Wishlist</th></tr>
-          </thead>
-          <tbody>
-            <% if (users.length === 0) { %>
-              <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No customer accounts yet.</td></tr>
-            <% } %>
-            <% users.forEach(u => { %>
-              <tr>
-                <td><%= u.name %></td>
-                <td><%= u.email %></td>
-                <td><%= new Date(u.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'short', day:'numeric' }) %></td>
-                <td><%= (u.wishlist || []).length %> item<%= (u.wishlist || []).length === 1 ? '' : 's' %></td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="section-title-row">
-        <h2>Recent Contact Messages</h2>
-        <a href="/admin/messages" class="btn btn-outline-dark btn-sm">View All (<%= messages.length %>)</a>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th><th>Status</th><th></th></tr>
-          </thead>
-          <tbody>
-            <% if (messages.length === 0) { %>
-              <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No messages yet.</td></tr>
-            <% } %>
-            <% messages.slice(0, 8).forEach(m => { %>
-              <tr>
-                <td><%= m.name %><br/><span style="color:var(--text-muted); font-size:0.8rem;"><%= m.email %></span></td>
-                <td><%= m.subject || '—' %></td>
-                <td style="max-width:280px; white-space:normal;"><%= m.message %></td>
-                <td><%= new Date(m.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'short', day:'numeric' }) %></td>
-                <td><span class="tag-pill <%= m.read ? '' : 'unread' %>"><%= m.read ? 'Read' : 'Unread' %></span></td>
-                <td>
-                  <% if (!m.read) { %>
-                    <form method="POST" action="/admin/messages/<%= m.id %>/read">
-                      <button class="btn btn-outline-dark btn-sm">Mark Read</button>
-                    </form>
-                  <% } %>
-                </td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="section-title-row">
-        <h2>Catalog Overview</h2>
-        <a href="/admin/products" class="btn btn-outline-dark btn-sm">Edit All <%= products.length %> Pieces</a>
-      </div>
-      <div class="product-grid" style="margin-bottom:60px;">
-        <% products.slice(0, 8).forEach(p => { %>
-          <a class="product-card" href="/admin/products/<%= p.slug %>/edit" style="text-decoration:none;">
-            <div class="product-media"><img src="<%= p.image %>" alt="<%= p.name %>" /></div>
-            <div class="product-info">
-              <div class="cat"><%= p.category %></div>
-              <h3><%= p.name %></h3>
-              <div class="price-row"><span class="price">₹<%= p.price.toLocaleString('en-IN') %></span><span class="view-link">Edit →</span></div>
-            </div>
-          </a>
-        <% }) %>
+      <div class="apage-actions">
+        <a class="btn btn-primary" href="/admin/products/bulk">+ Add pieces</a>
+        <a class="btn btn-ghost" href="/admin/orders">See orders</a>
       </div>
     </div>
-  </div>
-  <script src="/js/main.js"></script>
+
+    <div class="notices">
+      <% if (adminUsingDefaults) { %>
+        <div class="notice notice-red"><span class="notice-icon"></span><div>
+          <strong>Change the admin password.</strong>
+          The shop is using the default admin login, which is written in the project's code. Anyone who knows it can see customers' phone numbers and addresses. Set <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in your <code>.env</code> file (and in your hosting provider's variables), then restart.
+        </div></div>
+      <% } %>
+      <% if (stats.placeholderPrices) { %>
+        <div class="notice"><span class="notice-icon"></span><div>
+          <strong><%= stats.placeholderPrices %> pieces still show a placeholder price.</strong>
+          These prices were filled in automatically. <a href="/admin/products?state=placeholder">Set the real prices</a> — you can type them straight into the catalog table.
+        </div></div>
+      <% } %>
+      <% if (stats.autoNamed) { %>
+        <div class="notice"><span class="notice-icon"></span><div>
+          <strong><%= stats.autoNamed %> pieces have computer-generated names.</strong>
+          Names like “Verdant Empress Layered Necklace” were made up automatically. <a href="/admin/products?state=placeholder">Rename them</a> to describe the real piece.
+        </div></div>
+      <% } %>
+      <% if (stats.watermarked) { %>
+        <div class="notice notice-blue"><span class="notice-icon"></span><div>
+          <strong><%= stats.watermarked %> pieces are hidden because their photo shows another company's watermark.</strong>
+          <a href="/admin/products?state=hidden">Review them</a> — replace the photo with your own and switch them back on, or leave them hidden.
+        </div></div>
+      <% } %>
+      <% if (!paymentsEnabled) { %>
+        <div class="notice"><span class="notice-icon"></span><div>
+          <strong>Online payments are off.</strong> Add <code>RAZORPAY_KEY_ID</code> and <code>RAZORPAY_KEY_SECRET</code> to turn on checkout.
+        </div></div>
+      <% } %>
+    </div>
+
+    <div class="kpis">
+      <a class="kpi" href="/admin/orders?status=paid"><div class="kpi-label">Revenue</div><div class="kpi-num"><%= inr(counts.revenuePaise / 100) %></div><div class="kpi-sub">Paid orders, excluding cancelled</div></a>
+      <a class="kpi" href="/admin/orders?status=open"><div class="kpi-label">To send</div><div class="kpi-num"><%= counts.open %></div><div class="kpi-sub">Paid, not yet shipped</div></a>
+      <a class="kpi" href="/admin/orders?status=paid"><div class="kpi-label">Paid orders</div><div class="kpi-num"><%= counts.paid %></div><div class="kpi-sub">All time</div></a>
+      <a class="kpi" href="/admin/orders?status=created"><div class="kpi-label">Awaiting payment</div><div class="kpi-num"><%= counts.created %></div><div class="kpi-sub">Checkout started, not paid</div></a>
+      <a class="kpi" href="/admin/products?state=live"><div class="kpi-label">Pieces in the shop</div><div class="kpi-num"><%= stats.live %></div><div class="kpi-sub"><%= stats.hidden %> hidden</div></a>
+      <a class="kpi" href="/admin/messages"><div class="kpi-label">Unread messages</div><div class="kpi-num"><%= stats.unreadMessages %></div><div class="kpi-sub"><%= messages.length %> total</div></a>
+    </div>
+
+    <div class="cards-2">
+      <section class="card">
+        <div class="card-head"><h2>Latest orders</h2><a class="link-chevron" href="/admin/orders">All orders</a></div>
+        <% if (!recentOrders.length) { %>
+          <p class="muted">No orders yet. They'll appear here the moment someone checks out.</p>
+        <% } else { %>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <% recentOrders.forEach(function (o) { const c = o.customer || {}; %>
+                  <tr>
+                    <td><a href="/admin/orders?q=<%= encodeURIComponent(o.orderNumber || o.razorpayOrderId) %>"><%= o.orderNumber || o.receipt %></a><span class="sub"><%= new Date(o.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) %></span></td>
+                    <td><%= o.kind === 'test' ? 'Admin test' : c.name || '—' %><span class="sub"><%= phone(c.phone) %></span></td>
+                    <td><span class="pill <%= o.status === 'paid' ? 'pill-green' : o.status === 'failed' ? 'pill-red' : 'pill-amber' %>"><%= statusLabels[o.status] || o.status %></span></td>
+                    <td class="num"><%= inr(o.amount / 100) %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Messages</h2><a class="link-chevron" href="/admin/messages">All messages</a></div>
+        <% if (!messages.length) { %>
+          <p class="muted">No messages yet.</p>
+        <% } else { %>
+          <% messages.slice(0, 4).forEach(function (m) { %>
+            <div style="padding:10px 0;border-bottom:1px solid var(--line-2)">
+              <div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:14px"><%= m.name %></strong><% if (!m.read) { %><span class="pill pill-blue">New</span><% } %></div>
+              <p class="muted" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><%= m.subject ? m.subject + ' — ' : '' %><%= m.message %></p>
+            </div>
+          <% }) %>
+        <% } %>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <div class="card-head"><h2>Payment check</h2></div>
+      <% if (paymentsEnabled) { %>
+        <p class="muted" style="margin-bottom:14px">
+          Send a ₹1 payment through Razorpay to make sure checkout works end to end.
+          <% if (paymentsLive) { %><strong>Your Razorpay keys are live, so this charges ₹1 for real</strong> — refund it from the Razorpay dashboard afterwards.<% } else { %>Test mode: no real money moves. Use test UPI <code>success@razorpay</code>.<% } %>
+        </p>
+        <div id="pay-error" class="form-alert" role="alert" hidden style="margin-bottom:12px"></div>
+        <button type="button" id="pay-btn" class="btn btn-ghost" data-key="<%= razorpayKeyId %>"
+                data-order-url="/api/admin/test-order" data-description="₹1 test payment">Make a ₹1 test payment</button>
+      <% } else { %>
+        <p class="muted">Razorpay isn't configured — set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.</p>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Customer accounts</h2><span class="muted"><%= users.length %> registered</span></div>
+      <% if (!users.length) { %>
+        <p class="muted">No customer accounts yet.</p>
+      <% } else { %>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th class="num">Wishlist</th></tr></thead>
+            <tbody>
+              <% users.forEach(function (u) { %>
+                <tr>
+                  <td><%= u.name %></td>
+                  <td><a href="mailto:<%= u.email %>"><%= u.email %></a></td>
+                  <td><%= (u.contact && phone(u.contact.phone)) || '—' %></td>
+                  <td><%= new Date(u.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) %></td>
+                  <td class="num"><%= (u.wishlist || []).length %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
   <% if (paymentsEnabled) { %>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="/js/checkout.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <script src="/js/checkout.js?v=<%= assetVersion %>" defer></script>
   <% } %>
 </body>
 </html>

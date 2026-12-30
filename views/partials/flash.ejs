@@ -1,3 +1,6 @@
 <% if (flash) { %>
-  <div class="alert alert-<%= flash.type %>"><%= flash.message %></div>
+  <div class="toast toast-<%= flash.type %>" role="status" aria-live="polite">
+    <span><%= flash.message %></span>
+    <button type="button" class="toast-close" aria-label="Dismiss">×</button>
+  </div>
 <% } %>

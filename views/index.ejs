@@ -1,101 +1,122 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Fine Jewelry, Handcrafted' }) %>
+  <%- include('partials/head', { title: '', metaDescription: 'Handcrafted necklaces strung with pearl, amethyst, onyx and more. Shop new pieces from Razzle Dazzle Studios.', ogImage: lineup[0] && lineup[0].image }) %>
 </head>
-<body>
+<body class="page-home">
   <%- include('partials/nav') %>
 
-  <section class="hero">
-    <div class="hero-slides">
-      <% hero.forEach((p, i) => { %>
-        <div class="hero-slide <%= i === 0 ? 'is-active' : '' %>" style="background-image:url('<%= p.hero %>');"></div>
-      <% }) %>
-    </div>
-    <div class="hero-content container">
-      <div class="eyebrow reveal in-view">The Razzle Dazzle Edit</div>
-      <h1 class="reveal in-view">Jewelry that <span class="gold-text">catches the light</span><br/>and holds the moment</h1>
-      <p class="hero-sub reveal in-view">One-of-one necklaces, earrings and heirloom sets — hand strung with emerald, pearl, ruby and gold by our in-house artisans.</p>
-      <div class="hero-cta reveal in-view">
-        <a href="/collection" class="btn btn-gold">Explore Collection</a>
-        <a href="/about" class="btn btn-outline">Our Story</a>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-copy">
+        <p class="eyebrow eyebrow-new reveal">New this season</p>
+        <h1 class="headline-hero reveal reveal-d1">Made by hand.<br />Made to be noticed.</h1>
+        <p class="lede reveal reveal-d2">Necklaces strung with pearl, amethyst, onyx and more — designed and finished in our studio.</p>
+        <div class="cta-row reveal reveal-d3">
+          <a class="btn btn-primary btn-lg" href="/collection">Shop the collection</a>
+          <a class="link-chevron" href="/collection?new=1">See what's new</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-dots">
-      <% hero.forEach((p, i) => { %>
-        <button class="hero-dot <%= i === 0 ? 'is-active' : '' %>"></button>
-      <% }) %>
-    </div>
-    <div class="scroll-cue"><span></span>Scroll</div>
-  </section>
-
-  <div class="marquee-wrap">
-    <div class="marquee">
-      <% for (let r = 0; r < 2; r++) { %>
-        <span>Emerald</span><span>Pearl</span><span>Gold</span><span>Ruby</span><span>Turquoise</span><span>Amethyst</span><span>Citrine</span><span>Diamond</span>
-      <% } %>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="eyebrow">Curated Selection</div>
-        <h2>Featured Pieces</h2>
-        <p>A rotating edit of our most-loved sets — each photographed in-house and finished by hand.</p>
-      </div>
-      <div class="product-grid">
-        <% featured.forEach(p => { %>
-          <%- include('partials/product-card', { p }) %>
-        <% }) %>
-      </div>
-      <div style="text-align:center; margin-top:56px;">
-        <a href="/collection" class="btn btn-outline-dark reveal">View Full Collection</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-dark">
-    <div class="container">
-      <div class="value-strip">
-        <div class="value-item reveal"><div class="value-icon">✦</div><h4>Handcrafted</h4><p>Every piece strung and set by our own jewellers.</p></div>
-        <div class="value-item reveal"><div class="value-icon">◈</div><h4>One-of-One</h4><p>Limited stones. Once it's sold, it doesn't come back.</p></div>
-        <div class="value-item reveal"><div class="value-icon">⬡</div><h4>Certified Gold</h4><p>Every gold-tone piece is hallmark verified.</p></div>
-        <div class="value-item reveal"><div class="value-icon">❖</div><h4>Concierge Styling</h4><p>Personal styling for weddings &amp; events.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="eyebrow">Shop by Category</div>
-        <h2>Find Your Piece</h2>
-      </div>
-      <div class="type-tiles reveal">
-        <% types.forEach(t => { %>
-          <a href="/collection?category=<%= encodeURIComponent(t.name) %>" class="type-tile">
-            <% if (t.image) { %><img src="<%= t.image %>" alt="<%= t.name %>" loading="lazy" /><% } %>
-            <span class="type-tile-label"><%= t.name %> <small><%= t.count %></small></span>
+      <div class="lineup reveal">
+        <% lineup.forEach(function (p, i) { %>
+          <a class="lineup-item lineup-<%= i %>" href="/product/<%= p.slug %>" aria-label="<%= p.name %>">
+            <img src="<%= p.image %>" alt="<%= p.name %>" width="1000" height="1250" <%= i === 2 ? '' : 'loading=lazy' %> />
           </a>
         <% }) %>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-tight">
-    <div class="container">
-      <div class="form-shell wide reveal-scale" style="text-align:center; border-color: var(--gold);">
-        <div class="eyebrow">Join The List</div>
-        <h2>Private access to new drops</h2>
-        <p style="color:var(--text-muted); margin-bottom:26px;">Sign up for a free account to save favorites, track your wishlist, and get early access to new collections.</p>
-        <div class="hero-cta">
-          <a href="/register" class="btn btn-gold">Create Account</a>
-          <a href="/collection" class="btn btn-outline-dark">Browse Jewelry</a>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="headline-l headline-two-tone reveal">The latest. <span class="tone">Take a look at what's new.</span></h2>
+          <a class="link-chevron reveal" href="/collection?new=1">Shop all new</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="scroller" data-scroller>
+        <div class="scroller-track" tabindex="0" aria-label="New arrivals">
+          <% latest.forEach(function (p) { %>
+            <div class="scroller-item"><%- include('partials/product-card', { p }) %></div>
+          <% }) %>
+        </div>
+        <div class="paddles">
+          <button type="button" class="paddle" data-dir="-1" aria-label="Previous"><%- include('partials/icon', { name: 'left' }) %></button>
+          <button type="button" class="paddle" data-dir="1" aria-label="Next"><%- include('partials/icon', { name: 'right' }) %></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tiles" aria-label="Collections">
+      <div class="tile-grid">
+        <% tiles.forEach(function (t) { %>
+          <a class="tile <%= t.tone === 'dark' ? 'tile-dark' : '' %>" href="/collection?category=<%= encodeURIComponent(t.name) %>">
+            <h2 class="tile-title reveal"><%= t.name %></h2>
+            <p class="tile-sub reveal reveal-d1"><%= t.sub %></p>
+            <% if (t.p) { %>
+              <span class="tile-cta reveal reveal-d2"><span class="btn btn-primary btn-sm">Shop</span><span class="link-chevron">Explore</span></span>
+              <span class="tile-media"><img src="<%= t.p.image %>" alt="<%= t.p.name %>" loading="lazy" width="1000" height="1250" /></span>
+            <% } else { %>
+              <span class="tile-cta reveal reveal-d2"><span class="link-chevron">Coming soon</span></span>
+              <span class="tile-media tile-media-empty"><%- include('partials/icon', { name: 'beads' }) %></span>
+            <% } %>
+          </a>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="section section-dark statement">
+      <div class="container center">
+        <p class="eyebrow reveal" style="color:var(--on-dark-2)">The Razzle Dazzle way</p>
+        <h2 class="headline-xl reveal reveal-d1">Every strand,<br />strung by hand.</h2>
+        <p class="lede reveal reveal-d2">Each necklace is designed, strung and photographed by our own small team. No mass production, just pieces we'd be proud to wear ourselves.</p>
+      </div>
+      <div class="statement-media reveal">
+        <img src="/images/hero/jewel-038-hero.jpg" alt="Gold-tone bead necklace worn close up" loading="lazy" width="1920" height="1250" />
+      </div>
+      <div class="container">
+        <ul class="values">
+          <li class="reveal"><%- include('partials/icon', { name: 'hand' }) %><h3>Made in our studio</h3><p>Designed and strung in-house, one piece at a time.</p></li>
+          <li class="reveal reveal-d1"><%- include('partials/icon', { name: 'card' }) %><h3>Pay your way</h3><p>UPI, cards, netbanking and wallets, secured by Razorpay.</p></li>
+          <li class="reveal reveal-d2"><%- include('partials/icon', { name: 'heart' }) %><h3>Save your favourites</h3><p>Keep a wishlist and see every order in your account.</p></li>
+          <li class="reveal reveal-d3"><%- include('partials/icon', { name: 'chat' }) %><h3>Here to help</h3><p>Questions about a piece or a custom order? <a href="/contact" style="color:var(--link-dark)">Message us</a>.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <% if (featured.length) { %>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="headline-l headline-two-tone reveal">Featured. <span class="tone">Pieces we love right now.</span></h2>
+          <a class="link-chevron reveal" href="/collection">Shop all <%= totalPieces %> pieces</a>
+        </div>
+        <div class="pgrid">
+          <% featured.forEach(function (p) { %><%- include('partials/product-card', { p }) %><% }) %>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <section class="section section-alt">
+      <div class="container container-narrow center">
+        <% if (currentUser) { %>
+          <h2 class="headline-l reveal">Welcome back, <%= currentUser.name.split(' ')[0] %>.</h2>
+          <p class="lede muted reveal reveal-d1" style="margin-top:12px">Your wishlist and orders are waiting in your account.</p>
+          <div class="cta-row center reveal reveal-d2">
+            <a class="btn btn-primary" href="/account">Go to your account</a>
+            <a class="link-chevron" href="/collection?new=1">See what's new</a>
+          </div>
+        <% } else { %>
+          <h2 class="headline-l reveal">Keep your favourites.</h2>
+          <p class="lede muted reveal reveal-d1" style="margin-top:12px">Create a free account to save pieces to your wishlist and see all your orders in one place.</p>
+          <div class="cta-row center reveal reveal-d2">
+            <a class="btn btn-primary" href="/register">Create an account</a>
+            <a class="link-chevron" href="/login">Sign in</a>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
 
   <%- include('partials/footer') %>
 </body>

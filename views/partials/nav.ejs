@@ -1,23 +1,43 @@
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="logo">Razzle Dazzle <small>Studios</small></a>
-    <nav class="main-nav">
-      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
-      <a href="/collection" class="<%= currentPath.startsWith('/collection') ? 'active' : '' %>">Shop</a>
-      <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
-      <a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <a href="/cart" class="icon-link cart-link" title="Your cart">
-        🛍
-        <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %><span class="cart-count"><%= cartCount %></span><% } %>
+<a href="#main" class="sr-only">Skip to content</a>
+<header class="gnav" id="gnav">
+  <nav class="gnav-inner" aria-label="Main">
+    <a href="/" class="gnav-logo">Razzle Dazzle</a>
+    <ul class="gnav-links" id="gnav-links">
+      <% const typeHref = (t) => '/collection?category=' + encodeURIComponent(t); %>
+      <li><a href="/collection" class="<%= currentPath === '/collection' && !(typeof activeCategory !== 'undefined' && activeCategory !== 'All') && !(typeof onlyNew !== 'undefined' && onlyNew) ? 'is-active' : '' %>">Shop</a></li>
+      <li><a href="/collection?new=1" class="<%= typeof onlyNew !== 'undefined' && onlyNew ? 'is-active' : '' %>">New</a></li>
+      <% navTypes.forEach(function (t) { %>
+        <li><a href="<%= typeHref(t.name) %>" class="<%= typeof activeCategory !== 'undefined' && activeCategory === t.name ? 'is-active' : '' %>"><%= t.name %></a></li>
+      <% }) %>
+      <li><a href="/about" class="<%= currentPath === '/about' ? 'is-active' : '' %>">About</a></li>
+      <li><a href="/contact" class="<%= currentPath === '/contact' ? 'is-active' : '' %>">Contact</a></li>
+      <li class="gnav-mobile-only"><a href="<%= currentUser ? '/account' : '/login' %>"><%= currentUser ? 'Your account' : 'Sign in' %></a></li>
+    </ul>
+    <div class="gnav-actions">
+      <button type="button" class="gnav-icon" data-search-open aria-label="Search" aria-controls="gsearch" aria-expanded="false"><%- include('icon', { name: 'search' }) %></button>
+      <a href="/cart" class="gnav-icon" aria-label="Bag<%= cartCount ? ', ' + cartCount + ' item' + (cartCount === 1 ? '' : 's') : '' %>">
+        <%- include('icon', { name: 'bag' }) %>
+        <% if (cartCount > 0) { %><span class="gnav-badge"><%= cartCount %></span><% } %>
       </a>
-      <% if (currentUser) { %>
-        <a href="/account" class="icon-link" title="My account">👤</a>
-      <% } else { %>
-        <a href="/login" class="icon-link" title="Sign in">👤</a>
-      <% } %>
-      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <a href="<%= currentUser ? '/account' : '/login' %>" class="gnav-icon gnav-hide-mobile" aria-label="<%= currentUser ? 'Your account' : 'Sign in' %>"><%- include('icon', { name: 'user' }) %></a>
+      <button type="button" class="gnav-icon gnav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="gnav-links"><span class="bars"></span></button>
+    </div>
+  </nav>
+  <div class="gsearch" id="gsearch" hidden>
+    <div class="gsearch-inner">
+      <form action="/collection" method="GET" class="gsearch-form" role="search">
+        <%- include('icon', { name: 'search' }) %>
+        <input type="search" name="q" placeholder="Search Razzle Dazzle" aria-label="Search" autocomplete="off" />
+      </form>
+      <div class="gsearch-quick">
+        <p>Quick links</p>
+        <ul>
+          <li><a href="/collection?new=1">New arrivals</a></li>
+          <% navTypes.forEach(function (t) { %><li><a href="<%= typeHref(t.name) %>"><%= t.name %></a></li><% }) %>
+        </ul>
+      </div>
     </div>
   </div>
 </header>
+<div class="gscrim" data-search-close hidden></div>
+<%- include('flash') %>

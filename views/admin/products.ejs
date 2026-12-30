@@ -2,100 +2,128 @@
 <html lang="en">
 <head>
   <%- include('../partials/head', { title: 'Catalog — Admin' }) %>
+  <meta name="robots" content="noindex" />
 </head>
-<body>
-  <div class="admin-shell">
-    <div class="container">
-      <div class="dash-header">
-        <div>
-          <div class="eyebrow">Razzle Dazzle Studios</div>
-          <h1 style="margin:0;">Catalog</h1>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="/admin/products/new" class="btn btn-gold">+ Add New Piece</a>
-          <a href="/" class="btn btn-outline-dark">View Site</a>
-          <form method="POST" action="/admin/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
-        </div>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Catalog</h1>
+        <p>Click any name, type, stone or price to change it, then press <strong>Save changes</strong>.</p>
+      </div>
+      <div class="apage-actions">
+        <a href="/admin/products/bulk" class="btn btn-primary">+ Add pieces</a>
+        <a href="/admin/products/new" class="btn btn-ghost">Add one with full details</a>
+      </div>
+    </div>
+
+    <% const states = [
+         { id: 'all', label: 'All', n: allCount },
+         { id: 'live', label: 'In the shop', n: stateCounts.live },
+         { id: 'hidden', label: 'Hidden', n: stateCounts.hidden },
+         { id: 'new', label: 'New', n: stateCounts.new },
+         { id: 'placeholder', label: 'Needs details', n: stateCounts.placeholder },
+       ];
+       const qs = function (s) { const p = []; if (s !== 'all') p.push('state=' + s); if (activeCategory !== 'All') p.push('category=' + encodeURIComponent(activeCategory)); if (q) p.push('q=' + encodeURIComponent(q)); return '/admin/products' + (p.length ? '?' + p.join('&') : ''); }; %>
+    <div class="filters">
+      <nav class="seg" aria-label="Filter pieces">
+        <% states.forEach(function (s) { %><a href="<%= qs(s.id) %>" class="<%= state === s.id ? 'is-active' : '' %>"><%= s.label %><small><%= s.n %></small></a><% }) %>
+      </nav>
+      <form method="GET" action="/admin/products" class="filters" style="margin:0">
+        <% if (state !== 'all') { %><input type="hidden" name="state" value="<%= state %>" /><% } %>
+        <div class="search-pill"><%- include('../partials/icon', { name: 'search' }) %><input type="search" name="q" value="<%= q %>" placeholder="Search pieces" aria-label="Search pieces" /></div>
+        <select name="category" class="select-pill" data-autosubmit aria-label="Type">
+          <option value="All" <%= activeCategory === 'All' ? 'selected' : '' %>>All types</option>
+          <% categories.forEach(function (c) { %><option value="<%= c %>" <%= activeCategory === c ? 'selected' : '' %>><%= c %></option><% }) %>
+        </select>
+      </form>
+    </div>
+
+    <form method="POST" action="/admin/products/bulk-update" id="catalog-form" class="card" style="padding-top:16px">
+      <%# First submit button = what Enter does: always "save", never a bulk action. %>
+      <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Save changes</button>
+      <div class="bulkbar" id="bulkbar">
+        <span><strong data-selected-count>0</strong> selected</span>
+        <button type="submit" class="btn btn-ghost btn-sm" formaction="/admin/products/bulk-visibility" name="hidden" value="1" data-needs-selection>Hide from shop</button>
+        <button type="submit" class="btn btn-ghost btn-sm" formaction="/admin/products/bulk-visibility" name="hidden" value="0" data-needs-selection>Show in shop</button>
+        <span style="margin-left:8px">Change type to</span>
+        <select name="target" id="bulk-target">
+          <option value="" selected disabled>Choose a type…</option>
+          <% categories.forEach(function (c) { %><option value="<%= c %>"><%= c %></option><% }) %>
+          <option value="__new__">+ New type…</option>
+        </select>
+        <input type="text" name="newCategory" placeholder="New type name" id="bulk-new-type" hidden />
+        <button type="submit" class="btn btn-ghost btn-sm" formaction="/admin/collections/move" data-needs-selection id="bulk-move">Move</button>
       </div>
 
-      <%- include('../partials/admin-tabs') %>
-      <%- include('../partials/flash') %>
-
-      <form method="GET" action="/admin/products" class="admin-filter-bar">
-        <input type="text" name="q" value="<%= q %>" placeholder="Search name / type / stone" />
-        <select name="category">
-          <option value="All" <%= activeCategory === 'All' ? 'selected' : '' %>>All types</option>
-          <% categories.forEach(c => { %>
-            <option value="<%= c %>" <%= activeCategory === c ? 'selected' : '' %>><%= c %></option>
-          <% }) %>
-        </select>
-        <button type="submit" class="btn btn-outline-dark btn-sm">Filter</button>
-        <span style="color:var(--text-muted); font-size:0.85rem;">Showing <%= products.length %> of <%= allCount %></span>
-      </form>
-
-      <form method="POST" action="/admin/collections/move">
-        <div class="bulk-bar">
-          <strong>Change type of selected to:</strong>
-          <select name="target">
-            <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
-            <option value="__new__">+ New type…</option>
-          </select>
-          <input type="text" name="newCategory" placeholder="New type name" />
-          <button type="submit" class="btn btn-gold btn-sm">Move</button>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th><input type="checkbox" id="check-all" aria-label="Select all" /></th>
-                <th>Image</th><th>Name</th><th>Type</th><th>Stone</th><th>Price</th><th>State</th><th></th>
+      <div class="tbl-wrap">
+        <table class="tbl" id="catalog-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="check-all" aria-label="Select all" /></th>
+              <th></th><th>Name</th><th>Type</th><th>Stone / colour</th><th class="num">Price (₹)</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!products.length) { %>
+              <tr><td colspan="8" class="center muted" style="padding:40px">No pieces match.</td></tr>
+            <% } %>
+            <% products.forEach(function (p) { const base = 'rows[' + p.slug + ']'; %>
+              <tr class="<%= p.hidden ? 'is-hidden' : '' %>" data-row="<%= p.slug %>">
+                <td><input type="checkbox" name="slugs" value="<%= p.slug %>" class="row-check" aria-label="Select <%= p.name %>" /></td>
+                <td><a href="/admin/products/<%= p.slug %>/edit"><img src="<%= p.image %>" alt="" class="thumb" loading="lazy" /></a></td>
+                <td>
+                  <input class="inline-input inline-name <%= p.namePlaceholder ? 'is-placeholder' : '' %>" name="<%= base %>[name]" value="<%= p.name %>" data-orig="<%= p.name %>" aria-label="Name" maxlength="120" required title="<%= p.namePlaceholder ? 'Auto-generated name — please rename' : '' %>" />
+                </td>
+                <td>
+                  <select class="inline-select" name="<%= base %>[category]" data-orig="<%= p.category %>" aria-label="Type">
+                    <% categories.forEach(function (c) { %><option value="<%= c %>" <%= p.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+                  </select>
+                </td>
+                <td><input class="inline-input" name="<%= base %>[color]" value="<%= p.color || '' %>" data-orig="<%= p.color || '' %>" list="color-list" aria-label="Stone or colour" style="width:130px" maxlength="60" /></td>
+                <td>
+                  <div class="price-cell">
+                    <input class="inline-input inline-price <%= p.pricePlaceholder ? 'is-placeholder' : '' %>" name="<%= base %>[price]" value="<%= p.price %>" data-orig="<%= p.price %>" data-placeholder="<%= p.pricePlaceholder ? '1' : '' %>" inputmode="numeric" aria-label="Price in rupees" title="<%= p.pricePlaceholder ? 'Placeholder price — please set the real one' : '' %>" />
+                    <input type="hidden" name="<%= base %>[priceTouched]" value="" data-touched disabled />
+                  </div>
+                </td>
+                <td>
+                  <% if (p.hidden) { %><span class="pill" title="<%= p.hiddenReason || '' %>">Hidden</span><% } else { %><span class="pill pill-green">In shop</span><% } %>
+                  <% if (p.isNew) { %><span class="pill pill-blue pill-plain">New</span><% } %>
+                  <% if (p.featured) { %><span class="pill pill-plain">Featured</span><% } %>
+                  <% if (p.pricePlaceholder) { %><span class="pill pill-amber pill-plain" title="Placeholder price">Set price</span><% } %>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <a href="/admin/products/<%= p.slug %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+                    <button type="submit" class="btn btn-ghost btn-sm" form="vis-<%= p.slug %>"><%= p.hidden ? 'Show' : 'Hide' %></button>
+                  </div>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              <% if (products.length === 0) { %>
-                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No pieces match.</td></tr>
-              <% } %>
-              <% products.forEach(p => { %>
-                <tr class="<%= p.hidden ? 'is-hidden' : '' %>">
-                  <td><input type="checkbox" name="slugs" value="<%= p.slug %>" class="row-check" /></td>
-                  <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb" /></td>
-                  <td><a href="/admin/products/<%= p.slug %>/edit"><%= p.name %></a><br/><span style="color:var(--text-muted); font-size:0.78rem;"><%= p.slug %></span></td>
-                  <td><%= p.category %></td>
-                  <td><%= p.color || '—' %></td>
-                  <td>₹<%= p.price.toLocaleString('en-IN') %></td>
-                  <td>
-                    <% if (p.hidden) { %><span class="tag-pill hidden-pill">Hidden</span><% } %>
-                    <% if (p.isNew) { %><span class="tag-pill">New</span><% } %>
-                    <% if (p.featured) { %><span class="tag-pill">Featured</span><% } %>
-                    <% if (!p.hidden && !p.isNew && !p.featured) { %><span class="tag-pill unread"><%= p.edited ? 'Edited' : 'Live' %></span><% } %>
-                  </td>
-                  <td style="white-space:nowrap;">
-                    <a href="/admin/products/<%= p.slug %>/edit" class="btn btn-outline-dark btn-sm">Edit</a>
-                    <button type="submit" class="btn btn-outline-dark btn-sm" form="vis-<%= p.slug %>"><%= p.hidden ? 'Show' : 'Hide' %></button>
-                  </td>
-                </tr>
-              <% }) %>
-            </tbody>
-          </table>
-        </div>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <datalist id="color-list"><% colors.forEach(function (c) { %><option value="<%= c %>"></option><% }) %></datalist>
+      <noscript><div style="margin-top:16px"><button type="submit" class="btn btn-primary">Save changes</button></div></noscript>
+
+      <div class="savebar" id="savebar" role="region" aria-label="Unsaved changes">
+        <span><strong data-dirty-count>0</strong> unsaved change(s)</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-discard>Discard</button>
+        <button type="submit" class="btn btn-primary btn-sm" data-save>Save changes</button>
+      </div>
+    </form>
+
+    <% products.forEach(function (p) { %>
+      <form id="vis-<%= p.slug %>" method="POST" action="/admin/products/<%= p.slug %>/visibility" hidden>
+        <input type="hidden" name="hidden" value="<%= p.hidden ? '0' : '1' %>" />
       </form>
-      <% products.forEach(p => { %>
-        <form id="vis-<%= p.slug %>" method="POST" action="/admin/products/<%= p.slug %>/visibility" style="display:none;">
-          <input type="hidden" name="hidden" value="<%= p.hidden ? '0' : '1' %>" />
-        </form>
-      <% }) %>
-    </div>
-  </div>
-  <script src="/js/main.js"></script>
-  <script>
-    (function () {
-      var all = document.getElementById("check-all");
-      if (!all) return;
-      all.addEventListener("change", function () {
-        document.querySelectorAll(".row-check").forEach(function (c) { c.checked = all.checked; });
-      });
-    })();
-  </script>
+    <% }) %>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+  <script src="/js/admin.js?v=<%= assetVersion %>"></script>
 </body>
 </html>

@@ -1,22 +1,20 @@
-<div class="product-card">
-  <a href="/product/<%= p.slug %>" class="product-media">
-    <img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy" />
-    <% if (p.isNew) { %><span class="product-badge is-new">New</span><% } else if (p.featured) { %><span class="product-badge">Featured</span><% } %>
+<% const liked = currentUser && (currentUser.wishlist || []).includes(p.slug); %>
+<article class="pcard">
+  <a href="/product/<%= p.slug %>" class="pcard-media" tabindex="-1" aria-hidden="true">
+    <img src="<%= p.image %>" alt="" loading="lazy" decoding="async" width="1000" height="1250" />
   </a>
-  <% if (typeof currentUser !== 'undefined') { %>
-    <% const liked = currentUser && (currentUser.wishlist || []).includes(p.slug); %>
-    <form action="/wishlist/<%= p.slug %>/toggle" method="POST">
-      <button class="wish-btn <%= liked ? 'is-active' : '' %>" title="Save to wishlist" aria-label="Save to wishlist">♥</button>
-    </form>
-  <% } %>
-  <div class="product-info">
-    <div class="cat"><%= p.category %></div>
-    <h3><a href="/product/<%= p.slug %>"><%= p.name %></a></h3>
-    <div class="price-row">
-      <span class="price">₹<%= p.price.toLocaleString('en-IN') %></span>
+  <form action="/wishlist/<%= p.slug %>/toggle" method="POST" class="pcard-wish">
+    <button class="wish-btn <%= liked ? 'is-active' : '' %>" aria-label="<%= liked ? 'Remove ' + p.name + ' from wishlist' : 'Save ' + p.name + ' to wishlist' %>" aria-pressed="<%= liked ? 'true' : 'false' %>"><%- include('icon', { name: 'heart' }) %></button>
+  </form>
+  <div class="pcard-body">
+    <% if (p.isNew) { %><span class="pcard-new">New</span><% } %>
+    <h3 class="pcard-name"><a href="/product/<%= p.slug %>"><%= p.name %></a></h3>
+    <p class="pcard-meta"><%= p.category %></p>
+    <div class="pcard-foot">
+      <span class="pcard-price"><%= inr(p.price) %></span>
+      <form action="/cart/add/<%= p.slug %>" method="POST">
+        <button type="submit" class="btn btn-primary btn-sm">Add to Bag</button>
+      </form>
     </div>
-    <form action="/cart/add/<%= p.slug %>" method="POST" class="card-cart">
-      <button type="submit" class="btn btn-gold btn-sm btn-block">Add to Cart</button>
-    </form>
   </div>
-</div>
+</article>

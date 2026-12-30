@@ -1,51 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'My Account' }) %>
+  <%- include('partials/head', { title: 'Your account' }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="account-shell">
-    <div class="container">
-      <%- include('partials/flash') %>
-      <div class="dash-header reveal">
-        <div style="display:flex; align-items:center; gap:20px;">
-          <div class="avatar-circle"><%= user.name.charAt(0).toUpperCase() %></div>
-          <div>
-            <h1 style="margin-bottom:4px;"><%= user.name %></h1>
-            <p style="color:var(--text-muted); margin:0;"><%= user.email %> · Member since <%= new Date(user.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }) %></p>
-          </div>
+  <main id="main" class="container">
+    <header class="account-head">
+      <div class="account-id">
+        <div class="avatar" aria-hidden="true"><%= user.name.charAt(0).toUpperCase() %></div>
+        <div>
+          <h1 class="headline-m">Hi, <%= user.name.split(' ')[0] %>.</h1>
+          <p><%= user.email %> · Member since <%= new Date(user.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }) %></p>
         </div>
-        <form method="POST" action="/logout"><button class="btn btn-outline-dark">Sign Out</button></form>
       </div>
+      <form method="POST" action="/logout"><button class="btn btn-ghost btn-sm">Sign out</button></form>
+    </header>
 
-      <div class="stat-grid reveal">
-        <div class="stat-card"><div class="num"><%= wishlistProducts.length %></div><div class="lbl">Saved Pieces</div></div>
-        <div class="stat-card"><div class="num">Active</div><div class="lbl">Account Status</div></div>
-        <div class="stat-card"><div class="num">Free</div><div class="lbl">Membership Tier</div></div>
+    <div class="tiles-row">
+      <div class="stat"><div class="stat-num"><%= myOrders.length %></div><div class="stat-label">Order<%= myOrders.length === 1 ? '' : 's' %></div></div>
+      <div class="stat"><div class="stat-num"><%= wishlistProducts.length %></div><div class="stat-label">Saved piece<%= wishlistProducts.length === 1 ? '' : 's' %></div></div>
+      <div class="stat">
+        <div class="stat-label" style="margin-top:0">Delivery details</div>
+        <% if (user.contact && user.contact.address) { %>
+          <p style="margin-top:6px;font-size:14px"><%= phone(user.contact.phone) %><br /><span class="muted"><%= [user.contact.address.line1, user.contact.address.city, user.contact.address.pincode].filter(Boolean).join(', ') %></span></p>
+        <% } else { %>
+          <p class="muted" style="margin-top:6px;font-size:14px">Saved automatically the first time you check out.</p>
+        <% } %>
       </div>
+    </div>
 
-      <div class="section-title-row reveal">
-        <h2>My Wishlist</h2>
-        <a href="/collection" class="view-link">Browse more →</a>
+    <section aria-labelledby="orders-h">
+      <div class="section-head" style="margin-bottom:20px">
+        <h2 class="headline-m" id="orders-h">Your orders</h2>
       </div>
-
-      <% if (wishlistProducts.length === 0) { %>
-        <div class="empty-state">
-          <h3>Your wishlist is empty</h3>
-          <p>Tap the ♥ on any piece to save it here.</p>
-          <a href="/collection" class="btn btn-gold" style="margin-top:20px;">Discover Jewelry</a>
-        </div>
+      <% if (!myOrders.length) { %>
+        <div class="stat" style="margin-bottom:56px"><p class="muted">No orders yet. When you buy something while signed in, it will show up here.</p></div>
       <% } else { %>
-        <div class="product-grid stagger" style="margin-bottom:90px;">
-          <% wishlistProducts.forEach(p => { %>
-            <%- include('partials/product-card', { p }) %>
+        <div class="orders-list">
+          <% myOrders.forEach(function (o) { const f = fulfillment.find(function (x) { return x.id === o.fulfillment; }) || fulfillment[0]; %>
+            <div class="order-row">
+              <div class="order-row-thumbs"><% (o.items || []).slice(0, 3).forEach(function (it) { %><img src="<%= it.image %>" alt="" /><% }) %></div>
+              <div>
+                <h3><%= o.orderNumber %> <span class="pill <%= o.fulfillment === 'delivered' ? 'pill-green' : o.fulfillment === 'cancelled' ? 'pill-red' : 'pill-blue' %>" style="margin-left:6px"><%= f.id === 'new' ? 'Confirmed' : f.label %></span></h3>
+                <p><%= new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %> · <%= (o.items || []).map(function (i) { return i.name + (i.qty > 1 ? ' ×' + i.qty : ''); }).join(', ') %></p>
+              </div>
+              <div class="order-row-amt"><%= inr(o.amount / 100) %></div>
+            </div>
           <% }) %>
         </div>
       <% } %>
-    </div>
-  </section>
+    </section>
+
+    <section aria-labelledby="wish-h" id="wishlist" style="padding-bottom:90px">
+      <div class="section-head" style="margin-bottom:20px">
+        <h2 class="headline-m" id="wish-h">Your wishlist</h2>
+        <a href="/collection" class="link-chevron">Browse more</a>
+      </div>
+      <% if (wishlistProducts.length === 0) { %>
+        <div class="stat"><p class="muted">Nothing saved yet. Tap the heart on any piece to keep it here.</p></div>
+      <% } else { %>
+        <div class="pgrid">
+          <% wishlistProducts.forEach(function (p) { %><%- include('partials/product-card', { p }) %><% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
 
   <%- include('partials/footer') %>
 </body>

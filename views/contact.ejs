@@ -1,47 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Contact' }) %>
+  <%- include('partials/head', { title: 'Contact us' }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / Contact</div>
-      <h1>Get In Touch</h1>
-    </div>
-  </section>
+  <main id="main" class="container">
+    <header class="page-head">
+      <h1 class="headline-xl reveal">Contact us.</h1>
+      <p class="lede muted reveal reveal-d1">Questions about a piece, a custom order, or styling for an event — we'd love to hear from you.</p>
+    </header>
 
-  <section class="section-tight">
-    <div class="container">
-      <div class="form-shell reveal-scale">
-        <%- include('partials/flash') %>
-        <p style="text-align:center; color:var(--text-muted); margin-top:-8px; margin-bottom:26px;">
-          Questions about a piece, custom orders, or styling for an event — we'd love to hear from you.
-        </p>
-        <form method="POST" action="/contact">
+    <div class="contact-grid">
+      <form method="POST" action="/contact" class="reveal">
+        <div class="field-row">
           <div class="field">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required />
+            <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required value="<%= currentUser ? currentUser.name : '' %>" />
+            <label for="name">Your name</label>
           </div>
           <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required value="<%= currentUser ? currentUser.email : '' %>" />
+            <label for="email">Email address</label>
           </div>
-          <div class="field">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="e.g. Custom order enquiry" />
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-gold btn-block">Send Message</button>
-        </form>
-      </div>
+        </div>
+        <div class="field">
+          <input type="text" id="subject" name="subject" placeholder=" " value="<%= product ? 'About: ' + product.name : '' %>" />
+          <label for="subject">Subject (optional)</label>
+        </div>
+        <div class="field">
+          <textarea id="message" name="message" placeholder=" " rows="6" required></textarea>
+          <label for="message">Message</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+      </form>
+
+      <aside class="contact-aside reveal reveal-d1">
+        <% if (product) { %>
+          <img src="<%= product.image %>" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px" />
+          <h2><%= product.name %></h2>
+          <p><%= inr(product.price) %> · <%= product.category %></p>
+          <p><a class="link-chevron" href="/product/<%= product.slug %>">Back to this piece</a></p>
+        <% } else { %>
+          <h2>How we can help</h2>
+          <p>Ask about any piece — its length, stones, or how to style it.</p>
+          <p>Want a different colour, a longer strand or a matching set? Tell us what you have in mind.</p>
+          <p>We'll reply to the email address you give us.</p>
+        <% } %>
+      </aside>
     </div>
-  </section>
+  </main>
 
   <%- include('partials/footer') %>
 </body>

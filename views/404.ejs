@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: 'Page Not Found' }) %>
+  <%- include('partials/head', { title: 'Page not found' }) %>
 </head>
 <body>
-  <div class="notfound">
-    <div class="big">404</div>
-    <h2 style="color:var(--text-on-dark);">This piece isn't in our case</h2>
-    <p style="color:var(--text-on-dark-muted); margin-bottom:26px;">The page you're looking for doesn't exist.</p>
-    <a href="/" class="btn btn-gold">Back to Home</a>
-  </div>
+  <%- include('partials/nav') %>
+  <main id="main" class="notfound">
+    <div class="code">404</div>
+    <h1 class="headline-m">This page isn't here.</h1>
+    <p class="lede muted" style="margin-top:8px">It may have moved, or the piece may have found a home.</p>
+    <div class="cta-row">
+      <a href="/collection" class="btn btn-primary">Shop the collection</a>
+      <a href="/" class="link-chevron">Go home</a>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
 </body>
 </html>

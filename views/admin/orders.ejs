@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Orders — Admin' }) %>
+  <meta name="robots" content="noindex" />
+</head>
+<body class="admin">
+  <%- include('../partials/admin-bar') %>
+
+  <main class="admin-main container container-wide">
+    <div class="apage-head">
+      <div>
+        <h1>Orders</h1>
+        <p>Every checkout, with the customer's phone, email and delivery address. Revenue so far: <strong><%= inr(counts.revenuePaise / 100) %></strong>.</p>
+      </div>
+      <div class="apage-actions">
+        <a class="btn btn-ghost" href="/admin/orders.csv">Download spreadsheet (CSV)</a>
+      </div>
+    </div>
+
+    <% const tabs = [
+         { id: '', label: 'All', n: counts.all },
+         { id: 'open', label: 'To send', n: counts.open },
+         { id: 'paid', label: 'Paid', n: counts.paid },
+         { id: 'created', label: 'Awaiting payment', n: counts.created },
+         { id: 'failed', label: 'Failed', n: counts.failed },
+         { id: 'test', label: 'Tests', n: counts.test },
+       ];
+       const qs = function (s) { const p = []; if (s) p.push('status=' + s); if (q) p.push('q=' + encodeURIComponent(q)); return '/admin/orders' + (p.length ? '?' + p.join('&') : ''); }; %>
+    <div class="filters">
+      <nav class="seg" aria-label="Filter orders">
+        <% tabs.forEach(function (t) { %><a href="<%= qs(t.id) %>" class="<%= status === t.id ? 'is-active' : '' %>"><%= t.label %><small><%= t.n %></small></a><% }) %>
+      </nav>
+      <form class="search-pill" method="GET" action="/admin/orders" role="search">
+        <% if (status) { %><input type="hidden" name="status" value="<%= status %>" /><% } %>
+        <%- include('../partials/icon', { name: 'search' }) %>
+        <input type="search" name="q" value="<%= q %>" placeholder="Name, phone, email, order no." aria-label="Search orders" />
+      </form>
+    </div>
+
+    <% if (!dbReady) { %>
+      <div class="card"><p class="muted">The database is offline, so orders can't be shown right now. Customer details are also saved with each payment in your Razorpay dashboard (under the order's notes).</p></div>
+    <% } else if (!orders.length) { %>
+      <div class="card center" style="padding:56px 24px">
+        <h2 class="headline-m">No orders <%= q || status ? 'match' : 'yet' %>.</h2>
+        <p class="muted" style="margin-top:6px"><%= q || status ? 'Try another filter.' : 'When a customer checks out, their order and contact details will appear here.' %></p>
+      </div>
+    <% } else { %>
+      <% orders.forEach(function (o) {
+           const c = o.customer || {};
+           const waNumber = String(c.phone || '').replace(/[^\d]/g, '');
+           const pillClass = o.status === 'paid' ? 'pill-green' : o.status === 'failed' ? 'pill-red' : 'pill-amber';
+           const f = fulfillment.find(function (x) { return x.id === o.fulfillment; }); %>
+        <article class="order-card <%= o.kind === 'test' ? 'is-test' : '' %>">
+          <div class="order-top">
+            <span class="order-no"><%= o.orderNumber || o.receipt %></span>
+            <span class="pill <%= pillClass %>"><%= statusLabels[o.status] || o.status %></span>
+            <% if (o.status === 'paid' && f && o.kind !== 'test') { %><span class="pill <%= f.id === 'delivered' ? 'pill-green' : f.id === 'cancelled' ? 'pill-red' : 'pill-blue' %>"><%= f.label %></span><% } %>
+            <% if (o.kind === 'test') { %><span class="pill pill-plain">Admin ₹1 test</span><% } %>
+            <span class="order-date"><%= new Date(o.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) %></span>
+            <span class="order-amt"><%= inr(o.amount / 100) %></span>
+          </div>
+
+          <% if (o.kind !== 'test') { %>
+          <div class="order-body">
+            <div>
+              <h3>Customer</h3>
+              <p><strong><%= c.name || '—' %></strong></p>
+              <p><%= c.phone ? phone(c.phone) : 'No phone' %></p>
+              <p><%= c.email || 'No email' %></p>
+              <div class="contact-links">
+                <% if (c.phone) { %><a href="tel:<%= c.phone %>">Call</a><a href="https://wa.me/<%= waNumber %>" target="_blank" rel="noopener">WhatsApp</a><% } %>
+                <% if (c.email) { %><a href="mailto:<%= c.email %>?subject=<%= encodeURIComponent('Your Razzle Dazzle order ' + (o.orderNumber || '')) %>">Email</a><% } %>
+              </div>
+            </div>
+            <div>
+              <h3>Deliver to</h3>
+              <% const a = c.address || {}; %>
+              <% if (a.line1) { %>
+                <p><%= a.line1 %></p>
+                <% if (a.line2) { %><p><%= a.line2 %></p><% } %>
+                <p><%= a.city %>, <%= a.state %> <%= a.pincode %></p>
+              <% } else { %><p class="muted">No address</p><% } %>
+              <% if (c.note) { %><p style="margin-top:8px" class="muted">Note: “<%= c.note %>”</p><% } %>
+            </div>
+            <div>
+              <h3>Items</h3>
+              <ul class="order-items">
+                <% (o.items || []).forEach(function (it) { %>
+                  <li><img src="<%= it.image || '' %>" alt="" onerror="this.style.visibility='hidden'" /><span><a href="/admin/products/<%= it.slug %>/edit"><%= it.name %></a><span class="sub"><%= it.qty %> × <%= inr(it.price) %></span></span></li>
+                <% }) %>
+              </ul>
+            </div>
+          </div>
+          <% } %>
+
+          <div class="order-foot">
+            <% if (o.status === 'paid' && o.kind !== 'test') { %>
+              <form method="POST" action="/admin/orders/<%= o.id %>/fulfillment">
+                <label class="sr-only" for="ff-<%= o.id %>">Order status</label>
+                <select id="ff-<%= o.id %>" name="fulfillment">
+                  <% fulfillment.forEach(function (x) { %><option value="<%= x.id %>" <%= o.fulfillment === x.id ? 'selected' : '' %>><%= x.label %></option><% }) %>
+                </select>
+                <label class="sr-only" for="note-<%= o.id %>">Private note</label>
+                <input id="note-<%= o.id %>" type="text" name="adminNote" value="<%= o.adminNote || '' %>" placeholder="Private note, e.g. courier & tracking no." maxlength="500" />
+                <button type="submit" class="btn btn-primary btn-sm">Save</button>
+              </form>
+            <% } else if (o.status !== 'paid') { %>
+              <form method="POST" action="/admin/orders/<%= o.id %>/sync">
+                <span class="muted"><%= o.status === 'failed' ? (o.failureReason || 'Payment failed.') : 'The customer opened payment but we never got confirmation.' %></span>
+                <button type="submit" class="btn btn-ghost btn-sm">Check with Razorpay</button>
+              </form>
+            <% } else { %><span></span><% } %>
+            <span class="order-ids"><%= o.paymentId ? o.paymentId + ' · ' : '' %><%= o.razorpayOrderId %></span>
+          </div>
+        </article>
+      <% }) %>
+      <% if (orders.length >= 200) { %><p class="muted center" style="margin-top:16px">Showing the latest 200. Download the spreadsheet for everything.</p><% } %>
+    <% } %>
+  </main>
+
+  <script src="/js/main.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

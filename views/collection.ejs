@@ -1,62 +1,87 @@
+<% const heading = onlyNew ? 'New arrivals' : (activeCategory === 'All' ? (q ? 'Search' : 'Shop jewellery') : activeCategory);
+   const activeType = types.find(function (t) { return t.name === activeCategory; });
+   const typeIsEmpty = Boolean(activeType) && activeType.count === 0; %>
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('partials/head', { title: activeCategory === 'All' ? 'Shop' : activeCategory }) %>
+  <%- include('partials/head', { title: heading, ogImage: products[0] && products[0].image }) %>
 </head>
 <body>
   <%- include('partials/nav') %>
 
-  <section class="page-hero page-hero-compact">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / Shop<% if (activeCategory !== 'All') { %> / <%= activeCategory %><% } %></div>
-      <h1><%= activeCategory === 'All' ? 'Shop All Jewellery' : activeCategory %></h1>
-    </div>
-  </section>
+  <main id="main" class="shop">
+    <section class="container page-head">
+      <h1 class="headline-xl reveal"><%= heading %>.</h1>
+      <p class="lede muted reveal reveal-d1">
+        <% if (q) { %><%= products.length %> result<%= products.length === 1 ? '' : 's' %> for “<%= q %>”.
+        <% } else if (onlyNew) { %>The newest pieces from our studio.
+        <% } else if (activeCategory === 'All') { %>All <%= totalCount %> pieces, newest first.
+        <% } else if (typeIsEmpty) { %>Coming soon.
+        <% } else { %><%= products.length %> piece<%= products.length === 1 ? '' : 's' %>.<% } %>
+      </p>
+    </section>
 
-  <section class="shop-section">
-    <div class="container">
-      <% const qs = (cat) => '/collection?category=' + encodeURIComponent(cat) + (sort ? '&sort=' + encodeURIComponent(sort) : ''); %>
-      <nav class="type-row" aria-label="Shop by type">
-        <% categories.forEach(c => { %>
-          <a href="<%= qs(c) %>" class="type-chip <%= activeCategory === c ? 'is-active' : '' %>"><%= c === 'All' ? 'All' : c %></a>
-        <% }) %>
-      </nav>
-
-      <div class="shop-toolbar">
-        <form class="search-box" method="GET" action="/collection">
-          <input type="hidden" name="category" value="<%= activeCategory %>" />
-          <input type="hidden" name="sort" value="<%= sort %>" />
-          <span class="ic">⌕</span>
-          <input type="search" name="q" value="<%= q %>" placeholder="Search jewellery…" aria-label="Search jewellery" />
-        </form>
-        <form method="GET" action="/collection">
-          <input type="hidden" name="category" value="<%= activeCategory %>" />
-          <input type="hidden" name="q" value="<%= q %>" />
-          <select class="sort-select" name="sort" onchange="this.form.submit()" aria-label="Sort">
-            <option value="" <%= sort === '' ? 'selected' : '' %>>Newest</option>
-            <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: Low to High</option>
-            <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: High to Low</option>
-          </select>
-        </form>
+    <% const link = function (opts) {
+         const params = [];
+         const cat = opts.category !== undefined ? opts.category : activeCategory;
+         if (cat && cat !== 'All') params.push('category=' + encodeURIComponent(cat));
+         if (opts.onlyNew !== undefined ? opts.onlyNew : onlyNew) params.push('new=1');
+         if (sort) params.push('sort=' + encodeURIComponent(sort));
+         return '/collection' + (params.length ? '?' + params.join('&') : '');
+       }; %>
+    <div class="shop-bar">
+      <div class="container shop-bar-inner">
+        <nav class="chips" aria-label="Filter by type">
+          <a href="<%= link({ category: 'All', onlyNew: false }) %>" class="chip <%= activeCategory === 'All' && !onlyNew ? 'is-active' : '' %>">All <small><%= totalCount %></small></a>
+          <a href="<%= link({ category: 'All', onlyNew: true }) %>" class="chip <%= onlyNew && activeCategory === 'All' ? 'is-active' : '' %>">New</a>
+          <% types.forEach(function (t) { %>
+            <a href="<%= link({ category: t.name, onlyNew: false }) %>" class="chip <%= activeCategory === t.name ? 'is-active' : '' %>"><%= t.name %><% if (t.count) { %> <small><%= t.count %></small><% } %></a>
+          <% }) %>
+        </nav>
+        <div class="shop-tools">
+          <form class="search-pill" method="GET" action="/collection" role="search">
+            <% if (activeCategory !== 'All') { %><input type="hidden" name="category" value="<%= activeCategory %>" /><% } %>
+            <% if (onlyNew) { %><input type="hidden" name="new" value="1" /><% } %>
+            <% if (sort) { %><input type="hidden" name="sort" value="<%= sort %>" /><% } %>
+            <%- include('partials/icon', { name: 'search' }) %>
+            <input type="search" name="q" value="<%= q %>" placeholder="Search" aria-label="Search jewellery" />
+          </form>
+          <form method="GET" action="/collection">
+            <% if (activeCategory !== 'All') { %><input type="hidden" name="category" value="<%= activeCategory %>" /><% } %>
+            <% if (onlyNew) { %><input type="hidden" name="new" value="1" /><% } %>
+            <% if (q) { %><input type="hidden" name="q" value="<%= q %>" /><% } %>
+            <select class="select-pill" name="sort" data-autosubmit aria-label="Sort">
+              <option value="" <%= sort === '' ? 'selected' : '' %>>Newest</option>
+              <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: low to high</option>
+              <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: high to low</option>
+            </select>
+            <noscript><button type="submit" class="btn btn-ghost btn-sm">Sort</button></noscript>
+          </form>
+        </div>
       </div>
+    </div>
 
-      <p class="result-count"><%= products.length %> piece<%= products.length === 1 ? '' : 's' %><% if (q) { %> for “<%= q %>”<% } %></p>
-
-      <% if (products.length === 0) { %>
-        <div class="empty-state">
-          <h3>No pieces match your search</h3>
-          <p>Try a different word or clear your filters.</p>
-          <a href="/collection" class="btn btn-outline-dark" style="margin-top:20px;">Reset Filters</a>
+    <section class="container shop-results">
+      <% if (typeIsEmpty) { %>
+        <div class="empty">
+          <h2 class="headline-m"><%= activeCategory %> are on the way.</h2>
+          <p class="lede muted">Looking for something now? <a href="/contact">Message us</a> and we'll help.</p>
+          <a href="/collection" class="btn btn-primary">See all jewellery</a>
+        </div>
+      <% } else if (products.length === 0) { %>
+        <div class="empty">
+          <h2 class="headline-m">No pieces match.</h2>
+          <p class="lede muted">Try a different word, or browse everything.</p>
+          <a href="/collection" class="btn btn-primary">See all jewellery</a>
         </div>
       <% } else { %>
-        <div class="product-grid">
-          <% products.forEach(p => { %>
-            <%- include('partials/product-card', { p }) %>
-          <% }) %>
+        <p class="result-count"><%= products.length %> piece<%= products.length === 1 ? '' : 's' %></p>
+        <div class="pgrid">
+          <% products.forEach(function (p) { %><%- include('partials/product-card', { p }) %><% }) %>
         </div>
       <% } %>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <%- include('partials/footer') %>
 </body>

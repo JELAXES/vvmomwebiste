@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Checkout' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <main id="main" class="checkout container">
+    <header class="page-head">
+      <h1 class="headline-xl">Checkout.</h1>
+      <p class="lede muted">Where should we send your order? We'll use your phone and email to confirm it and arrange delivery.</p>
+    </header>
+
+    <div class="checkout-grid">
+      <form id="checkout-form" class="checkout-form" novalidate
+            data-key="<%= razorpayKeyId %>" data-payments="<%= paymentsEnabled ? '1' : '0' %>">
+        <fieldset class="form-section">
+          <legend>Contact details</legend>
+          <p class="section-note">Required — we'll send your order confirmation here.</p>
+          <div class="field">
+            <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required minlength="2" maxlength="80" value="<%= values.name || '' %>" />
+            <label for="f-name">Full name</label>
+            <p class="field-error" data-error-for="name"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" required maxlength="120" value="<%= values.email || '' %>" />
+              <label for="f-email">Email address</label>
+              <p class="field-error" data-error-for="email"></p>
+            </div>
+            <div class="field has-prefix">
+              <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel-national" inputmode="tel" required maxlength="16" value="<%= values.phone || '' %>" />
+              <label for="f-phone">Mobile number</label>
+              <span class="field-prefix" aria-hidden="true">+91</span>
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Delivery address</legend>
+          <div class="field">
+            <input id="f-line1" name="line1" type="text" placeholder=" " autocomplete="address-line1" required maxlength="160" value="<%= values.line1 || '' %>" />
+            <label for="f-line1">House / flat number and street</label>
+            <p class="field-error" data-error-for="line1"></p>
+          </div>
+          <div class="field">
+            <input id="f-line2" name="line2" type="text" placeholder=" " autocomplete="address-line2" maxlength="160" value="<%= values.line2 || '' %>" />
+            <label for="f-line2">Area, landmark (optional)</label>
+          </div>
+          <div class="field-row field-row-3">
+            <div class="field">
+              <input id="f-city" name="city" type="text" placeholder=" " autocomplete="address-level2" required maxlength="60" value="<%= values.city || '' %>" />
+              <label for="f-city">City</label>
+              <p class="field-error" data-error-for="city"></p>
+            </div>
+            <div class="field">
+              <select id="f-state" name="state" autocomplete="address-level1" required>
+                <option value="" <%= values.state ? '' : 'selected' %> disabled>Choose…</option>
+                <% states.forEach(function (s) { %><option value="<%= s %>" <%= values.state === s ? 'selected' : '' %>><%= s %></option><% }) %>
+              </select>
+              <label for="f-state">State</label>
+              <p class="field-error" data-error-for="state"></p>
+            </div>
+            <div class="field">
+              <input id="f-pincode" name="pincode" type="text" placeholder=" " autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6" value="<%= values.pincode || '' %>" />
+              <label for="f-pincode">PIN code</label>
+              <p class="field-error" data-error-for="pincode"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Order note <span>(optional)</span></legend>
+          <div class="field">
+            <textarea id="f-note" name="note" placeholder=" " maxlength="300" rows="3"><%= values.note || '' %></textarea>
+            <label for="f-note">Gift message, delivery instructions…</label>
+          </div>
+        </fieldset>
+
+        <div id="pay-error" class="form-alert" role="alert" hidden></div>
+        <% if (paymentsEnabled) { %>
+          <button type="submit" id="pay-btn" class="btn btn-primary btn-lg btn-block">Continue to payment · <%= inr(subtotal) %></button>
+          <p class="fineprint"><%- include('partials/icon', { name: 'lock' }) %><span>Payment is processed securely by Razorpay. We never see or store your card details. Your contact details are used only for this order.</span></p>
+        <% } else { %>
+          <button type="button" class="btn btn-primary btn-lg btn-block" disabled>Online payment coming soon</button>
+          <p class="fineprint"><span>You can still <a href="/contact">message us</a> to reserve these pieces.</span></p>
+        <% } %>
+      </form>
+
+      <aside class="checkout-summary" aria-label="Order summary">
+        <div class="summary-card">
+          <h2>In your bag <a href="/cart">Edit</a></h2>
+          <ul class="summary-items">
+            <% items.forEach(function (it) { %>
+              <li>
+                <img src="<%= it.product.image %>" alt="" />
+                <div><%= it.product.name %><% if (it.qty > 1) { %><div class="qty">Qty <%= it.qty %></div><% } %></div>
+                <span><%= inr(it.lineTotal) %></span>
+              </li>
+            <% }) %>
+          </ul>
+          <div class="sum-row" style="margin-top:8px"><span>Subtotal</span><span><%= inr(subtotal) %></span></div>
+          <div class="sum-row sum-total"><span>Total</span><span><%= inr(subtotal) %></span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <% if (paymentsEnabled) { %>
+    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <script src="/js/checkout.js?v=<%= assetVersion %>" defer></script>
+  <% } %>
+</body>
+</html>

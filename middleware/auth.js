@@ -24,6 +24,10 @@ function requireAuth(req, res, next) {
 
 function requireAdmin(req, res, next) {
   if (!req.session.isAdmin) {
+    // Uploads from the admin pages ask for JSON: tell them plainly instead of redirecting.
+    if (req.accepts(["html", "json"]) === "json") {
+      return res.status(401).json({ error: "You were signed out. Open the admin login in a new tab, sign in, then try again — your photos are still here." });
+    }
     return res.redirect("/admin/login");
   }
   next();

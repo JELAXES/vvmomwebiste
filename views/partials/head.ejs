@@ -1,9 +1,19 @@
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title><%= typeof title !== 'undefined' ? title + ' — ' + siteName : siteName %></title>
-<meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Fine jewelry, handcrafted statement pieces and timeless heirlooms from ' + siteName + '.' %>" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<% const pageTitle = typeof title !== 'undefined' && title ? title + ' — ' + siteName : siteName; %>
+<% const pageDesc = typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : 'Handcrafted necklaces strung with pearl, amethyst, onyx and more, from ' + siteName + '.'; %>
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= pageDesc %>" />
+<meta name="theme-color" content="#fbfbfd" />
+<meta property="og:site_name" content="<%= siteName %>" />
+<meta property="og:title" content="<%= typeof title !== 'undefined' && title ? title : siteName %>" />
+<meta property="og:description" content="<%= pageDesc %>" />
+<meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
+<% if (typeof ogImage !== 'undefined' && ogImage) { %><meta property="og:image" content="<%= ogImage.startsWith('http') ? ogImage : baseUrl + ogImage %>" /><meta name="twitter:card" content="summary_large_image" /><% } %>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css?v=<%= assetVersion %>" />
+<script>document.documentElement.classList.add('js');</script>
